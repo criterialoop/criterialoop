@@ -673,7 +673,8 @@ class Studio:
             p = study_plan(root)
             if op == "review-pack":
                 import base64
-                from evalcore.review_pack import archive, files, read_rows, MODES
+
+                from evalcore.review_pack import MODES, archive, files, read_rows
 
                 require(not busy, "Devam eden işlemi bekle.")
                 phase, modes = body.get("phase"), body.get("modes")

@@ -654,7 +654,8 @@ def build_parser() -> argparse.ArgumentParser:
     jd.add_argument("--dry-run", action="store_true")
     jd.set_defaults(func=cmd_judge)
 
-    from evalcore.review_pack import MODES, command as review_pack
+    from evalcore.review_pack import MODES
+    from evalcore.review_pack import command as review_pack
     rpkg = sub.add_parser("review-pack", help="Export a separate offline blind review ZIP")
     source = rpkg.add_mutually_exclusive_group(required=True)
     source.add_argument("--study")
