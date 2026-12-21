@@ -1,0 +1,49 @@
+schema_version: 1
+# USD per 1M tokens — API equivalent estimator (NOT subscription billing)
+currency: USD
+models:
+  claude-sonnet-5-5:
+    input_per_mtok: 3.00
+    cache_write_per_mtok: 3.75
+    cache_read_per_mtok: 0.30
+    output_per_mtok: 15.00
+  claude-haiku-5-5:
+    input_per_mtok: 1.00
+    cache_write_per_mtok: 1.25
+    cache_read_per_mtok: 0.10
+    output_per_mtok: 5.00
+  claude-opus-4-6:
+    input_per_mtok: 15.00
+    cache_write_per_mtok: 18.75
+    cache_read_per_mtok: 1.50
+    output_per_mtok: 75.00
+  claude-sonnet-4-6:
+    input_per_mtok: 3.00
+    cache_write_per_mtok: 3.75
+    cache_read_per_mtok: 0.30
+    output_per_mtok: 15.00
+  gpt-5.3-codex:
+    input_per_mtok: 2.00
+    cache_write_per_mtok: 2.00
+    cache_read_per_mtok: 0.50
+    output_per_mtok: 8.00
+  gpt-5.2-codex:
+    input_per_mtok: 1.75
+    cache_write_per_mtok: 1.75
+    cache_read_per_mtok: 0.175
+    output_per_mtok: 14.00
+  gpt-5-codex:
+    input_per_mtok: 1.25
+    cache_write_per_mtok: 1.25
+    cache_read_per_mtok: 0.125
+    output_per_mtok: 10.00
+  o4-mini:
+    input_per_mtok: 1.10
+    cache_write_per_mtok: 1.10
+    cache_read_per_mtok: 0.275
+    output_per_mtok: 4.40
+  o3:
+    input_per_mtok: 2.00
+    cache_write_per_mtok: 2.00
+    cache_read_per_mtok: 0.50
+    output_per_mtok: 8.00

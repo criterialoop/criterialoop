@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-eval-core"
+version = "0.1.0"
+description = "Reproducible, AERA/ETS-aligned experimental benchmark harness for AI agent research (Skills, Rules/Memory, Hooks, MCP, Testing, Code Review)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.9.0",
+    "pyyaml>=6.0.2",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+evalcore = "evalcore.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evalcore"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"docker/Dockerfile.base" = "evalcore/_docker_assets/Dockerfile.base"
+"docker/capture_hook.py" = "evalcore/_docker_assets/capture_hook.py"
+"docker/entrypoint.sh" = "evalcore/_docker_assets/entrypoint.sh"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
