@@ -7,6 +7,7 @@ import json
 import os
 import threading
 import time
+import uuid
 from collections import defaultdict
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -17,6 +18,7 @@ from typing import Any
 from evalcore.adapters.registry import get_adapter
 from evalcore.capture import render_transcript_markdown
 from evalcore.config import estimate_api_equivalent_cost, load_study_spec
+from evalcore.evidence import seal, verify
 from evalcore.executors.base import SessionRunResult
 from evalcore.executors.modes import get_executor
 from evalcore.scheduler.notifier import WebhookNotifier
@@ -77,7 +79,7 @@ def _classify_run_status(
     if res.terminal_subtype == "error_max_turns":
         return "budget_exhausted", f"Reached max_turns ({row.max_turns})"
     if (
-        row.execution_mode != "two_stage"
+        (row.execution_mode != "two_stage" or (row.stage2 or {}).get("sdd"))
         and res.actual_models
         and not _models_match_requested(row.model, res.actual_models)
     ):
@@ -135,13 +137,9 @@ class ProviderScheduler:
     def _should_skip_slot(self, manifest_path: Path) -> bool:
         if not manifest_path.is_file():
             return False
-        if not self.retry_infra_errors:
-            return True
-        try:
-            existing = RunManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
-            return existing.status != "infra_error"
-        except Exception:  # noqa: BLE001
-            return False
+        existing = RunManifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
+        verify(manifest_path.parent, existing)
+        return not (self.retry_infra_errors and existing.status == "infra_error")
 
     def execute_matrix(
         self,
@@ -210,6 +208,7 @@ class ProviderScheduler:
                     ) from exc
 
                 try:
+                    pause = sdir / f"quota-{provider}.json"
                     for row in rows:
                         if stop_requested.is_set():
                             break
@@ -217,6 +216,11 @@ class ProviderScheduler:
                             break
 
                         try:
+                            if self.auto_wait and pause.is_file():
+                                remaining = json.loads(pause.read_text())["until"] - time.time()
+                                if remaining > 0:
+                                    self.sleep_fn(remaining)
+                                pause.unlink()
                             # Respect --active-window before starting each run
                             while self.active_window is not None:
                                 now = self.now_fn()
@@ -246,10 +250,10 @@ class ProviderScheduler:
 
                             while True:
                                 attempt_id = (
-                                    f"attempt-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}"
+                                    f"attempt-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex}"
                                 )
                                 attempt_dir = slot / "attempts" / attempt_id
-                                attempt_dir.mkdir(parents=True, exist_ok=True)
+                                attempt_dir.mkdir(parents=True, exist_ok=False)
                                 started = datetime.now(UTC)
                                 print(
                                     f"[START] {row.run_id} | {provider}/{row.model} | "
@@ -266,10 +270,11 @@ class ProviderScheduler:
                                 session_jsonl = res.combined_session_jsonl
                                 hook_jsonl = res.combined_hook_jsonl
 
+                                auth_err = adapter.detect_auth_failure(session_jsonl, res.stderr_text)
                                 rejected, wait_secs = adapter.detect_quota_rejection(
                                     session_jsonl, res.stderr_text
                                 )
-                                if rejected:
+                                if rejected and not auth_err:
                                     atomic_write_json(
                                         attempt_dir / "quota_rejected.json",
                                         json.dumps(
@@ -287,7 +292,15 @@ class ProviderScheduler:
                                             f"evalcore quota pause ({provider})",
                                             f"[{row.run_id}] Quota hit; sleeping {wait_secs}s before clean retry.",
                                         )
+                                        atomic_write_json(
+                                            pause, json.dumps({"until": time.time() + wait_secs})
+                                        )
                                         self.sleep_fn(wait_secs)
+                                        pause.unlink()
+                                        if self.active_window is not None:
+                                            now = self.now_fn()
+                                            if not self.active_window.is_active(now):
+                                                self.sleep_fn(self.active_window.seconds_until_open(now))
                                         continue
                                     _release_unclaimed_slot()
                                     raise QuotaExhaustedError(
@@ -296,9 +309,6 @@ class ProviderScheduler:
                                         provider=provider,
                                     )
 
-                                auth_err = adapter.detect_auth_failure(
-                                    session_jsonl, res.stderr_text
-                                )
                                 if auth_err:
                                     atomic_write_json(
                                         attempt_dir / "auth_failed.json",
@@ -319,12 +329,16 @@ class ProviderScheduler:
                                     )
 
                                 status, failure_reason = _classify_run_status(row, res)
-                                est_cost = (
-                                    res.total_cost_usd
-                                    if res.total_cost_usd is not None
-                                    else estimate_api_equivalent_cost(
-                                        root, row.model, res.total_tokens
+                                estimates = [
+                                    estimate_api_equivalent_cost(
+                                        root, t.model, t.telemetry.tokens, provider=t.provider
                                     )
+                                    for t in res.turns
+                                ]
+                                est_cost = (
+                                    sum(estimates)
+                                    if estimates and None not in estimates and status == "completed"
+                                    else None
                                 )
                                 cap_root = attempt_dir / "capture"
                                 capture_files = (
@@ -376,7 +390,8 @@ class ProviderScheduler:
                                     or str(study_cfg.get("effort", "medium")),
                                     docker_image_id=res.docker_image_id,
                                     cli_version=(cli_versions or {}).get(provider)
-                                    or claude_cli_version,
+                                    or (claude_cli_version if provider == "claude" else None),
+                                    subscription_billed=provider != "gemini",
                                     claude_cli_version=claude_cli_version,
                                     provider=provider,
                                     execution_mode=row.execution_mode,
@@ -415,8 +430,15 @@ class ProviderScheduler:
                                     target = slot / sub
                                     if target.is_symlink():
                                         target.unlink()
-                                    if not target.exists():
-                                        target.symlink_to(src_sub.relative_to(slot))
+                                    if target.exists():
+                                        raise ValueError("Refusing to reuse a non-link attempt directory")
+                                    target.symlink_to(src_sub.relative_to(slot))
+
+                                seal(attempt_dir, manifest)
+                                verify(slot, manifest)
+                                # A retry must never inherit evaluation of an earlier attempt.
+                                for name in ("grade", "judge", "scorecard", "trace"):
+                                    (slot / f"{name}.json").unlink(missing_ok=True)
 
                                 atomic_write_json(
                                     manifest_path, manifest.model_dump_json(indent=2) + "\n"

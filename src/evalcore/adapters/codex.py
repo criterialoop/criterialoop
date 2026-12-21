@@ -37,64 +37,19 @@ def _iter_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def build_codex_ephemeral_wrapper(*, persist_session: bool = False) -> str:
-    """Wrap container command with ephemeral HOME/CODEX_HOME and atomic `auth.json` sync."""
-    if persist_session:
-        codex_init = """EPHEMERAL_CODEX_DIR="/ephemeral-session/codex-home"
-mkdir -p "${EPHEMERAL_CODEX_DIR}"
-if [ -f "/codex-auth-sync/auth.json" ] && [ ! -f "${EPHEMERAL_CODEX_DIR}/auth.json" ]; then
-  cp "/codex-auth-sync/auth.json" "${EPHEMERAL_CODEX_DIR}/auth.json" 2>/dev/null || true
-fi"""
-    else:
-        codex_init = """EPHEMERAL_CODEX_DIR="/home/runner/.codex-ephemeral-$$"
-mkdir -p "${EPHEMERAL_CODEX_DIR}"
-if [ -f "/codex-auth-sync/auth.json" ]; then
-  cp "/codex-auth-sync/auth.json" "${EPHEMERAL_CODEX_DIR}/auth.json" 2>/dev/null || true
-fi"""
+    from evalcore.adapters.base import ephemeral_wrapper
 
-    return f"""#!/usr/bin/env bash
-set -euo pipefail
-
-{codex_init}
-
-BEFORE_SHA=""
-if [ -f "${{EPHEMERAL_CODEX_DIR}}/auth.json" ]; then
-  BEFORE_SHA="$(sha256sum "${{EPHEMERAL_CODEX_DIR}}/auth.json" 2>/dev/null | awk '{{print $1}}' || true)"
-fi
-
-export CODEX_HOME="${{EPHEMERAL_CODEX_DIR}}"
-export HOME="/tmp/home-ephemeral-$$"
-mkdir -p "${{HOME}}"
-export GIT_CONFIG_GLOBAL=/dev/null
-export GIT_CONFIG_NOSYSTEM=1
-
-set +e
-"$@" < /control/prompt.txt
-RC=$?
-set -e
-
-if [ -s "${{EPHEMERAL_CODEX_DIR}}/auth.json" ] && [ -d "/codex-auth-sync" ]; then
-  AFTER_SHA="$(sha256sum "${{EPHEMERAL_CODEX_DIR}}/auth.json" 2>/dev/null | awk '{{print $1}}' || true)"
-  if [ -n "${{AFTER_SHA}}" ] && [ "${{AFTER_SHA}}" != "${{BEFORE_SHA}}" ]; then
-    if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d, dict) and d' "${{EPHEMERAL_CODEX_DIR}}/auth.json" 2>/dev/null; then
-      TMP_AUTH="/codex-auth-sync/auth.json.tmp.$$"
-      if cp "${{EPHEMERAL_CODEX_DIR}}/auth.json" "${{TMP_AUTH}}" 2>/dev/null; then
-        chmod 600 "${{TMP_AUTH}}" 2>/dev/null || true
-        mv -f "${{TMP_AUTH}}" /codex-auth-sync/auth.json 2>/dev/null || rm -f "${{TMP_AUTH}}" 2>/dev/null || true
-      fi
-    fi
-  fi
-fi
-
-exit "${{RC}}"
-"""
+    directory = "/ephemeral-session/codex-home" if persist_session else "/tmp/codex-home-$$"
+    return ephemeral_wrapper("CODEX_HOME", directory, "auth.json")
 
 
 class CodexAdapter(AgentAdapter):
     provider = "codex"
+    credential_file = "auth.json"
     default_auth_volume = "evalcore-codex-auth"
 
     def auth_mount_spec(self, volume: str) -> str:
-        return f"{volume}:/codex-auth-sync:rw"
+        return f"{volume}:/codex-auth-sync:ro"
 
     def check_auth_volume(
         self, image: str, volume: str, *, lock_dir: Path | None = None
@@ -115,23 +70,14 @@ class CodexAdapter(AgentAdapter):
                     "run",
                     "--rm",
                     "-v",
-                    f"{volume}:/codex-auth-sync:rw",
+                    f"{volume}:/codex-auth-sync:ro",
                     image,
                     "bash",
                     "-c",
                     (
                         'TMP="/home/runner/.codex-auth-check-$$"; mkdir -p "$TMP"; '
                         'if [ -f "/codex-auth-sync/auth.json" ]; then cp /codex-auth-sync/auth.json "$TMP/auth.json"; fi; '
-                        'BEFORE_SHA=""; '
-                        'if [ -f "$TMP/auth.json" ]; then BEFORE_SHA="$(sha256sum "$TMP/auth.json" | awk \'{print $1}\' || true)"; fi; '
                         'set +e; OUT="$(CODEX_HOME="$TMP" codex login status 2>&1)"; RC=$?; set -e; '
-                        'if [ -s "$TMP/auth.json" ] && [ -d "/codex-auth-sync" ]; then '
-                        'AFTER_SHA="$(sha256sum "$TMP/auth.json" | awk \'{print $1}\' || true)"; '
-                        'if [ -n "$AFTER_SHA" ] && [ "$AFTER_SHA" != "$BEFORE_SHA" ]; then '
-                        'if python3 -c \'import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d, dict) and d\' "$TMP/auth.json" 2>/dev/null; then '
-                        'TMP_AUTH="/codex-auth-sync/auth.json.tmp.$$"; '
-                        'cp "$TMP/auth.json" "$TMP_AUTH" && chmod 600 "$TMP_AUTH" && mv -f "$TMP_AUTH" /codex-auth-sync/auth.json || rm -f "$TMP_AUTH" 2>/dev/null || true; '
-                        'fi; fi; fi; '
                         'echo "$OUT"; exit "$RC"'
                     ),
                 ],
@@ -266,6 +212,7 @@ class CodexAdapter(AgentAdapter):
         total_cached = 0
         total_out = 0
         saw_usage = False
+        missing_usage = False
         terminal_subtype: str | None = None
         is_error = False
         error_msg: str | None = None
@@ -281,11 +228,21 @@ class CodexAdapter(AgentAdapter):
             if etype == "turn.completed":
                 terminal_subtype = "success"
                 usage = ev.get("usage")
-                if isinstance(usage, dict):
+                if (
+                    isinstance(usage, dict)
+                    and all(
+                        type(usage.get(k)) is int and usage[k] >= 0
+                        for k in ("input_tokens", "output_tokens")
+                    )
+                    and type(usage.get("cached_input_tokens", 0)) is int
+                    and 0 <= usage.get("cached_input_tokens", 0) <= usage["input_tokens"]
+                ):
                     saw_usage = True
                     total_in += int(usage.get("input_tokens") or 0)
                     total_cached += int(usage.get("cached_input_tokens") or 0)
                     total_out += int(usage.get("output_tokens") or 0)
+                else:
+                    missing_usage = True
             elif etype in ("turn.failed", "error"):
                 is_error = True
                 terminal_subtype = etype
@@ -300,7 +257,7 @@ class CodexAdapter(AgentAdapter):
                 cache_read_input_tokens=total_cached,
                 output_tokens=total_out,
             )
-            if saw_usage
+            if saw_usage and not missing_usage
             else None
         )
         return SessionTelemetry(
@@ -454,36 +411,14 @@ class CodexAdapter(AgentAdapter):
     def detect_quota_rejection(
         self, session_jsonl: Path, stderr_text: str
     ) -> tuple[bool, int]:
-        texts: list[str] = [stderr_text]
-        for ev in _iter_jsonl(session_jsonl):
-            if ev.get("type") in ("error", "turn.failed"):
-                texts.append(json.dumps(ev, ensure_ascii=False))
-        combined = "\n".join(texts).lower()
-        if any(
-            tok in combined
-            for tok in (
-                "rate limit",
-                "rate_limit",
-                "usage limit",
-                "usage_limit",
-                "hit your usage limit",
-                "too many requests",
-                "429",
-                "quota",
-            )
-        ):
-            m = re.search(r"(\d+)\s*(second|sec|minute|min|hour|hr)", combined)
-            if m:
-                n = int(m.group(1))
-                unit = m.group(2)
-                if unit.startswith("h"):
-                    wait = n * 3600
-                elif unit.startswith("m"):
-                    wait = n * 60
-                else:
-                    wait = n
-                return True, max(60, min(wait + 30, 6 * 3600))
-            return True, 900
+        from evalcore.subscriptions import quota_delay
+
+        events = [ev for ev in _iter_jsonl(session_jsonl) if ev.get("type") in ("error", "turn.failed")]
+        combined = (stderr_text + "\n" + json.dumps(events)).lower()
+        if any(k in combined for k in ("insufficient_quota", "billing_hard_limit", "invalid_api_key")):
+            return False, 0
+        if re.search(r"rate[ _]limit|usage[ _]limit|too many requests|\b429\b|\bquota\b", combined):
+            return True, quota_delay(events, combined)
         return False, 0
 
     def detect_auth_failure(
@@ -500,8 +435,11 @@ class CodexAdapter(AgentAdapter):
             "unauthorized",
             "invalid_api_key",
             "codex login",
-            "401",
+            "insufficient_quota",
+            "billing_hard_limit",
         ):
             if tok in combined:
                 return f"codex_auth_error: {tok}"
+        if re.search(r"\b401\b", combined):
+            return "codex_auth_error: 401"
         return None

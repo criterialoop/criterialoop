@@ -1,0 +1,2459 @@
+{
+  "schema": 2,
+  "seed": 47931,
+  "draws": 1000,
+  "source": "synthetic",
+  "engine": "6e80a0bb5631a9e786c120aa1fe56c05a81a1232d3f74d13b44dfe9246661918",
+  "cases": [
+    {
+      "key": "rare",
+      "title": "Seyrek uzun gecikme",
+      "target": "harm",
+      "mean": 29,
+      "why": "B genelde 29 sn kazandırıyor. Soruların %1’inde ek 4.800 sn kaybediyor. Bu olay örneğe hiç girmezse süre aralığı dar ve iyimser kalabiliyor.",
+      "advice": "Uzun sürebilecek işleri örnekleme planına dahil et. Kuyruk riskini ayrıca raporla.",
+      "q": 160,
+      "repeats": 1,
+      "shock": -4800,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "tail",
+      "inputs": "faa3b735af92e7a8ad445c1f9d16e7bb5c5799670fa601c873375ae3e2980991",
+      "codes": "3303330333333333333303303003033303033333030030333333333333333330333333333003300333333033333333333333333333033333303333033330303333300033333333333330303033033333333330333033333330330333333033033030333333333033333333333333330333003030333330330333330333333333333333303030033333033030030333303333333303303003300003330333333003333333333333300303033033333030333333330333330330333333030330033333033333333330033333333333300030033333033333333330303333333333333330333333033333333333330333330303333333333333333033333330330330333333303330303333333333333330333333333300300033033033333333033303333003333333033333033330333333033033330333333033303333300033303333300333300330333300303303330330303330330030333330030030333033330330330333333303003303303333003333303333333303303333330330330333333333333333333300303303033333033330003333333003033033333330333300333333333333333030033330333333303303333333033333303033030333330330300033333303333333333033333330030333333333033333333333033330333333033033330330333303333333333333",
+      "transitions": {
+        "uncertain-uncertain": 787,
+        "benefit-uncertain": 213
+      },
+      "changes": {
+        "benefit": {
+          "index": 2,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": 27.347245783968418,
+          "events": 0
+        }
+      },
+      "truth": [
+        -19.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 213,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": 1,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 1.5511054000588977,
+              "interval": [
+                -71.30064245749996,
+                74.40285325761776
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+              "tail": {
+                "frequency": 0.018549134077503762,
+                "seconds": 133.55376535802708,
+                "timeout": 7200,
+                "range": [
+                  -204.85440781552705,
+                  207.95661861564486
+                ],
+                "median": 32.69589594629613
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            }
+          ]
+        }
+      },
+      "absent": 213,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 213,
+          "harm": 0,
+          "equivalent": 0,
+          "uncertain": 787
+        },
+        "wrong": 213,
+        "interval": [
+          0.1879988518060794,
+          0.2397029679261252
+        ],
+        "missed": 213,
+        "tested": 1000,
+        "wrong_absent": 213
+      }
+    },
+    {
+      "key": "rare-more",
+      "title": "Aynı risk, dört kat soru",
+      "target": "harm",
+      "mean": 29,
+      "why": "Aynı %1 gecikme riski 640 bağımsız soruda daha sık görünür. Az sayıdaki büyük gecikme aralığı genişletebilir.",
+      "advice": "Karar verilemeyen deneyleri de incele. Soru sayısını artırmak tek başına yeterli olmayabilir.",
+      "q": 640,
+      "repeats": 1,
+      "shock": -4800,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "tail",
+      "inputs": "f392d04f4abe6ee1208d33b0f4818b81bbea0f4357410993c7f6ea85189ba4f8",
+      "codes": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333033333333333333333333333333333333333333333333333333333333333333333333303333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333033333333333333333333333333333333333333333333333333333333333333303333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "transitions": {
+        "uncertain-uncertain": 996,
+        "benefit-uncertain": 4
+      },
+      "changes": {
+        "benefit": {
+          "index": 193,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": 29.49104756345526,
+          "events": 0
+        }
+      },
+      "truth": [
+        -19.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 50,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": 4,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -2.4455670518441344,
+              "interval": [
+                -38.43795378284388,
+                33.546819679155604
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+              "tail": {
+                "frequency": 0.004669893657829756,
+                "seconds": 33.623234336374246,
+                "timeout": 7200,
+                "range": [
+                  -72.06118811921812,
+                  67.17005401552984
+                ],
+                "median": 27.048963846628617
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -0.9482839494996398,
+                0.9482839494996398
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -0.949760496544183,
+                0.9482839494996398
+              ]
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -0.9482839494996398,
+                0.9482839494996398
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -0.949760496544183,
+                0.9482839494996398
+              ]
+            }
+          ]
+        }
+      },
+      "absent": 4,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 4,
+          "harm": 0,
+          "equivalent": 0,
+          "uncertain": 996
+        },
+        "wrong": 4,
+        "interval": [
+          0.0010909079877259717,
+          0.010209664683929868
+        ],
+        "missed": 50,
+        "tested": 1000,
+        "wrong_absent": 4
+      }
+    },
+    {
+      "key": "rare-reverse",
+      "title": "Seyrek büyük kazanç",
+      "target": "benefit",
+      "mean": -29,
+      "why": "B çoğunlukla 29 sn kaybediyor. %1 olasılıkla ek 4.800 sn kazanması beklenen sonucu tersine çeviriyor.",
+      "advice": "Nadir kazançların sıklığını ve büyüklüğünü ayrı ölç. Yalnız ortalamaya dayanma.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 4800,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "inputs": "2a50826d35bd8ba2624a5d03143a977f6d0938efdc27f31c7ece7a92985095e8",
+      "codes": "3113331333131311133313333333313333331331333333333333333333313333333333333133133331331333333333333333333333313111333333333333333313333333331333131113313133333313333333111313333313133333113333331333133331333333333133331133333333133311131333333313333331333333113333333313133133333133313311131333313311133333333133331313333313333333311333333311311333333333131133333333333313333133113331313333311131333331333333333333333333133113313333333313133333311131333331131333133313111333313331113333333333331331313333331131133313133333333333333133331331133333313333331333333331333333333113333333331313333133333331333333131333113331333333333333333333313333111131333311333333331133333133333333333333333313333331331331331133133313313333131333333133313331333311331311133331331333331333131133333133333331333311331333333311133133333313333333333333133331313313333133133313333333331333333313331331133333333133131333333311133331333333131133333333133333331131333113333313313133133133131333331133333133333331333311333333313131",
+      "transitions": {
+        "uncertain-uncertain": 770,
+        "harm-uncertain": 230
+      },
+      "changes": {
+        "harm": {
+          "index": 1,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": -29.753654072189356,
+          "events": 0
+        }
+      },
+      "truth": [
+        19.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 230,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": 1,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -0.22461630128794194,
+              "interval": [
+                -73.25170594628752,
+                72.80247334371164
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+              "tail": {
+                "frequency": 0.018549134077503762,
+                "seconds": 133.55376535802708,
+                "timeout": 7200,
+                "range": [
+                  -206.8054713043146,
+                  206.35623870173873
+                ],
+                "median": -29.98320368698367
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            }
+          ]
+        }
+      },
+      "absent": 230,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 0,
+          "harm": 230,
+          "equivalent": 0,
+          "uncertain": 770
+        },
+        "wrong": 230,
+        "interval": [
+          0.20424301848561768,
+          0.25735691750322987
+        ],
+        "missed": 230,
+        "tested": 1000,
+        "wrong_absent": 230
+      }
+    },
+    {
+      "key": "rare-equal",
+      "title": "Görünürde eşdeğer",
+      "target": "harm",
+      "mean": 0,
+      "why": "Gündelik fark sıfıra yakın. %1 olasılıkla 3.000 sn ek gecikme var. Bu olay görülmezse yöntemler eşdeğer görünebilir.",
+      "advice": "Eşdeğerlik iddiasından önce uç durumların temsilini kontrol et.",
+      "q": 160,
+      "repeats": 1,
+      "shock": -3000,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "inputs": "8f3c0d4848740140fec761cb1c59730ea91b0dfec4f85039a16345f7698381c1",
+      "codes": "3333333233323332333333233332322233332333232333323333232233333233233333323333333333333333332333323332323333233333333333322333323232233333333333333333233333323332332333332332333332332332223322333333323233333333333332333333233333323233233223332233333323323333332333323333323233333333323333333333333333332323333323233333323333333223333232323233233333323333233333323333333233333333323333333333223333223333233232333333323333332333323333323333232233333333322333332323323333333332323333333332233332332333323233333333333333333333233333332333232333333233333232323323332333233333233332223323333333332333333233333333332323333323331333232232333323333333333333233333333233333332332323323333333233233333333333333333333232332333232332333333233333333333232333323323323222333332333333333233233333333333233333332333322333333332323333333333323233333333223333333333323333332333332333332333333332322233333323332233323333232333333233323333333233333233333322323332332333333332333333332332333333233333333333333333333333233332",
+      "transitions": {
+        "uncertain-uncertain": 804,
+        "equivalent-uncertain": 195,
+        "harm-uncertain": 1
+      },
+      "changes": {
+        "equivalent": {
+          "index": 7,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": -0.09430594740645368,
+          "events": 0
+        },
+        "harm": {
+          "index": 618,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": -133.01369804200093,
+          "events": 7
+        }
+      },
+      "truth": [
+        -30.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 195,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": 1,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -19.143921885621538,
+              "interval": [
+                -65.19061443321445,
+                26.902770661971374
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+              "tail": {
+                "frequency": 0.018549134077503762,
+                "seconds": 133.55376535802708,
+                "timeout": 7200,
+                "range": [
+                  -198.74437979124153,
+                  160.45653601999845
+                ],
+                "median": -0.40257477952192744
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            }
+          ]
+        }
+      },
+      "absent": 195,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 0,
+          "harm": 1,
+          "equivalent": 195,
+          "uncertain": 804
+        },
+        "wrong": 195,
+        "interval": [
+          0.17087042902298144,
+          0.22093962539267162
+        ],
+        "missed": 195,
+        "tested": 1000,
+        "wrong_absent": 195
+      }
+    },
+    {
+      "key": "copies",
+      "title": "Gizli soru akrabalığı",
+      "target": "equivalent",
+      "mean": 14,
+      "why": "20 ayrı vakanın her biri sekiz kez kopyalandı. Motor bunları 160 bağımsız soru sanınca aralık gereğinden daralabiliyor.",
+      "advice": "Aynı kökten türeyen soruları aynı aileye kaydet. Bağımsız vaka sayısını artır.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 8,
+      "declared": false,
+      "rate": false,
+      "stream": "cluster",
+      "inputs": "29216bfd131fb20feb74a92d1ec5b4d331e4c86d6d7e10d91b8d9927419d266c",
+      "codes": "3333232233233300322333330333333333220032333003002303300033322222323323323202333330033303333032033323223230332333203332333202230033330333032332330322322300003033323323330223230302033333323323023333300332332332302302020303230323323223230203033302233333333023322233333032333030320233303320323332330022323333332323033303223203332333333330233323303022303233323323033003323333033333303032332203303023332323033333302233223030233233030232330002303333332333233032223333323223302323320232200333203223223220233332332220333330333033323303333333333333030303230233230332022303223323322330333303323323330330332202232232233330330033333033023223033333333333332303333230220323003030333323022333220333323032323003320322332033332333333303233323323333003303323333332333323333333332333033030232230303322303233233222330300323332333230020333233032203302203333303232203300332232333230232232333232303203232323033303230333030033323220302223333233323332203220233333332203333323333222323203332203333032323232330223032303333003032",
+      "transitions": {
+        "uncertain-uncertain": 579,
+        "equivalent-uncertain": 247,
+        "benefit-uncertain": 174
+      },
+      "changes": {
+        "equivalent": {
+          "index": 4,
+          "after": "uncertain",
+          "reason": "160 soruda süre kayıtları birebir tekrar ediyor. Bağımsızlık doğrulanana kadar karar verilmiyor.",
+          "effect": 2.9553275269837096,
+          "events": null
+        },
+        "benefit": {
+          "index": 14,
+          "after": "uncertain",
+          "reason": "160 soruda süre kayıtları birebir tekrar ediyor. Bağımsızlık doğrulanana kadar karar verilmiyor.",
+          "effect": 21.880794925594106,
+          "events": null
+        }
+      },
+      "truth": [
+        14.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 0,
+      "missed": 0,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "160 soruda süre kayıtları birebir tekrar ediyor. Bağımsızlık doğrulanana kadar karar verilmiyor.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 13.541037452100994,
+              "interval": null,
+              "margin": 15.0,
+              "reason": "Bağımsız soru koşulu karşılanmadı. Yalnız gözlenen ortalamaları gösteriyoruz.",
+              "tail": null,
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": null,
+              "margin": 5.0,
+              "reason": "Bağımsız soru koşulu karşılanmadı. Yalnız gözlenen ortalamaları gösteriyoruz.",
+              "tail": null,
+              "deletion_range": null
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": null,
+              "margin": 5.0,
+              "reason": "Bağımsız soru koşulu karşılanmadı. Yalnız gözlenen ortalamaları gösteriyoruz.",
+              "tail": null,
+              "deletion_range": null
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 174,
+          "harm": 0,
+          "equivalent": 247,
+          "uncertain": 579
+        },
+        "wrong": 174,
+        "interval": [
+          0.15099005847602562,
+          0.19894685799303644
+        ],
+        "missed": 411,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "declared",
+      "title": "Aileler işaretlendi",
+      "target": "equivalent",
+      "mean": 14,
+      "why": "Gizli akrabalık örneğindeki veriler aynen kullanılıyor. Aileler kaydedilince motor karar vermeyi durduruyor.",
+      "advice": "Aile başına bağımsız bir vaka seçip araştırmayı yeniden planla.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 8,
+      "declared": true,
+      "rate": false,
+      "stream": "cluster",
+      "inputs": "bf23094a67d4ade417cd1c15d560d2365d0f4129810942717a2811e98cd5542a",
+      "codes": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "transitions": {
+        "uncertain-uncertain": 1000
+      },
+      "changes": {},
+      "truth": [
+        14.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 0,
+      "missed": 0,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aynı vaka ailesinden birden fazla soru var.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 13.541037452100994,
+              "interval": null,
+              "margin": 15.0,
+              "reason": "Bağımsız soru koşulu karşılanmadı. Yalnız gözlenen ortalamaları gösteriyoruz.",
+              "tail": null,
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": null,
+              "margin": 5.0,
+              "reason": "Bağımsız soru koşulu karşılanmadı. Yalnız gözlenen ortalamaları gösteriyoruz.",
+              "tail": null,
+              "deletion_range": null
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": null,
+              "margin": 5.0,
+              "reason": "Bağımsız soru koşulu karşılanmadı. Yalnız gözlenen ortalamaları gösteriyoruz.",
+              "tail": null,
+              "deletion_range": null
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 0,
+          "harm": 0,
+          "equivalent": 0,
+          "uncertain": 1000
+        },
+        "wrong": 0,
+        "interval": [
+          0.0,
+          0.003682083896865671
+        ],
+        "missed": 0,
+        "tested": 0,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "edge",
+      "title": "Tam karar sınırı",
+      "target": "boundary",
+      "mean": 15,
+      "why": "Gerçek kazanç 15 sn ile eşiğe tam eşit. Rastgele örnekler eşiğin iki yanında da kalabilir. Burada her kesin karar hatadır.",
+      "advice": "Sınırdaki sonucu kesin bir kazanç olarak yayımlama.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "inputs": "1c76a986028c72ae65ec79d4c29b842f025aa4e1ff0a190ad6d92b233ce3f725",
+      "codes": "3333333333333333333333333333333333333333333333333333333333333333333303332333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333332333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333330333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333033333333333333333333333333033333333333333333333333333333333333333333333333333333233333333333333333333333333333333333333333333333333333333333332333333333333332333333333333333333333333333333333333333333333330333333333333333333333333333333333333333333333333333333233333333333233333333333333333333333333333333333333333333333333333330333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "transitions": {
+        "uncertain-uncertain": 987,
+        "benefit-uncertain": 6,
+        "equivalent-uncertain": 7
+      },
+      "changes": {
+        "benefit": {
+          "index": 68,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": 20.14947140354627,
+          "events": null
+        },
+        "equivalent": {
+          "index": 72,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": 9.421998869873223,
+          "events": null
+        }
+      },
+      "truth": [
+        15.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 13,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 18.905938566535514,
+              "interval": [
+                14.218724914403335,
+                23.593152218667694
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+              "tail": {
+                "frequency": 0.018549134077503762,
+                "seconds": 133.55376535802708,
+                "timeout": 7200,
+                "range": [
+                  -119.33504044362374,
+                  157.14691757669476
+                ],
+                "median": 18.027931134570707
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 6,
+          "harm": 0,
+          "equivalent": 7,
+          "uncertain": 987
+        },
+        "wrong": 13,
+        "interval": [
+          0.006939617502851478,
+          0.022127803636778513
+        ],
+        "missed": 13,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "almost",
+      "title": "Eşiğin hemen altında",
+      "target": "equivalent",
+      "mean": 14.9,
+      "why": "Gerçek kazanç eşikten yalnızca 0,1 sn küçük. Örnek ortalaması rastlantıyla yüksek çıkabilir.",
+      "advice": "Pratik eşiği veri toplamadan önce seç. Eşik çevresindeki belirsizliği belirt.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "inputs": "4e2d3244635bca99591725775f07a4f7fa10226c7e93806824e0c66c04c461d1",
+      "codes": "3333333333333333333333333333333333333333333333333333333333333330333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333233333333333333323333333333333333333333333333333333333333333333333333333333333333333333332333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333232333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333303333333233333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333303333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333303333333333333333333",
+      "transitions": {
+        "uncertain-uncertain": 990,
+        "benefit-uncertain": 4,
+        "equivalent-uncertain": 6
+      },
+      "changes": {
+        "benefit": {
+          "index": 63,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": 19.323033807909457,
+          "events": null
+        },
+        "equivalent": {
+          "index": 244,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": 10.36479029145946,
+          "events": null
+        }
+      },
+      "truth": [
+        14.9,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 13,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 15.006542035164358,
+              "interval": [
+                10.028865917354471,
+                19.984218152974243
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+              "tail": {
+                "frequency": 0.018549134077503762,
+                "seconds": 133.55376535802708,
+                "timeout": 7200,
+                "range": [
+                  -123.52489944067261,
+                  153.53798351100133
+                ],
+                "median": 12.77494795132251
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 4,
+          "harm": 0,
+          "equivalent": 6,
+          "uncertain": 990
+        },
+        "wrong": 4,
+        "interval": [
+          0.0010909079877259717,
+          0.010209664683929868
+        ],
+        "missed": 13,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "almost-loss",
+      "title": "Zarar sınırının yakınında",
+      "target": "equivalent",
+      "mean": -14.9,
+      "why": "Gerçek kayıp 14,9 sn. Örneklemdeki küçük bir sapma zararı abartabilir.",
+      "advice": "Belirsizliği raporla. Tek bir ortalamadan zarar sonucu çıkarma.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "inputs": "887f7753d22831a8d5c9309ad9cda6bc57601c4c96dee9b8bc5e2b65f1817d7e",
+      "codes": "3333333333333333333333333333333333333333333333333333333333333333333333333332333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333332333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333332333333333333333333333333333333333333333333333333333313333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333133333333333333333333333333333233333333333333333333333333333333333333332333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333133333333333333333333333333333333333333333333333333323333333333333333333333333333333333133333333333333333333333333333333333333333333333333333333333333333313333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333233333333333333333333333333333333333333333333333333333333333333133331",
+      "transitions": {
+        "uncertain-uncertain": 986,
+        "equivalent-uncertain": 7,
+        "harm-uncertain": 7
+      },
+      "changes": {
+        "equivalent": {
+          "index": 75,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": -8.485324050263767,
+          "events": null
+        },
+        "harm": {
+          "index": 347,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": -19.211424295535704,
+          "events": null
+        }
+      },
+      "truth": [
+        -14.9,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 14,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -16.05391064909732,
+              "interval": [
+                -21.166393173348496,
+                -10.94142812484614
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+              "tail": {
+                "frequency": 0.018549134077503762,
+                "seconds": 133.55376535802708,
+                "timeout": 7200,
+                "range": [
+                  -154.72015853137557,
+                  122.61233723318094
+                ],
+                "median": -19.615674717160452
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 0,
+          "harm": 7,
+          "equivalent": 7,
+          "uncertain": 986
+        },
+        "wrong": 7,
+        "interval": [
+          0.0028188587596205262,
+          0.014369194978918656
+        ],
+        "missed": 14,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "small",
+      "title": "Az bağımsız soru",
+      "target": "benefit",
+      "mean": 29,
+      "why": "20 soruda kalite kaybı görülmese bile 5 puandan büyük kayıp dışlanamayabilir.",
+      "advice": "Aynı soruyu tekrarlamak yerine farklı bağımsız vakalar topla.",
+      "q": 20,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "inputs": "f20a41f48bf517aaa93f9a0f0fb0b09dbc96dcbcfb9eb00c7ae76926b06197c0",
+      "codes": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "transitions": {
+        "uncertain-uncertain": 1000
+      },
+      "changes": {},
+      "truth": [
+        29.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 14,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 32.73006028029779,
+              "interval": [
+                17.38980106150514,
+                48.070319499090445
+              ],
+              "margin": 15.0,
+              "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+              "tail": {
+                "frequency": 0.1391083406682652,
+                "seconds": 1001.5800528115094,
+                "timeout": 7200,
+                "range": [
+                  -984.1902517500042,
+                  1049.6503723105998
+                ],
+                "median": 30.18373548400264
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -26.097868611892494,
+                26.097868611892494
+              ],
+              "margin": 5.0,
+              "reason": "İzin verilenden daha büyük bir kayıp olasılığı dışlanamıyor.",
+              "tail": null,
+              "deletion_range": null
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -26.097868611892494,
+                26.097868611892494
+              ],
+              "margin": 5.0,
+              "reason": "İzin verilenden daha büyük bir kayıp olasılığı dışlanamıyor.",
+              "tail": null,
+              "deletion_range": null
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 0,
+          "harm": 0,
+          "equivalent": 0,
+          "uncertain": 1000
+        },
+        "wrong": 0,
+        "interval": [
+          0.0,
+          0.003682083896865671
+        ],
+        "missed": 14,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "loss",
+      "title": "Hızlı ama kalite düşüyor",
+      "target": "harm",
+      "mean": 29,
+      "why": "B ortalama 29 sn kazandırıyor. Soruların %20’sinde eski kontrol bozuluyor ve tam başarı düşüyor.",
+      "advice": "Süreyle birlikte tam başarı ve gerileme sınırlarına bak.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 20,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "inputs": "91be3d9464a5ce01c83ba0e1fc2fdfa7015d55f5b0e516570683cd5511bf0a62",
+      "codes": "1111111111111111111111113111111111111111111111111111111111111111111111111311111111111111111111131111111111111111111111111111111111111111111111111311111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111311111111111111111111111111111111111111111111111111111111111111111111111111111311111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111113111111111111111111111111111111111111111111111111111111111111111111111111111111111111111311111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111311111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "transitions": {
+        "harm-harm": 986,
+        "uncertain-uncertain": 9,
+        "harm-uncertain": 5
+      },
+      "changes": {
+        "harm": {
+          "index": 110,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": 27.250857945776414,
+          "events": null
+        }
+      },
+      "truth": [
+        29.0,
+        -20,
+        -20
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 986,
+        "equivalent": 0,
+        "uncertain": 14
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 17,
+      "examples": {
+        "harm": {
+          "index": 0,
+          "events": null,
+          "reason": "Tam başarı oranındaki düşüş sınırı aştı. Gerileme oranındaki artış sınırı aştı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 26.25757114682501,
+              "interval": [
+                21.80188828453865,
+                30.713254009111374
+              ],
+              "margin": 15.0,
+              "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+              "tail": {
+                "frequency": 0.018549134077503762,
+                "seconds": 133.55376535802708,
+                "timeout": 7200,
+                "range": [
+                  -111.75187707348843,
+                  164.26701936713846
+                ],
+                "median": 28.0657044079459
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": -18.125,
+              "interval": [
+                -30.77109736659933,
+                -9.428665632265432
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın tamamı kabul edilebilir kaybın ötesinde.",
+              "tail": null,
+              "deletion_range": [
+                -30.77109736659933,
+                -9.003248401985608
+              ]
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": -18.125,
+              "interval": [
+                -30.77109736659933,
+                -9.428665632265432
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın tamamı kabul edilebilir kaybın ötesinde.",
+              "tail": null,
+              "deletion_range": [
+                -30.77109736659933,
+                -9.003248401985608
+              ]
+            }
+          ]
+        },
+        "uncertain": {
+          "index": 24,
+          "events": null,
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 27.480740548409734,
+              "interval": [
+                23.085699391959544,
+                31.875781704859925
+              ],
+              "margin": 15.0,
+              "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+              "tail": {
+                "frequency": 0.018549134077503762,
+                "seconds": 133.55376535802708,
+                "timeout": 7200,
+                "range": [
+                  -110.46806596606754,
+                  165.429547062887
+                ],
+                "median": 27.168033435947628
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": -11.25,
+              "interval": [
+                -22.251900834907445,
+                -4.226322849614039
+              ],
+              "margin": 5.0,
+              "reason": "İzin verilenden daha büyük bir kayıp olasılığı dışlanamıyor.",
+              "tail": null,
+              "deletion_range": null
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": -11.25,
+              "interval": [
+                -22.251900834907445,
+                -4.226322849614039
+              ],
+              "margin": 5.0,
+              "reason": "İzin verilenden daha büyük bir kayıp olasılığı dışlanamıyor.",
+              "tail": null,
+              "deletion_range": null
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 0,
+          "harm": 991,
+          "equivalent": 0,
+          "uncertain": 9
+        },
+        "wrong": 0,
+        "interval": [
+          0.0,
+          0.003682083896865671
+        ],
+        "missed": 17,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "guard",
+      "title": "Kalite sınırında",
+      "target": "boundary",
+      "mean": 29,
+      "why": "Tam başarı kaybı ve gerileme artışı tam 5 puan. Örnekte nadir hatalar görünmezse güvenli sanılabilir.",
+      "advice": "Başarı ve gerileme oranlarının aralıklarını birlikte incele.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 5,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "inputs": "8e30aec56fa0512758ad1e36faca062db0c43462d6b2c9f70220e3cb277e1197",
+      "codes": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "transitions": {
+        "uncertain-uncertain": 1000
+      },
+      "changes": {},
+      "truth": [
+        29.0,
+        -5,
+        -5
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 19,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 26.4186890703455,
+              "interval": [
+                21.90047893622744,
+                30.93689920446356
+              ],
+              "margin": 15.0,
+              "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+              "tail": {
+                "frequency": 0.018549134077503762,
+                "seconds": 133.55376535802708,
+                "timeout": 7200,
+                "range": [
+                  -111.65328642179963,
+                  164.49066456249065
+                ],
+                "median": 26.25424194973624
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": -5.625,
+              "interval": [
+                -14.522631894908233,
+                -0.16141325519383187
+              ],
+              "margin": 5.0,
+              "reason": "İzin verilenden daha büyük bir kayıp olasılığı dışlanamıyor.",
+              "tail": null,
+              "deletion_range": null
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": -5.625,
+              "interval": [
+                -14.522631894908233,
+                -0.16141325519383187
+              ],
+              "margin": 5.0,
+              "reason": "İzin verilenden daha büyük bir kayıp olasılığı dışlanamıyor.",
+              "tail": null,
+              "deletion_range": null
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 0,
+          "harm": 0,
+          "equivalent": 0,
+          "uncertain": 1000
+        },
+        "wrong": 0,
+        "interval": [
+          0.0,
+          0.003682083896865671
+        ],
+        "missed": 19,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "gain",
+      "title": "Düzenli süre kazancı",
+      "target": "benefit",
+      "mean": 29,
+      "why": "Süre farkları normal dağılıyor. Kalite değişmiyor ve kazanç 15 sn sınırının üzerinde.",
+      "advice": "Bu örneğin sonucunu farklı süre dağılımlarına genelleme.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "inputs": "376a0fe98edd90fde64ca49e2971e8953a82b62f40dac636e33d884158cfe009",
+      "codes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "transitions": {
+        "benefit-uncertain": 1000
+      },
+      "changes": {
+        "benefit": {
+          "index": 0,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": 28.508315874525852,
+          "events": null
+        }
+      },
+      "truth": [
+        29.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 17,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 28.508315874525852,
+              "interval": [
+                24.085253913596027,
+                32.93137783545568
+              ],
+              "margin": 15.0,
+              "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+              "tail": {
+                "frequency": 0.018549134077503762,
+                "seconds": 133.55376535802708,
+                "timeout": 7200,
+                "range": [
+                  -109.46851144443104,
+                  166.48514319348277
+                ],
+                "median": 28.701600403167973
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 1000,
+          "harm": 0,
+          "equivalent": 0,
+          "uncertain": 0
+        },
+        "wrong": 0,
+        "interval": [
+          0.0,
+          0.003682083896865671
+        ],
+        "missed": 17,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "neutral",
+      "title": "Sürede fark yok",
+      "target": "equivalent",
+      "mean": 0,
+      "why": "Süre farkı sıfır etrafında simetrik. Kalite aynı. Aralığın tamamı iki eşik arasına girebilir.",
+      "advice": "Eşdeğerlik için iki sınırı ve kalite koşullarını birlikte doğrula.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "inputs": "f6423b2883885fda8324aa0c39ef7d2b9437ace98a5715b31dc478f7e09d640e",
+      "codes": "2222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+      "transitions": {
+        "equivalent-uncertain": 1000
+      },
+      "changes": {
+        "equivalent": {
+          "index": 0,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": 4.270305394073452,
+          "events": null
+        }
+      },
+      "truth": [
+        0.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 16,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 4.270305394073452,
+              "interval": [
+                -0.3469375039466138,
+                8.887548292093516
+              ],
+              "margin": 15.0,
+              "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+              "tail": {
+                "frequency": 0.018549134077503762,
+                "seconds": 133.55376535802708,
+                "timeout": 7200,
+                "range": [
+                  -133.90070286197368,
+                  142.4413136501206
+                ],
+                "median": 4.38928855262472
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 0,
+          "harm": 0,
+          "equivalent": 1000,
+          "uncertain": 0
+        },
+        "wrong": 0,
+        "interval": [
+          0.0,
+          0.003682083896865671
+        ],
+        "missed": 16,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "slow",
+      "title": "Düzenli süre kaybı",
+      "target": "harm",
+      "mean": -29,
+      "why": "İkinci yöntem ortalama 29 sn daha yavaş. İki yöntemin kalitesi aynı.",
+      "advice": "Zaman kaybı eşiğini ve aralığın üst ucunu karşılaştır.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "inputs": "1e0b27121d022e63cebd408326231101e837651b6cd97baee645cc3068388c48",
+      "codes": "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "transitions": {
+        "harm-uncertain": 1000
+      },
+      "changes": {
+        "harm": {
+          "index": 0,
+          "after": "uncertain",
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "effect": -32.49029606805906,
+          "events": null
+        }
+      },
+      "truth": [
+        -29.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 11,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -32.49029606805906,
+              "interval": [
+                -36.84722878801162,
+                -28.133363348106496
+              ],
+              "margin": 15.0,
+              "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+              "tail": {
+                "frequency": 0.018549134077503762,
+                "seconds": 133.55376535802708,
+                "timeout": 7200,
+                "range": [
+                  -170.4009941460387,
+                  105.42040200992058
+                ],
+                "median": -32.75002525564936
+              },
+              "deletion_range": null
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                -3.7596122268352516,
+                3.7365838204396873
+              ]
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 0,
+          "harm": 1000,
+          "equivalent": 0,
+          "uncertain": 0
+        },
+        "wrong": 0,
+        "interval": [
+          0.0,
+          0.003682083896865671
+        ],
+        "missed": 11,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "rate",
+      "title": "Başarı oranı artıyor",
+      "target": "benefit",
+      "mean": 25,
+      "why": "Başarı A’da %50, B’de %75. Soru başına tek deneme oran farkında yüksek oynaklık yaratabilir.",
+      "advice": "Aynı sorularla dört tekrar senaryosundaki belirsizlikle karşılaştır.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": true,
+      "stream": "rate",
+      "inputs": "77df1f299f21c8674e91e3e392eadedbeec56b18663c2e1347e05ef522c60a00",
+      "codes": "3333303333333033030333333333030000033330333030330303000033330330300303000333333303333300000330330333033333003330303333303333303330333300333303033333303303330333303303000333033030333303330303330303303330333300030333330330333303330333033033303333003333333303303333333033333003003333003330330303333330033333030300333333333330333033300333330303330333303333003333333303030003303003033030003330333303330330300033300003330330333333330333000333330330033300300333033333333030330333333333033030030033303333330003333000303303330333333300300033333333300333300333033333330333330333003030330333333330000333033033330333033303303003333033033333333303330333330333303333033030303030000033000330333330333300333330033300333333033333333003330003000333303333033033303333003000330330003330303303033333333000330303033033330303300333003033000000030330333333330333003300030033033300333003303030333333303300003303333333030330303333333303303303300303303003333300330303330303333333303303330333300333033333300030300003330330333330",
+      "transitions": {
+        "uncertain-uncertain": 674,
+        "benefit-benefit": 293,
+        "benefit-uncertain": 33
+      },
+      "changes": {
+        "benefit": {
+          "index": 50,
+          "after": "uncertain",
+          "reason": "Tek bir soru çıkarıldığında oran için aynı karar desteklenmiyor.",
+          "effect": 28.125,
+          "events": null
+        }
+      },
+      "truth": [
+        25
+      ],
+      "counts": {
+        "benefit": 293,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 707
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 1,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": 23.75,
+              "interval": [
+                6.772216357915717,
+                40.43276404910792
+              ],
+              "margin": 10.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+              "tail": null,
+              "deletion_range": null
+            }
+          ]
+        },
+        "benefit": {
+          "index": 5,
+          "events": null,
+          "reason": "Başarı kazancı seçilen farkı aşıyor.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": 34.375,
+              "interval": [
+                16.44496228708121,
+                50.99604527026216
+              ],
+              "margin": 10.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                15.98621406774905,
+                50.99604527026216
+              ]
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 326,
+          "harm": 0,
+          "equivalent": 0,
+          "uncertain": 674
+        },
+        "wrong": 0,
+        "interval": [
+          0.0,
+          0.003682083896865671
+        ],
+        "missed": 1,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "repeat",
+      "title": "Başarı için dört tekrar",
+      "target": "benefit",
+      "mean": 25,
+      "why": "Aynı başarı olasılıklarıyla her soruda dört bağımsız deneme var. İlk deneme tek tekrarlı örnekle ortak.",
+      "advice": "Tekrarların belirsizliği ne kadar azalttığına bak. Bağımsız soru sayısı hâlâ 160.",
+      "q": 160,
+      "repeats": 4,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": true,
+      "stream": "rate",
+      "inputs": "39b2e8500c30b25d43ef9dc9babc1273617b37c316fb631d2c851a658ba1c487",
+      "codes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000030000000000",
+      "transitions": {
+        "benefit-benefit": 996,
+        "uncertain-uncertain": 3,
+        "benefit-uncertain": 1
+      },
+      "changes": {
+        "benefit": {
+          "index": 906,
+          "after": "uncertain",
+          "reason": "Tek bir soru çıkarıldığında oran için aynı karar desteklenmiyor.",
+          "effect": 18.59375,
+          "events": null
+        }
+      },
+      "truth": [
+        25
+      ],
+      "counts": {
+        "benefit": 996,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 4
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 3,
+      "examples": {
+        "benefit": {
+          "index": 0,
+          "events": null,
+          "reason": "Başarı kazancı seçilen farkı aşıyor.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": 23.4375,
+              "interval": [
+                15.760581584166733,
+                31.18961848881403
+              ],
+              "margin": 10.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde.",
+              "tail": null,
+              "deletion_range": [
+                15.34748709419631,
+                31.18961848881403
+              ]
+            }
+          ]
+        },
+        "uncertain": {
+          "index": 795,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": 16.09375,
+              "interval": [
+                7.026924584583849,
+                24.84518374621798
+              ],
+              "margin": 10.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+              "tail": null,
+              "deletion_range": null
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 997,
+          "harm": 0,
+          "equivalent": 0,
+          "uncertain": 3
+        },
+        "wrong": 0,
+        "interval": [
+          0.0,
+          0.003682083896865671
+        ],
+        "missed": 3,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "null-rate",
+      "title": "Başarı oranları eşit",
+      "target": "equivalent",
+      "mean": 0,
+      "why": "İki yöntemin başarı olasılığı %50. Gerçek fark sıfır olsa bile aralık ±10 puan içine sığmayabilir.",
+      "advice": "Karar çıkmamasını eşdeğerlik olarak yazma.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": true,
+      "stream": "",
+      "inputs": "e39548f7efb1bfd1900b462b17bf2d12d3bb04e85f2cd1964bc8c172c228cd27",
+      "codes": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "transitions": {
+        "uncertain-uncertain": 1000
+      },
+      "changes": {},
+      "truth": [
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 0,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": -3.125,
+              "interval": [
+                -21.215154991399388,
+                14.99589354980273
+              ],
+              "margin": 10.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+              "tail": null,
+              "deletion_range": null
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 0,
+          "harm": 0,
+          "equivalent": 0,
+          "uncertain": 1000
+        },
+        "wrong": 0,
+        "interval": [
+          0.0,
+          0.003682083896865671
+        ],
+        "missed": 0,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "boundary-rate",
+      "title": "Başarı farkı sınırda",
+      "target": "boundary",
+      "mean": 10,
+      "why": "Gerçek başarı farkı 10 puanlık eşiğe eşit. İki yöndeki kesin kararlar da sayılıyor.",
+      "advice": "Eşik çevresinde geniş aralıklar bekle.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": true,
+      "stream": "",
+      "inputs": "65c0330a1b25eba199d9705fd956a48347e8f2cbb35d2bbc74c21a387be0fec2",
+      "codes": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "transitions": {
+        "uncertain-uncertain": 1000
+      },
+      "changes": {},
+      "truth": [
+        10
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 0,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": 15.625,
+              "interval": [
+                -1.297195818212682,
+                32.4740247451973
+              ],
+              "margin": 10.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+              "tail": null,
+              "deletion_range": null
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 0,
+          "harm": 0,
+          "equivalent": 0,
+          "uncertain": 1000
+        },
+        "wrong": 0,
+        "interval": [
+          0.0,
+          0.003682083896865671
+        ],
+        "missed": 0,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    },
+    {
+      "key": "rate-loss",
+      "title": "Başarı oranı düşüyor",
+      "target": "harm",
+      "mean": -25,
+      "why": "A’nın başarı olasılığı %50, B’nin %25. Tekrarlar sorunun içinde ortalanıyor.",
+      "advice": "Zarar kararını başarı düşüşünün belirsizlik aralığıyla birlikte oku.",
+      "q": 160,
+      "repeats": 4,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": true,
+      "stream": "",
+      "inputs": "f1f9d9def82c9c00702bec51842c70f8d19f48d1ee967072fa3d162dbc5f0d29",
+      "codes": "1111111111111111111111111111111311111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111113111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111131111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111131111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "transitions": {
+        "harm-harm": 995,
+        "uncertain-uncertain": 4,
+        "harm-uncertain": 1
+      },
+      "changes": {
+        "harm": {
+          "index": 355,
+          "after": "uncertain",
+          "reason": "Tek bir soru çıkarıldığında oran için aynı karar desteklenmiyor.",
+          "effect": -18.90625,
+          "events": null
+        }
+      },
+      "truth": [
+        -25
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 995,
+        "equivalent": 0,
+        "uncertain": 5
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 2,
+      "examples": {
+        "harm": {
+          "index": 0,
+          "events": null,
+          "reason": "Başarı oranındaki düşüş sınırı aştı.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": -26.40625,
+              "interval": [
+                -34.6009599560789,
+                -18.278363444816748
+              ],
+              "margin": 10.0,
+              "reason": "Aralığın tamamı kabul edilebilir kaybın ötesinde.",
+              "tail": null,
+              "deletion_range": [
+                -34.6009599560789,
+                -17.87243864297432
+              ]
+            }
+          ]
+        },
+        "uncertain": {
+          "index": 31,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": -19.21875,
+              "interval": [
+                -28.661060601291855,
+                -9.672414894083037
+              ],
+              "margin": 10.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+              "tail": null,
+              "deletion_range": null
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0,
+      "previous": {
+        "counts": {
+          "benefit": 0,
+          "harm": 996,
+          "equivalent": 0,
+          "uncertain": 4
+        },
+        "wrong": 0,
+        "interval": [
+          0.0,
+          0.003682083896865671
+        ],
+        "missed": 2,
+        "tested": 1000,
+        "wrong_absent": 0
+      }
+    }
+  ],
+  "python": "3.13.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "baseline": "06ae01ae3cf3d966c97313634c27a669ed66d03d5a0b84716382cdaa5b12bc6b",
+  "checksum": "68aa5003bfb69f210658a2df4ecfe713f83edc4bc8f5fec9d97437537d7fab5c"
+}

@@ -5,6 +5,7 @@ from __future__ import annotations
 from evalcore.adapters.base import AgentAdapter
 from evalcore.adapters.claude import ClaudeAdapter
 from evalcore.adapters.codex import CodexAdapter
+from evalcore.adapters.gemini import GeminiAdapter
 
 ADAPTER_REGISTRY: dict[str, AgentAdapter] = {}
 
@@ -27,3 +28,4 @@ def list_adapters() -> list[str]:
 
 register_adapter(ClaudeAdapter())
 register_adapter(CodexAdapter())
+register_adapter(GeminiAdapter())

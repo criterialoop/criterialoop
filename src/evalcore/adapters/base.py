@@ -83,6 +83,7 @@ class AdapterRunContext:
 class AgentAdapter(ABC):
     provider: str = "base"
     default_auth_volume: str = "evalcore-auth"
+    credential_file: str = ""
 
     @abstractmethod
     def check_auth_volume(
@@ -98,7 +99,7 @@ class AgentAdapter(ABC):
 
     @abstractmethod
     def build_auth_wrapper(self, *, persist_session: bool = False) -> str:
-        """Return bash script for `/control/run-wrapper.sh` enforcing ephemeral HOME + atomic auth sync."""
+        """Return bash script for `/control/run-wrapper.sh` enforcing ephemeral HOME and one-way credential input."""
 
     @abstractmethod
     def prepare_control(self, ctx: AdapterRunContext, assets_dir: Path) -> None:
@@ -135,3 +136,21 @@ class AgentAdapter(ABC):
         self, session_jsonl: Path, stderr_text: str
     ) -> str | None:
         """Return failure reason if authentication failed/expired, else None."""
+
+
+def ephemeral_wrapper(env: str, directory: str, filename: str) -> str:
+    """Read just the provider credential from stdin, never sync a candidate-writable volume."""
+    return f"""#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+export HOME="$(mktemp -d)"
+export {env}="{directory}"
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+mkdir -p "${{{env}}}"
+if [ -s "${{{env}}}/{filename}" ]; then
+  cat >/dev/null
+else
+  cat > "${{{env}}}/{filename}"
+fi
+exec "$@" < /control/prompt.txt
+"""

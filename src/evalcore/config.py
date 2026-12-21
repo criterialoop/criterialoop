@@ -120,26 +120,28 @@ def load_skill_registry(root: Path) -> dict[str, Any]:
 
 
 def estimate_api_equivalent_cost(
-    root: Path, model: str, tokens: TokenUsage | None
+    root: Path, model: str, tokens: TokenUsage | None, *, provider: str | None = None
 ) -> float | None:
-    if tokens is None:
-        return None
-    pricing = load_pricing_spec(root).get("models", {}).get(model)
-    if not pricing:
-        return None
-    cost = (
-        (tokens.input_tokens / 1_000_000) * float(pricing["input_per_mtok"])
-        + (tokens.cache_creation_input_tokens / 1_000_000)
-        * float(pricing.get("cache_write_per_mtok", pricing["input_per_mtok"]))
-        + (tokens.cache_read_input_tokens / 1_000_000)
-        * float(pricing.get("cache_read_per_mtok", pricing["input_per_mtok"]))
-        + (tokens.output_tokens / 1_000_000) * float(pricing["output_per_mtok"])
-    )
-    return round(cost, 6)
+    from evalcore.approval import plan_for
+    from evalcore.costs import KEYS, Rates, buckets, price
+    from evalcore.spending import settings
+
+    if (root / "specs/plan.yaml").exists():
+        rate = settings(root, plan_for(root)).rates.get(model)
+    else:
+        spec = load_pricing_spec(root)
+        if spec.get("currency") != "USD" or spec.get("schema_version") != 1:
+            return None
+        raw = spec.get("models", {}).get(model, {})
+        rate = Rates(**{k: raw.get(k + "_per_mtok") for k in KEYS})
+    cost = price(rate, buckets(provider or infer_provider(model), tokens))
+    return float(cost) if cost is not None else None
 
 
 def infer_provider(model: str) -> str:
     low = model.strip().lower()
+    if low.startswith("gemini-"):
+        return "gemini"
     if low.startswith(("gpt-", "o1", "o3", "o4", "codex", "openai/")):
         return "codex"
     return "claude"
@@ -157,16 +159,17 @@ def normalize_model_specs(
                 ModelSpec(
                     id=item,
                     provider=infer_provider(item),
-                    effort=default_effort,
+                    effort="default" if infer_provider(item) == "gemini" else default_effort,
                 )
             )
         elif isinstance(item, dict):
             mid = str(item["id"])
+            provider = str(item.get("provider") or infer_provider(mid))
             specs.append(
                 ModelSpec(
                     id=mid,
-                    provider=str(item.get("provider") or infer_provider(mid)),
-                    effort=str(item.get("effort") or default_effort),
+                    provider=provider,
+                    effort=str(item.get("effort") or ("default" if provider == "gemini" else default_effort)),
                 )
             )
         else:
@@ -422,7 +425,13 @@ def build_matrix(root: Path, study_id: str) -> list[MatrixRow]:
                         preload = str(c_params["preload_skill"])
                 eff_exec_mode: ExecutionMode = cond_spec.get("execution_mode", exec_mode)
 
-                for mspec in model_specs:
+                for profile_index, mspec in enumerate(model_specs):
+                    if phase == "calibration":
+                        gate = spec.get("calibration_gate") or {}
+                        if gate.get("pilot_scope") == "standard" and (
+                            gate["assignment"][task_id][profile_index] != condition
+                        ):
+                            continue
                     for rep in range(1, repetitions + 1):
                         rows.append(
                             MatrixRow(

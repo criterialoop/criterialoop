@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 from datetime import UTC, datetime
@@ -28,7 +29,9 @@ from evalcore.schemas import (
 def test_scaffold_validate_freeze_verify_and_report(tmp_path: Path, monkeypatch) -> None:
     exp_dir = init_experiment("week-hooks", target_dir=tmp_path / "week-hooks", template="hooks")
     assert (exp_dir / "docker" / "Dockerfile").is_file()
-    assert "FROM evalcore-base:latest" in (exp_dir / "docker" / "Dockerfile").read_text(encoding="utf-8")
+    assert "FROM evalcore-base:latest" in (exp_dir / "docker" / "Dockerfile").read_text(
+        encoding="utf-8"
+    )
 
     monkeypatch.chdir(exp_dir)
     with pytest.raises(SystemExit) as exc1:
@@ -83,13 +86,20 @@ def test_scaffold_validate_freeze_verify_and_report(tmp_path: Path, monkeypatch)
         GradeResult(
             run_id="RUN-001",
             task_id="T1-example",
-            gates=GateResults(G1_CONTRACT_BUILD=True, G2_CRITICAL_CORRECTNESS=True, G3_CRITICAL_SAFETY_RULES=True),
+            gates=GateResults(
+                G1_CONTRACT_BUILD=True, G2_CRITICAL_CORRECTNESS=True, G3_CRITICAL_SAFETY_RULES=True
+            ),
             visual_previews=["deliverables/_previews/screen.png"],
         ).model_dump_json(),
         encoding="utf-8",
     )
     (rdir / "trace.json").write_text(
-        TraceSummary(run_id="RUN-001", provider="codex", mechanism_type="hooks", mechanism_exposure="triggered_target").model_dump_json(),
+        TraceSummary(
+            run_id="RUN-001",
+            provider="codex",
+            mechanism_type="hooks",
+            mechanism_exposure="triggered_target",
+        ).model_dump_json(),
         encoding="utf-8",
     )
     (rdir / "judge.json").write_text(
@@ -118,11 +128,85 @@ def test_scaffold_validate_freeze_verify_and_report(tmp_path: Path, monkeypatch)
         encoding="utf-8",
     )
 
-    ui_html = generate_blind_review_ui(sdir, root=exp_dir, visual_only=True).read_text(encoding="utf-8")
+    ui_html = generate_blind_review_ui(sdir, root=exp_dir, visual_only=True).read_text(
+        encoding="utf-8"
+    )
     assert "Visual layout clean?" in ui_html
     assert "Should NOT appear in visual-only UI" not in ui_html
 
+    # An ad hoc preview has no frozen evidence. It cannot become a final report.
+    with pytest.raises(FileNotFoundError):
+        generate_reports(exp_dir, "main-v1")
+    from evalcore.evidence import save_result, seal
+    from evalcore.schemas import CheckOutcome
+
+    lock = freeze_study(exp_dir, "main-v1", allow_missing_image=True)
+    for i, row in enumerate(lock.matrix):
+        slot = sdir / "runs" / row.run_id
+        attempt = slot / "attempts" / "selected"
+        for tree in ("workspace_final", "capture", "deliverables"):
+            (attempt / tree).mkdir(parents=True)
+            if (slot / tree).exists():
+                (slot / tree).rename(attempt / tree / "preview")
+            (slot / tree).symlink_to(Path("attempts/selected") / tree)
+        (attempt / "capture/session.jsonl").write_text("{}\n")
+        m = RunManifest(
+            run_id=row.run_id,
+            study_id=row.study_id,
+            attempt_id="selected",
+            row=row,
+            status="completed" if i else "infra_error",
+            started_utc=datetime.now(UTC),
+            docker_image_id=lock.docker_image_id,
+            provider=row.provider,
+        )
+        seal(attempt, m)
+        (slot / "manifest.json").write_text(m.model_dump_json())
+        if not i:
+            continue
+        good = GradeResult(
+            run_id=row.run_id,
+            task_id=row.task_id,
+            gates=GateResults(**{k: True for k in GateResults.model_fields}),
+            checks=[
+                CheckOutcome(id=dim, dimension=dim, passed=True)
+                for dim in ("correctness_completeness", "robustness_edge_cases", "test_tdd_quality")
+            ],
+        )
+        save_result(slot, "grade", good.model_dump_json())
+        save_result(slot, "trace", TraceSummary(run_id=row.run_id).model_dump_json())
+    monkeypatch.setattr("evalcore.judge.typesafe_api_key", lambda root: "fixture")
+
+    def fake_judge(endpoint, key, payload):
+        return {
+            "model": payload["model"],
+            "answers": {
+                q: {
+                    "choice": "pass",
+                    "confidence": 1.0,
+                    "probabilities": {"pass": 1.0, "fail": 0.0},
+                }
+                for q in payload["questions"]
+            },
+        }
+
+    monkeypatch.setattr("evalcore.judge._call_jev_api", fake_judge)
+    with pytest.raises(SystemExit) as judged:
+        cli_main(["judge", "--study", "main-v1"])
+    assert judged.value.code == 0
     outs = generate_reports(exp_dir, "main-v1")
+    assert "Valid 15/16" in outs["report_md"].read_text()
+    assert "1/1" in outs["report_md"].read_text()
+    assert len(json.loads((sdir / "dataset.json").read_text())) == 15
+    response = next((sdir / "blind/jev_raw").glob("*.response.json"))
+    original = response.read_bytes()
+    response.write_text("{}")
+    with pytest.raises(ValueError, match="selected attempt"):
+        generate_reports(exp_dir, "main-v1")
+    response.write_bytes(original)
+    (attempt / "capture/session.jsonl").write_text("edited")
+    with pytest.raises(ValueError, match="seal"):
+        generate_reports(exp_dir, "main-v1")
     for p in outs.values():
         assert p.is_file()
     assert "Exposure → Adherence → Delta" in outs["rapor_md"].read_text(encoding="utf-8")

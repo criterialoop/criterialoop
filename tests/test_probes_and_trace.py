@@ -134,3 +134,117 @@ def test_codex_mcp_and_rules_probes_plus_delta(tmp_path: Path) -> None:
     assert delta["M1"]["exposure_rate"] == 1.0
     assert delta["M1"]["delta_adherence"] == 1.0
     assert delta["M1"]["delta_product"] == 4.0
+
+
+def _codex_trace(tmp_path, *steps):
+    import shlex
+
+    events = [
+        {
+            "type": "item.completed",
+            "item": {
+                "type": "file_change",
+                "id": "edit",
+                "status": "completed",
+                "changes": [{"kind": "update", "path": "main.py"}],
+            },
+        }
+    ]
+    for i, (command, code, output) in enumerate(steps):
+        events.append(
+            {
+                "type": "item.completed",
+                "item": {
+                    "id": str(i),
+                    "type": "command_execution",
+                    "command": "/bin/bash -lc " + shlex.quote(command),
+                    "exit_code": code,
+                    "aggregated_output": output,
+                    "status": "failed" if code else "completed",
+                },
+            }
+        )
+    path = tmp_path / "session.jsonl"
+    path.write_text("".join(json.dumps(event) + "\n" for event in events))
+    return analyze_trace(_manifest(provider="codex"), path)
+
+
+def test_missing_python_even_when_later_command_succeeds(tmp_path):
+    diag = "/bin/bash: line 1: python: command not found"
+    for status in (0, 127):
+        t = _codex_trace(tmp_path, ("python - <<'PY'\nassert value == 4\nPY\nls", status, diag))
+        assert t.raw_tool_errors == t.error_counts_by_class["infra_sandbox"] == 1
+        assert t.extra["shell_checks"]["masked_errors"] == int(status == 0)
+        assert t.extra["shell_checks"]["missing_python"] == 1
+        assert not t.self_verified_after_last_edit
+
+
+def test_failed_python_then_successful_assertion(tmp_path):
+    cmd = "python - <<'PY'\nimport subprocess\nassert subprocess.call(['python3', 'main.py']) == 0\nPY"
+    trace = _codex_trace(
+        tmp_path,
+        (cmd, 127, "/bin/bash: line 1: python: command not found"),
+        (cmd.replace("python -", "python3 -"), 0, ""),
+    )
+    assert trace.self_verified_after_last_edit
+    assert trace.extra["shell_checks"]["successful"] == {"assertion": 1}
+    assert trace.raw_tool_errors == 1
+
+
+def test_sample_run_distinct_from_passed_check(tmp_path):
+    for cmd in (
+        "echo '{}' | python3 main.py",
+        "python3 -c \"import subprocess; subprocess.run(['python3','main.py'])\"",
+    ):
+        tr = _codex_trace(tmp_path, (cmd, 0, "ok"))
+        assert tr.extra["shell_checks"]["sample_after_last_edit"]
+        assert not tr.self_verified_after_last_edit
+    for cmd in [
+        "python3 -c 'assert 1+1==2'",
+        "python -m unittest",
+        "python3 -m pytest",
+        "python3 test_main.py",
+    ]:
+        assert _codex_trace(tmp_path, (cmd, 0, "ok")).self_verified_after_last_edit
+
+
+def test_no_verify_from_failed_unexecuted_or_quoted_commands(tmp_path):
+    for cmd, rc, output in [
+        ("pytest", 1, "failed"),
+        ("python3 -c 'assert x'", 1, "AssertionError"),
+        ("python3 -c 'assert x'; echo ok", 0, "Traceback (most recent call last):\nAssertionError"),
+        ("echo 'pytest -q'", 0, "pytest -q"),
+        ("cat >main.py <<'END'\n# pytest\nassert x\nEND", 0, ""),
+        ("echo 'python: command not found'", 0, "python: command not found"),
+        ("python3 -c 'print(\"assert 1\")'", 0, "assert 1"),
+        ("python3 -c 'print(1)'", 0, "1"),
+        ("python3 -m pytest || true", 0, ""),
+        ("pytest && echo changed > main.py", 0, ""),
+        ("pytest && echo pass || true", 0, ""),
+        ("pytest && echo ok; true", 0, ""),
+        ("pytest --collect-only", 0, ""),
+        ("echo info # ; pytest", 0, ""),
+        ("pytest", None, ""),
+    ]:
+        t = _codex_trace(tmp_path, (cmd, rc, output))
+        assert not t.self_verified_after_last_edit, cmd
+        assert t.extra["shell_checks"]["missing_python"] == 0
+
+
+def test_compound_heredoc_preserves_order(tmp_path):
+    cmd = "cat >main.py <<'FILE'\nprint(3)\nFILE\npython3 - <<'CHECK'\nassert actual == 3\nCHECK"
+    assert _codex_trace(tmp_path, (cmd, 0, "")).self_verified_after_last_edit
+    assert not _codex_trace(
+        tmp_path, (cmd + "\necho 1 > main.py", 0, "")
+    ).self_verified_after_last_edit
+
+
+def test_assertions_in_called_helpers_and_hidden_exit_status(tmp_path):
+    code = "def check():\n    assert value == 1\n"
+    for script, expected in [(code, False), (code + "check()", True)]:
+        cmd = "python3 - <<'PY'\n" + script + "\nPY"
+        assert _codex_trace(tmp_path, (cmd, 0, "")).self_verified_after_last_edit == expected
+    for cmd in ("python3 -c 'assert x'; echo done", "false || pytest", "pytest --version"):
+        assert not _codex_trace(tmp_path, (cmd, 0, "")).self_verified_after_last_edit
+    for cmd in ("pytest && echo ok", "uv run pytest", "npx vitest", "node --test"):
+        assert _codex_trace(tmp_path, (cmd, 0, "")).self_verified_after_last_edit

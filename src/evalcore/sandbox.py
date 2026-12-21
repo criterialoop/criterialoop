@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
 import time
+import uuid
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -21,6 +23,7 @@ from evalcore.adapters.base import (
 )
 from evalcore.adapters.registry import get_adapter
 from evalcore.config import load_experiment_plugin, load_study_spec, sha256_text
+from evalcore.evidence import regular_tree
 from evalcore.injectors.base import InjectionContext, InjectionRecord
 from evalcore.injectors.registry import build_injector
 from evalcore.schemas import MatrixRow
@@ -54,6 +57,16 @@ def resolve_docker_assets_dir(root: Path | None = None) -> Path:
     raise FileNotFoundError("Could not locate Docker assets directory.")
 
 
+def python_profile() -> Path:
+    # Never source login scripts from an experiment-controlled directory.
+    return resolve_docker_assets_dir() / "python-path.sh"
+
+
+def python_profile_mount() -> list[str]:
+    # Also support previously built base images without replacing their tags.
+    return ["--mount", f"type=bind,src={python_profile()},dst=/etc/profile.d/99-evalcore-python.sh,readonly"]
+
+
 def docker_image_id(image: str) -> str | None:
     proc = subprocess.run(
         ["docker", "image", "inspect", "--format", "{{.Id}}", image],
@@ -69,6 +82,7 @@ def build_base_image(
     *,
     claude_cli_version: str | None = None,
     codex_cli_version: str | None = None,
+    gemini_cli_version: str | None = None,
 ) -> str:
     """Build the lean Layer-1 `evalcore-base` Docker image."""
     assets = resolve_docker_assets_dir()
@@ -80,6 +94,8 @@ def build_base_image(
         cmd.extend(["--build-arg", f"CLAUDE_CLI_VERSION={claude_cli_version}"])
     if codex_cli_version:
         cmd.extend(["--build-arg", f"CODEX_CLI_VERSION={codex_cli_version}"])
+    if gemini_cli_version:
+        cmd.extend(["--build-arg", f"GEMINI_CLI_VERSION={gemini_cli_version}"])
     cmd.append(str(assets))
     subprocess.run(cmd, check=True)
     img_id = docker_image_id(tag)
@@ -123,10 +139,60 @@ def resolve_auth_volume(root: Path, provider: str, adapter: AgentAdapter) -> str
 
 def resolve_docker_image(root: Path) -> str:
     spec = load_study_spec(root)
-    return (
-        os.environ.get("EVALCORE_DOCKER_IMAGE")
-        or str(spec.get("runtime", {}).get("docker_image") or BASE_IMAGE_DEFAULT)
+    if image := os.environ.get("EVALCORE_DOCKER_IMAGE"):
+        return image
+    # A mixed wizard study must use a single image across all profiles and phases.
+    if spec.get("research") and (image := os.environ.get("EVALCORE_GEMINI_IMAGE")):
+        pilot = spec["studies"][spec["research"]["pilot"]]
+        if any(m.get("provider") == "gemini" for m in pilot["models"]):
+            return image
+    return str(spec.get("runtime", {}).get("docker_image") or BASE_IMAGE_DEFAULT)
+
+
+def container_limits() -> list[str]:
+    return [
+        "--pull=never",
+        "--user",
+        "runner",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--pids-limit=512",
+        "--memory=4g",
+        "--cpus=2",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+    ]
+
+
+def read_credential(image_id: str, volume: str, provider: str) -> bytes:
+    """The agent never mounts the credential store, even read-only."""
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", volume):
+        raise ValueError("Expected a named Docker auth volume")
+    filename = get_adapter(provider).credential_file
+    if not re.fullmatch(r"[a-zA-Z0-9_.-]+", filename) or filename in {".", ".."}:
+        raise ValueError("Invalid provider credential filename")
+    result = subprocess.run(
+        [
+            "docker",
+            "run",
+            "--rm",
+            *container_limits(),
+            "--network=none",
+            "-v",
+            f"{volume}:/credentials:ro",
+            "--entrypoint",
+            "cat",
+            image_id,
+            f"/credentials/{filename}",
+        ],
+        capture_output=True,
+        check=True,
+        timeout=30,
     )
+    if not result.stdout.strip():
+        raise RuntimeError("Missing provider credential")
+    return result.stdout
 
 
 class StagedWorkspace:
@@ -155,7 +221,14 @@ class StagedWorkspace:
         self.image = image
         self.image_id = image_id
         self.lock_dir = lock_dir
-        self.git_env = git_env
+        # Keep Git configuration and the baseline outside the agent mount.
+        self.baseline_git = stage_dir / "baseline.git"
+        shutil.copytree(workspace / ".git", self.baseline_git)
+        self.git_env = {
+            **git_env,
+            "GIT_DIR": str(self.baseline_git),
+            "GIT_WORK_TREE": str(workspace),
+        }
         self._session_epoch = 1
         self.ephemeral_session_dir = stage_dir / "ephemeral_session_1"
 
@@ -232,11 +305,17 @@ class StagedWorkspace:
         )
 
         ws_mode = "ro" if readonly_workspace else "rw"
-        container_name = f"evalcore-{self.row.run_id.lower()}-t{turn_index}-{int(time.time())}"
+        hook_dir = self.stage_dir / f"hooks-{turn_index}"
+        hook_dir.mkdir(mode=0o777)
+        hook_dir.chmod(0o777)
+        container_name = f"evalcore-{uuid.uuid4().hex}"
         docker_cmd = [
             "docker",
             "run",
             "--rm",
+            "-i",
+            *container_limits(),
+            *python_profile_mount(),
             "--name",
             container_name,
             "-w",
@@ -246,18 +325,26 @@ class StagedWorkspace:
             "-v",
             f"{step_control}:/control:ro",
             "-v",
-            f"{step_capture_dir}:/capture:rw",
-            "-v",
-            adapter.auth_mount_spec(volume),
+            f"{hook_dir}:/capture:rw",
         ]
         if persist_dir is not None:
             docker_cmd.extend(["-v", f"{persist_dir}:/ephemeral-session:rw"])
         for ek, ev in adapter.docker_env(ctx).items():
             docker_cmd.extend(["-e", f"{ek}={ev}"])
-        docker_cmd.extend([self.image, "bash", "/control/run-wrapper.sh", *cmd_args])
+        docker_cmd.extend(
+            ["--entrypoint", "bash", self.image_id, "/control/run-wrapper.sh", *cmd_args]
+        )
 
         session_file = step_capture_dir / "session.jsonl"
         stderr_file = step_capture_dir / "stderr.txt"
+        from evalcore.spending import charge, execution_options
+        from evalcore.subscriptions import API_ENV, check_subscription
+
+        restricted = execution_options(self.root)["subscription_only"]
+        if restricted:
+            index = docker_cmd.index("--entrypoint")
+            docker_cmd[index:index] = [part for key in API_ENV for part in ("-e", key + "=")]
+
         started = time.monotonic()
         timed_out = False
         exit_code = 1
@@ -267,27 +354,54 @@ class StagedWorkspace:
             session_file.open("wb") as out_fh,
             stderr_file.open("wb") as err_fh,
         ):
-            try:
-                proc = subprocess.run(
-                    docker_cmd,
-                    stdout=out_fh,
-                    stderr=err_fh,
-                    timeout=eff_timeout,
-                    check=False,
-                )
-                exit_code = proc.returncode
-            except subprocess.TimeoutExpired:
-                timed_out = True
-                exit_code = 124
-                subprocess.run(
-                    ["docker", "rm", "-f", container_name],
-                    capture_output=True,
-                    check=False,
+            credential = read_credential(self.image_id, volume, eff_provider)
+            if restricted:
+                check_subscription(eff_provider, credential)
+            reserving = time.monotonic()
+            with charge(
+                self.root, self.row.study_id, "agent", eff_model, [self.row.run_id, turn_index]
+            ) as cost_record:
+                accounting = time.monotonic() - reserving
+                try:
+                    proc = subprocess.run(
+                        docker_cmd,
+                        input=credential,
+                        stdout=out_fh,
+                        stderr=err_fh,
+                        timeout=eff_timeout,
+                        check=False,
+                    )
+                    exit_code = proc.returncode
+                except subprocess.TimeoutExpired:
+                    timed_out = True
+                    exit_code = 124
+                    subprocess.run(
+                        ["docker", "rm", "-f", container_name],
+                        capture_output=True,
+                        check=False,
+                    )
+                settling = time.monotonic()
+                telemetry = adapter.parse_telemetry(session_file)
+                if eff_provider == "gemini" and telemetry.actual_models != [eff_model]:
+                    telemetry.is_error = True
+                    telemetry.tokens = None
+                    telemetry.terminal_subtype = "model_unverified"
+                cost_record.agent(
+                    eff_provider, telemetry, exit_code == 0 and not telemetry.is_error
                 )
 
-        elapsed = round(time.monotonic() - started, 3)
+            accounting += time.monotonic() - settling
+
+        # Hook logs are untrusted supplemental data. Only host-captured stdout
+        # and stderr can supply the canonical session and process exit status.
+        regular_tree(hook_dir)
+        for name in ("hook-events.jsonl", "guardrail-audit.jsonl", "workflow-state.json"):
+            if (hook_dir / name).is_file():
+                shutil.copyfile(hook_dir / name, step_capture_dir / name)
+        regular_tree(self.workspace)
+        # Keep the historical timing window, excluding waits and ledger work.
+        elapsed = round(time.monotonic() - started - accounting, 3)
         stderr_text = stderr_file.read_text(encoding="utf-8", errors="replace")
-        telemetry = adapter.parse_telemetry(session_file)
         hook_file = step_capture_dir / "hook-events.jsonl"
         return ContainerStepOutput(
             exit_code=exit_code,
@@ -302,13 +416,14 @@ class StagedWorkspace:
         )
 
     def current_patch(self) -> bytes:
-        subprocess.run(["git", "add", "-N", "."], cwd=self.workspace, env=self.git_env, check=False)
+        regular_tree(self.workspace)
+        subprocess.run(["git", "add", "-A", "."], cwd=self.workspace, env=self.git_env, check=True)
         diff_proc = subprocess.run(
             ["git", "diff", "--binary", "HEAD"],
             cwd=self.workspace,
             env=self.git_env,
             capture_output=True,
-            check=False,
+            check=True,
         )
         return diff_proc.stdout
 
@@ -323,6 +438,8 @@ class StagedWorkspace:
         cleanup_targets = set(self.injection.cleanup_before_diff)
         cleanup_targets.add(".claude")
         for rel in cleanup_targets:
+            if Path(rel).is_absolute() or ".." in Path(rel).parts:
+                raise ValueError("Invalid cleanup path")
             target = self.workspace / rel
             if target.is_symlink() or target.is_file():
                 target.unlink(missing_ok=True)
@@ -337,28 +454,21 @@ class StagedWorkspace:
         patch_out_path.write_bytes(self.current_patch())
 
         deliverables_dir.mkdir(parents=True, exist_ok=True)
-        status_proc = subprocess.run(
-            ["git", "status", "--porcelain"],
+        changed = subprocess.run(
+            ["git", "diff", "--name-only", "--no-renames", "-z", "HEAD"],
             cwd=self.workspace,
             env=self.git_env,
             capture_output=True,
-            text=True,
-            check=False,
+            check=True,
         )
-        for line in status_proc.stdout.splitlines():
-            if len(line) < 4:
+        for name in changed.stdout.split(b"\0"):
+            if not name:
                 continue
-            rel = line[3:].strip().strip('"')
-            if " -> " in rel:
-                rel = rel.split(" -> ", 1)[1]
+            rel = Path(os.fsdecode(name))
+            if rel.is_absolute() or ".." in rel.parts:
+                raise ValueError("Invalid deliverable path")
             src_file = self.workspace / rel
-            if (
-                src_file.is_file()
-                and not src_file.is_symlink()
-                and src_file.stat().st_size <= 64 * 1024 * 1024
-                and ".git" not in Path(rel).parts
-                and "node_modules" not in Path(rel).parts
-            ):
+            if src_file.is_file() and "node_modules" not in rel.parts:
                 dst_file = deliverables_dir / rel
                 dst_file.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src_file, dst_file)
@@ -387,13 +497,25 @@ def stage_workspace(
     image = resolve_docker_image(root)
     img_id = docker_image_id(image)
     lock_dir = root / "artifacts" / row.study_id
+    from evalcore.runner import load_or_verify_freeze
+
+    lock = load_or_verify_freeze(root, row.study_id)
+    if row not in lock.matrix or not img_id or lock.docker_image_id != img_id:
+        raise ValueError("Frozen image changed")
+    regular_tree(starter_dir)
 
     with tempfile.TemporaryDirectory(prefix=f"evalcore-{row.run_id}-") as tmp:
         stage = Path(tmp)
         workspace = stage / "workspace"
         control = stage / "control"
         control.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(starter_dir, workspace)
+        shutil.copytree(
+            starter_dir,
+            workspace,
+            ignore=shutil.ignore_patterns(
+                "__pycache__", "node_modules", ".DS_Store", ".pytest_cache", ".git"
+            ),
+        )
 
         git_env = {
             **os.environ,

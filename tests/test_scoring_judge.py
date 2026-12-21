@@ -112,7 +112,7 @@ def test_anchor_overlay_diff_omits_binaries_and_strip_git_binary(tmp_path: Path)
     assert "+ok" in cleaned
 
 
-def test_jev_char_budget_retry_shrink_cache_and_jev_prob(
+def test_jev_rejects_truncation_and_stale_cache(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     (tmp_path / "specs").mkdir()
@@ -149,18 +149,22 @@ def test_jev_char_budget_retry_shrink_cache_and_jev_prob(
 
     monkeypatch.setattr("evalcore.judge._call_jev_api", fake_call)
     cache = tmp_path / "jev_raw"
-    res = {
-        r.item_id: r
-        for r in evaluate_state_with_jev(
-            tmp_path,
-            "A" * 7000,
-            [{"id": "q1", "question": "Q1", "binary": True}, {"id": "q2", "question": "Q2", "binary": True}],
-            cache,
-            "blind1",
-            blind_code="blind1",
-        )
-    }
-    assert len(calls) >= 3 and calls[0] > calls[-1]
+    def ask(text):
+        return {r.item_id:r for r in evaluate_state_with_jev(
+            tmp_path, text, [{"id":"q1","question":"Q1","binary":True},
+            {"id":"q2","question":"Q2","binary":True}],cache,"blind1",blind_code="blind1")}
+
+    for text in (state, "# Read CLAUDE.md", "see AGENTS.md"):
+        with pytest.raises(ValueError,match="Blind evidence"):
+            ask(text)
+    assert not calls
+    with pytest.raises(JevTokenLimitError):
+        ask("A"*7000)
+    res=ask("safe")
+    assert ask("safe")==res
+    with pytest.raises(ValueError, match="cache mismatch"):
+        ask("different")
+    assert calls==[7000,4,4]
     assert res["q1"].source == "jev" and res["q1"].score_fraction == 1.0
     assert res["q2"].source == "jev_prob" and res["q2"].score_fraction == 0.78
     assert res["q2"].needs_human_review is False

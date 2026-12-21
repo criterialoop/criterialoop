@@ -113,8 +113,9 @@ class FreezeLock(BaseModel):
     cli_versions: dict[str, str] = Field(default_factory=dict)
     claude_cli_version: str | None = None
     codex_cli_version: str | None = None
-    judge_model: str
+    judge_model: str | None
     file_hashes: dict[str, str]
+    prerequisite_sha256: str | None = None
     matrix: list[MatrixRow]
 
 
@@ -160,6 +161,8 @@ class RunManifest(BaseModel):
     api_equivalent_cost_usd: float | None = None
     subscription_billed: bool = True
     failure_reason: str | None = None
+    evidence_hashes: dict[str, str] = Field(default_factory=dict)
+    evidence_sha256: str | None = None
     capture_files: list[str] = Field(default_factory=list)
     injection_metadata: dict[str, Any] = Field(default_factory=dict)
 
@@ -317,6 +320,7 @@ class DimensionScore(BaseModel):
 
 
 class ScoreCard(BaseModel):
+    effort: str = "medium"
     schema_version: int = 1
     run_id: str
     study_id: str
@@ -336,6 +340,9 @@ class ScoreCard(BaseModel):
     gate_capped: bool = False
     passed: bool | None = None
     dimensions: list[DimensionScore] = Field(default_factory=list)
+
+    # New research plans keep the human decision independent of the local numeric score.
+    human_passed: bool | None = None
 
     # Separate 0-10 Process & Recovery Score
     process_score: float | None = None

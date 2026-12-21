@@ -9,6 +9,7 @@ from evalcore.adapters.base import (
 )
 from evalcore.adapters.claude import ClaudeAdapter
 from evalcore.adapters.codex import CodexAdapter
+from evalcore.adapters.gemini import GeminiAdapter
 from evalcore.adapters.registry import (
     ADAPTER_REGISTRY,
     get_adapter,
@@ -22,6 +23,7 @@ __all__ = [
     "AgentAdapter",
     "ClaudeAdapter",
     "CodexAdapter",
+    "GeminiAdapter",
     "NormalizedEvent",
     "SessionTelemetry",
     "get_adapter",

@@ -1,6 +1,8 @@
 schema_version: 1
 # USD per 1M tokens — API equivalent estimator (NOT subscription billing)
 currency: USD
+# Optional USD per dispatched request, keyed by exact judge model.
+judges: {}
 models:
   claude-sonnet-5-5:
     input_per_mtok: 3.00

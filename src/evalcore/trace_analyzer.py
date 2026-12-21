@@ -16,6 +16,7 @@ from evalcore.schemas import (
     ToolErrorEvent,
     TraceSummary,
 )
+from evalcore.shell_checks import inspect_shell, unwrap
 
 EDIT_TOOLS = frozenset({"Write", "Edit", "MultiEdit", "NotebookEdit"})
 READ_TOOLS = frozenset({"Read", "Glob", "Grep", "LS", "Skill"})
@@ -39,7 +40,7 @@ EXPECTED_NEGATIVE_CMD_PATTERNS = (
 VERIFY_CMD_PATTERNS = (
     re.compile(
         r"\b(pytest|unittest|vitest|jest|npm\s+(run\s+)?(test|build|lint|typecheck)|"
-        r"tsc\b|ruff\b|mypy\b|node\s+render|ffmpeg|ffprobe|soffice|libreoffice|"
+        r"tsc\b|ruff\b|mypy\b|node\s+(?:render|--test)|pnpm\s+test|ffmpeg|ffprobe|soffice|libreoffice|"
         r"psql\b|EXPLAIN|playwright|curl\s+.*localhost|"
         r"pg_local\.sh\s+test|build_release\.py|recalc\.py|pdftoppm|pdftotext|"
         r"remotion\s+render|python3?\s+build_model\.py)\b",
@@ -52,7 +53,7 @@ _HEREDOC_BODY_RE = re.compile(
     re.DOTALL,
 )
 _BASH_REDIRECT_RE = re.compile(
-    r"(?:^|[;&|]\s*)(?:cat|echo|printf)\s+[^|;&\n]*?>>?\s*[\"']?([^\"'\s;|&]+)[\"']?"
+    r"(?:^|[;&|\n]\s*)(?:cat|echo|printf)\s+[^|;&\n]*?>>?\s*[\"']?([^\"'\s;|&]+)[\"']?"
 )
 _BASH_TEE_RE = re.compile(r"\btee\s+(?:-a\s+)?[\"']?([^\"'\s;|&]+)[\"']?")
 _BASH_SED_INPLACE_RE = re.compile(
@@ -120,7 +121,7 @@ def _extract_bash_written_paths(cmd: str) -> tuple[list[str], int]:
     if not cmd.strip():
         return [], -1
 
-    shell_headers = _HEREDOC_BODY_RE.sub(r"\1", cmd)
+    shell_headers = _HEREDOC_BODY_RE.sub(lambda m: m[1].ljust(len(m[0])), cmd)
     raw_matches: list[tuple[str, int]] = []
     for pat in (_BASH_REDIRECT_RE, _BASH_TEE_RE, _BASH_SED_INPLACE_RE):
         for m in pat.finditer(shell_headers):
@@ -179,6 +180,10 @@ def analyze_trace(
     last_edit_seq: float | None = None
     last_code_edit_seq: float | None = None
     last_verify_seq: float | None = None
+    last_sample_seq: float | None = None
+    masked_errors = 0
+    missing_python = 0
+    check_counts: dict[str, int] = {}
 
     error_events: list[ToolErrorEvent] = []
     seen_error_sigs: dict[str, int] = {}
@@ -213,7 +218,7 @@ def analyze_trace(
             elif tname in READ_TOOLS and first_edit_turn is None:
                 read_steps_before_first_edit += 1
             elif tname == "Bash":
-                cmd = str(tinput.get("command") or "")
+                cmd = unwrap(str(tinput.get("command") or ""))
                 bash_writes, last_write_pos = _extract_bash_written_paths(cmd)
                 if bash_writes:
                     if first_edit_turn is None:
@@ -230,12 +235,9 @@ def analyze_trace(
                 ):
                     read_steps_before_first_edit += 1
 
-                verify_hits = [m.start() for p in VERIFY_CMD_PATTERNS for m in p.finditer(cmd)]
-                if verify_hits:
-                    if not bash_writes:
-                        last_verify_seq = float(seq)
-                    elif last_write_pos < 0 or max(verify_hits) > last_write_pos:
-                        tool_uses[tid]["compound_verify"] = True
+                shell = inspect_shell(cmd, VERIFY_CMD_PATTERNS)
+                tool_uses[tid]["shell"] = shell
+                tool_uses[tid]["after_write"] = shell.position > last_write_pos
 
         elif ev.kind == "tool_result":
             seq += 1
@@ -246,23 +248,46 @@ def analyze_trace(
             is_err = ev.is_error
             text = ev.content
 
-            if tname == "Bash":
-                if call.get("compound_verify") and not is_err:
-                    last_verify_seq = float(call["seq"]) + 0.5
+            interpreter_error = False
+            if tname == "Bash" and (shell := call.get("shell")):
+                interpreter_error = shell.missing_python(text)
+                missing_python += int(interpreter_error)
+                if not is_err and (interpreter_error or shell.failed_check(text)):
+                    is_err = True
+                    masked_errors += 1
+                # Count completed checks only. Ordering comes from dispatch, not result arrival.
+                recorded = ev.raw or {}
+                completed = recorded.get("type") != "command_execution" or (
+                    recorded.get("exit_code") == 0
+                    and recorded.get("status") in (None, "completed")
+                )
+                passed = completed and shell.status_visible and not is_err and call["after_write"]
+                if passed:
+                    check_counts[shell.kind] = check_counts.get(shell.kind, 0) + 1
+                    when = call["seq"] + 0.5
+                    if shell.kind == "sample":
+                        last_sample_seq = max(last_sample_seq or 0, when)
+                    else:
+                        last_verify_seq = max(last_verify_seq or 0, when)
                 cmd = str(tinput.get("command") or "")
-                if any(p.search(cmd) for p in EXPECTED_NEGATIVE_CMD_PATTERNS):
+                if shell.kind == "test" or (
+                    shell.kind and any(p.search(cmd) for p in EXPECTED_NEGATIVE_CMD_PATTERNS)
+                ):
                     if is_err and not prod_edited:
                         if any(p.search(text) for p in ASSERTION_FAILURE_PATTERNS) and not any(
                             p.search(text) for p in SYNTAX_IMPORT_FAILURE_PATTERNS
                         ):
                             red_test_before_prod_edit = True
-                    elif not is_err and prod_edited:
+                    elif passed and prod_edited:
                         green_test_after_prod_edit = True
 
             if is_err:
-                err_class, summary = _classify_error(
-                    tname, tinput, text, seen_error_sigs, prod_edited
-                )
+                if interpreter_error:
+                    err_class, summary = "infra_sandbox", "infra:python_command_not_found"
+                else:
+                    err_class, summary = _classify_error(
+                        tname, tinput, text, seen_error_sigs, prod_edited
+                    )
                 chained = (
                     last_error_seq is not None
                     and (seq - last_error_seq) <= 3
@@ -374,5 +399,17 @@ def analyze_trace(
         mcp_calls=list(exp_res.extra.get("mcp_calls", [])),
         handoff_files=handoff_files,
         probe_outcomes=probes,
-        extra=dict(exp_res.extra or {}),
+        extra={
+            **(exp_res.extra or {}),
+            "shell_checks": {
+                "successful": check_counts,
+                "masked_errors": masked_errors,
+                "missing_python": missing_python,
+                "sample_after_last_edit": (
+                    effective_edit_seq is not None
+                    and last_sample_seq is not None
+                    and last_sample_seq > effective_edit_seq
+                ),
+            },
+        },
     )

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="studio" content="STUDIO_TOKEN" />
+    <title>Evalcore · Araştırma stüdyosu</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script defer src="/studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="#home" class="brand"
+          ><svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">
+            <rect width="34" height="34" fill="#123f3d" rx="10" />
+            <path
+              d="M9 24v-7m8 7V9m8 15V13"
+              stroke="#a4f2c7"
+              stroke-width="3.6"
+              stroke-linecap="round"
+            /></svg
+          >Evalcore <span>Studio</span></a
+        >
+        <nav>
+          <a href="#home">Araştırmalar</a><a href="#cases">Vaka bankası</a
+          ><a href="#history">Geçmiş</a><a href="#validation">Simülasyonlar</a
+          ><a href="#help">Rehber</a><a href="#settings">Ayarlar</a>
+        </nav>
+        <a class="button primary" href="#new">＋ Yeni araştırma</a>
+      </div>
+    </header>
+    <main class="wrap" id="app"></main>
+    <div id="notice" hidden role="alert"></div>
+    <dialog>
+      <div class="bar">
+        <h2 id="dialog-title"></h2>
+        <button data-do="close" aria-label="Kapat">✕</button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <footer class="wrap">
+      <span class="dot"></span> Yerel çalışma alanı <span>·</span> Evalcore Studio
+    </footer>
+  </body>
+</html>

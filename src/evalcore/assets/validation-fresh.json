@@ -1,0 +1,1695 @@
+{
+  "schema": 3,
+  "source": "fresh",
+  "groups": [
+    {
+      "seed": 37190413,
+      "draws": 1000,
+      "cases": [
+        {
+          "key": "mid",
+          "title": "Kısmen ortak başarılar",
+          "truth": "benefit",
+          "n": 208,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "addd77e73140b09191d50c66bb157b2b874c39f146a41e0837d9bbf6ac13f43b",
+          "rate": true,
+          "effects": [
+            23
+          ],
+          "cap": 0,
+          "pairs": {
+            "uncertain-uncertain": 583,
+            "benefit-benefit": 300,
+            "uncertain-benefit": 117
+          },
+          "examples": {
+            "uncertain-uncertain": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 22.596153846153847,
+                "interval": [
+                  7.490171646422894,
+                  37.35228579319569
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 22.596153846153847,
+                "interval": [
+                  9.042348612072004,
+                  36.26260183003849
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 22.596153846153847,
+                "interval": [
+                  9.042348612072004,
+                  36.26260183003849
+                ],
+                "method": "bounded-single"
+              }
+            },
+            "benefit-benefit": {
+              "index": 1,
+              "old": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 29.807692307692307,
+                "interval": [
+                  15.126060051163481,
+                  43.94855869603038
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 29.807692307692307,
+                "interval": [
+                  16.586747029688098,
+                  43.154778372190435
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 29.807692307692307,
+                "interval": [
+                  16.586747029688098,
+                  43.154778372190435
+                ],
+                "method": "bounded-single"
+              }
+            },
+            "uncertain-benefit": {
+              "index": 23,
+              "old": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 24.51923076923077,
+                "interval": [
+                  9.18818698027808,
+                  39.33206587305244
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 24.51923076923077,
+                "interval": [
+                  10.766295477400334,
+                  38.37111442994852
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 24.51923076923077,
+                "interval": [
+                  10.766295477400334,
+                  38.37111442994852
+                ],
+                "method": "bounded-single"
+              }
+            }
+          },
+          "old": {
+            "correct": 300,
+            "held": 700,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 700,
+              "benefit": 300
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 417,
+            "held": 583,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 583,
+              "benefit": 417
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 417,
+            "held": 583,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 583,
+              "benefit": 417
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "reverse",
+          "title": "Yüksek başlangıçtan düşüş",
+          "truth": "harm",
+          "n": 192,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "9ca07a05a23c7cb3629f4f9e5ee3c04696937023e213c48e7d115229a3ecc589",
+          "rate": true,
+          "effects": [
+            -24
+          ],
+          "cap": 0,
+          "pairs": {
+            "harm-harm": 397,
+            "uncertain-uncertain": 460,
+            "uncertain-harm": 143
+          },
+          "examples": {
+            "harm-harm": {
+              "index": 0,
+              "old": {
+                "result": "harm",
+                "reason": "Başarı oranındaki düşüş sınırı aştı.",
+                "effect": -27.604166666666668,
+                "interval": [
+                  -42.24315631902691,
+                  -12.702060923395209
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "harm",
+                "reason": "Başarı oranındaki düşüş sınırı aştı.",
+                "effect": -27.604166666666668,
+                "interval": [
+                  -41.13181847544061,
+                  -14.13776486956051
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "harm",
+                "reason": "Başarı oranındaki düşüş sınırı aştı.",
+                "effect": -27.604166666666668,
+                "interval": [
+                  -41.13181847544061,
+                  -14.13776486956051
+                ],
+                "method": "bounded-single"
+              }
+            },
+            "uncertain-uncertain": {
+              "index": 1,
+              "old": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": -18.75,
+                "interval": [
+                  -33.735638153856584,
+                  -3.7916023925943065
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": -18.75,
+                "interval": [
+                  -32.282307429382854,
+                  -5.2975582588611125
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": -18.75,
+                "interval": [
+                  -32.282307429382854,
+                  -5.2975582588611125
+                ],
+                "method": "bounded-single"
+              }
+            },
+            "uncertain-harm": {
+              "index": 27,
+              "old": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": -22.916666666666668,
+                "interval": [
+                  -36.84948869009119,
+                  -9.351626991150574
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "harm",
+                "reason": "Başarı oranındaki düşüş sınırı aştı.",
+                "effect": -22.916666666666668,
+                "interval": [
+                  -35.45284835271039,
+                  -10.563976341230674
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "harm",
+                "reason": "Başarı oranındaki düşüş sınırı aştı.",
+                "effect": -22.916666666666668,
+                "interval": [
+                  -35.45284835271039,
+                  -10.563976341230674
+                ],
+                "method": "bounded-single"
+              }
+            }
+          },
+          "old": {
+            "correct": 397,
+            "held": 603,
+            "wrong": 0,
+            "counts": {
+              "harm": 397,
+              "uncertain": 603
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 540,
+            "held": 460,
+            "wrong": 0,
+            "counts": {
+              "harm": 540,
+              "uncertain": 460
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 540,
+            "held": 460,
+            "wrong": 0,
+            "counts": {
+              "harm": 540,
+              "uncertain": 460
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "paired",
+          "title": "Ortak zorluk, küçük artış",
+          "truth": "benefit",
+          "n": 256,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "f1b6799e0ec0dfee0c73b2bd5a82d5bf5da49c665361cac01f23950fa99bd71e",
+          "rate": true,
+          "effects": [
+            17
+          ],
+          "cap": 0,
+          "pairs": {
+            "uncertain-benefit": 72,
+            "uncertain-uncertain": 743,
+            "benefit-benefit": 185
+          },
+          "examples": {
+            "uncertain-benefit": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Tek bir soru çıkarıldığında oran için aynı karar desteklenmiyor.",
+                "effect": 18.75,
+                "interval": [
+                  10.087715788710483,
+                  28.730227970580646
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 18.75,
+                "interval": [
+                  10.598883275784754,
+                  27.611181714030675
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 18.75,
+                "interval": [
+                  10.598883275784754,
+                  27.611181714030675
+                ],
+                "method": "bounded-single"
+              }
+            },
+            "uncertain-uncertain": {
+              "index": 3,
+              "old": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 16.40625,
+                "interval": [
+                  8.103497904758683,
+                  26.01766740944882
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 16.40625,
+                "interval": [
+                  8.567158692258747,
+                  24.943330290007726
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 16.40625,
+                "interval": [
+                  8.567158692258747,
+                  24.943330290007726
+                ],
+                "method": "bounded-single"
+              }
+            },
+            "benefit-benefit": {
+              "index": 7,
+              "old": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 19.921875,
+                "interval": [
+                  10.38085957898467,
+                  30.504111451949356
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 19.921875,
+                "interval": [
+                  11.101359161622781,
+                  29.349566009672845
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 19.921875,
+                "interval": [
+                  11.101359161622781,
+                  29.349566009672845
+                ],
+                "method": "bounded-single"
+              }
+            }
+          },
+          "old": {
+            "correct": 185,
+            "held": 815,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 815,
+              "benefit": 185
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 257,
+            "held": 743,
+            "wrong": 0,
+            "counts": {
+              "benefit": 257,
+              "uncertain": 743
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 257,
+            "held": 743,
+            "wrong": 0,
+            "counts": {
+              "benefit": 257,
+              "uncertain": 743
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "ceiling",
+          "title": "Tavana yakın başarı",
+          "truth": "benefit",
+          "n": 144,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "9ae74da20f00ca9dd6efc89bef9240425430a48dff27b2d00f4b597490b475af",
+          "rate": true,
+          "effects": [
+            22
+          ],
+          "cap": 0,
+          "pairs": {
+            "uncertain-uncertain": 560,
+            "benefit-benefit": 389,
+            "uncertain-benefit": 51
+          },
+          "examples": {
+            "uncertain-uncertain": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 9.722222222222221,
+                "interval": [
+                  -2.4092168481497644,
+                  22.75011835372629
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 9.722222222222221,
+                "interval": [
+                  -1.802435698833449,
+                  21.450770064937075
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 9.722222222222221,
+                "interval": [
+                  -1.802435698833449,
+                  21.450770064937075
+                ],
+                "method": "bounded-single"
+              }
+            },
+            "benefit-benefit": {
+              "index": 1,
+              "old": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 24.305555555555557,
+                "interval": [
+                  14.894372591495308,
+                  37.27969805248277
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 24.305555555555557,
+                "interval": [
+                  14.550190319599476,
+                  35.86996664529272
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 24.305555555555557,
+                "interval": [
+                  14.550190319599476,
+                  35.86996664529272
+                ],
+                "method": "bounded-single"
+              }
+            },
+            "uncertain-benefit": {
+              "index": 37,
+              "old": {
+                "result": "uncertain",
+                "reason": "Tek bir soru çıkarıldığında oran için aynı karar desteklenmiyor.",
+                "effect": 21.52777777777778,
+                "interval": [
+                  10.48327000735858,
+                  34.74687030933872
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 21.52777777777778,
+                "interval": [
+                  10.55636020434525,
+                  33.32698471294373
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 21.52777777777778,
+                "interval": [
+                  10.55636020434525,
+                  33.32698471294373
+                ],
+                "method": "bounded-single"
+              }
+            }
+          },
+          "old": {
+            "correct": 389,
+            "held": 611,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 611,
+              "benefit": 389
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 440,
+            "held": 560,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 560,
+              "benefit": 440
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 440,
+            "held": 560,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 560,
+              "benefit": 440
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "near",
+          "title": "Sınırın bir puan altında",
+          "truth": "equivalent",
+          "n": 224,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "a11c73d144cdc818b4b32d4607131b96ca1092253bc0bcda5eb06b5d86c683f6",
+          "rate": true,
+          "effects": [
+            9
+          ],
+          "cap": 0,
+          "pairs": {
+            "uncertain-uncertain": 999,
+            "benefit-benefit": 1
+          },
+          "examples": {
+            "uncertain-uncertain": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 6.25,
+                "interval": [
+                  -7.099580747506984,
+                  19.72170782706577
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 6.25,
+                "interval": [
+                  -5.707052004512647,
+                  18.29537862280466
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 6.25,
+                "interval": [
+                  -5.707052004512647,
+                  18.29537862280466
+                ],
+                "method": "bounded-single"
+              }
+            },
+            "benefit-benefit": {
+              "index": 804,
+              "old": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 22.767857142857142,
+                "interval": [
+                  10.486703409812037,
+                  35.46530757782698
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 22.767857142857142,
+                "interval": [
+                  11.629472184872114,
+                  34.256985050819196
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 22.767857142857142,
+                "interval": [
+                  11.629472184872114,
+                  34.256985050819196
+                ],
+                "method": "bounded-single"
+              }
+            }
+          },
+          "old": {
+            "correct": 0,
+            "held": 999,
+            "wrong": 1,
+            "counts": {
+              "uncertain": 999,
+              "benefit": 1
+            },
+            "upper": 0.007933576283629507
+          },
+          "plain": {
+            "correct": 0,
+            "held": 999,
+            "wrong": 1,
+            "counts": {
+              "uncertain": 999,
+              "benefit": 1
+            },
+            "upper": 0.007933576283629507
+          },
+          "current": {
+            "correct": 0,
+            "held": 999,
+            "wrong": 1,
+            "counts": {
+              "uncertain": 999,
+              "benefit": 1
+            },
+            "upper": 0.007933576283629507
+          }
+        },
+        {
+          "key": "limit",
+          "title": "Bağımlı sonuçlar, tam eşik",
+          "truth": "boundary",
+          "n": 210,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "f81817786d4d53e1081aaa9da4cdb66ff8c2ae74463229c5002902cf3d0ff5ce",
+          "rate": true,
+          "effects": [
+            -10
+          ],
+          "cap": 0,
+          "pairs": {
+            "uncertain-uncertain": 1000
+          },
+          "examples": {
+            "uncertain-uncertain": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": -17.142857142857142,
+                "interval": [
+                  -31.177430786372984,
+                  -3.2582671682785502
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": -17.142857142857142,
+                "interval": [
+                  -29.790789850289734,
+                  -4.664396071909405
+                ],
+                "method": "bounded-single"
+              },
+              "current": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": -17.142857142857142,
+                "interval": [
+                  -29.790789850289734,
+                  -4.664396071909405
+                ],
+                "method": "bounded-single"
+              }
+            }
+          },
+          "old": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "repeat3",
+          "title": "Üç tekrarlı orta fark",
+          "truth": "benefit",
+          "n": 180,
+          "draws": 1000,
+          "repeats": 3,
+          "inputs": "285cf6b8896e9b64eeb08d473b2cbbf0d60f96ddb6237a18a420e83229c743ac",
+          "rate": true,
+          "effects": [
+            21
+          ],
+          "cap": 0,
+          "pairs": {
+            "uncertain-uncertain": 168,
+            "benefit-benefit": 832
+          },
+          "examples": {
+            "uncertain-uncertain": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 15.740740740740742,
+                "interval": [
+                  7.492686799581705,
+                  24.290627843000134
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 15.740740740740742,
+                "interval": [
+                  7.492686799581705,
+                  24.290627843000134
+                ],
+                "method": "bounded-mixture"
+              },
+              "current": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 15.740740740740742,
+                "interval": [
+                  7.492686799581705,
+                  24.290627843000134
+                ],
+                "method": "bounded-mixture"
+              }
+            },
+            "benefit-benefit": {
+              "index": 1,
+              "old": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 21.666666666666668,
+                "interval": [
+                  14.021549734554384,
+                  30.02601646830918
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 21.666666666666668,
+                "interval": [
+                  14.021549734554384,
+                  30.02601646830918
+                ],
+                "method": "bounded-mixture"
+              },
+              "current": {
+                "result": "benefit",
+                "reason": "Başarı kazancı seçilen farkı aşıyor.",
+                "effect": 21.666666666666668,
+                "interval": [
+                  14.021549734554384,
+                  30.02601646830918
+                ],
+                "method": "bounded-mixture"
+              }
+            }
+          },
+          "old": {
+            "correct": 832,
+            "held": 168,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 168,
+              "benefit": 832
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 832,
+            "held": 168,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 168,
+              "benefit": 832
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 832,
+            "held": 168,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 168,
+              "benefit": 832
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "similar",
+          "title": "Beş tekrarlı yakın oranlar",
+          "truth": "equivalent",
+          "n": 300,
+          "draws": 1000,
+          "repeats": 5,
+          "inputs": "2faa56425bf1462315cbd5bbe52a20f540b91dca04ad4bbe581ee683274f905b",
+          "rate": true,
+          "effects": [
+            1
+          ],
+          "cap": 0,
+          "pairs": {
+            "equivalent-equivalent": 1000
+          },
+          "examples": {
+            "equivalent-equivalent": {
+              "index": 0,
+              "old": {
+                "result": "equivalent",
+                "reason": "Başarı farkı pratik eşdeğerlik aralığında.",
+                "effect": 1.6,
+                "interval": [
+                  -1.036750906335282,
+                  4.207783919824326
+                ],
+                "method": "bounded-mixture"
+              },
+              "plain": {
+                "result": "equivalent",
+                "reason": "Başarı farkı pratik eşdeğerlik aralığında.",
+                "effect": 1.6,
+                "interval": [
+                  -1.036750906335282,
+                  4.207783919824326
+                ],
+                "method": "bounded-mixture"
+              },
+              "current": {
+                "result": "equivalent",
+                "reason": "Başarı farkı pratik eşdeğerlik aralığında.",
+                "effect": 1.6,
+                "interval": [
+                  -1.036750906335282,
+                  4.207783919824326
+                ],
+                "method": "bounded-mixture"
+              }
+            }
+          },
+          "old": {
+            "correct": 1000,
+            "held": 0,
+            "wrong": 0,
+            "counts": {
+              "equivalent": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 1000,
+            "held": 0,
+            "wrong": 0,
+            "counts": {
+              "equivalent": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 1000,
+            "held": 0,
+            "wrong": 0,
+            "counts": {
+              "equivalent": 1000
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "fast",
+          "title": "Sınırlı süre, çarpık kazanç",
+          "truth": "benefit",
+          "n": 192,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "99451f644e44365aa481e20151ff9a8501702659a6c408d2e26325a3672a6eaf",
+          "rate": false,
+          "effects": [
+            33,
+            0,
+            0
+          ],
+          "cap": 120,
+          "pairs": {
+            "uncertain-benefit": 1000
+          },
+          "examples": {
+            "uncertain-benefit": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 33.79312427280427,
+                "interval": [
+                  32.74461122914074,
+                  34.8416373164678
+                ],
+                "method": "paired-t"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 33.79312427280427,
+                "interval": [
+                  32.74461122914074,
+                  34.8416373164678
+                ],
+                "method": "paired-t"
+              },
+              "current": {
+                "result": "benefit",
+                "reason": "Toplam süre kazancı seçilen farkı aşıyor. İki kalite sınırı da karşılandı.",
+                "effect": 33.79312427280427,
+                "interval": [
+                  28.882838407002467,
+                  36.68373631320044
+                ],
+                "method": "bounded-time"
+              }
+            }
+          },
+          "old": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 1000,
+            "held": 0,
+            "wrong": 0,
+            "counts": {
+              "benefit": 1000
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "slow",
+          "title": "Sınırlı süre, çarpık kayıp",
+          "truth": "harm",
+          "n": 231,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "8632e4a29ec3f9153a63b701b5a0de72df6828ee2b96fb761aba63fb7303a59e",
+          "rate": false,
+          "effects": [
+            -31,
+            0,
+            0
+          ],
+          "cap": 120,
+          "pairs": {
+            "uncertain-harm": 1000
+          },
+          "examples": {
+            "uncertain-harm": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": -31.585432125757638,
+                "interval": [
+                  -32.49346061158076,
+                  -30.677403639934518
+                ],
+                "method": "paired-t"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": -31.585432125757638,
+                "interval": [
+                  -32.49346061158076,
+                  -30.677403639934518
+                ],
+                "method": "paired-t"
+              },
+              "current": {
+                "result": "harm",
+                "reason": "Toplam süre kabul edilen sınırdan fazla uzadı.",
+                "effect": -31.585432125757638,
+                "interval": [
+                  -34.05182738476334,
+                  -27.536847286219164
+                ],
+                "method": "bounded-time"
+              }
+            }
+          },
+          "old": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 1000,
+            "held": 0,
+            "wrong": 0,
+            "counts": {
+              "harm": 1000
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "same",
+          "title": "Sınırlı süre, küçük fark",
+          "truth": "equivalent",
+          "n": 245,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "2e4da517d51ae0470e46b5cb13bc11922c7a3e5f0f4b792fd6a1576b9be24f44",
+          "rate": false,
+          "effects": [
+            3,
+            0,
+            0
+          ],
+          "cap": 120,
+          "pairs": {
+            "uncertain-equivalent": 1000
+          },
+          "examples": {
+            "uncertain-equivalent": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 2.8006684843587077,
+                "interval": [
+                  2.02757606203963,
+                  3.5737609066777853
+                ],
+                "method": "paired-t"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 2.8006684843587077,
+                "interval": [
+                  2.02757606203963,
+                  3.5737609066777853
+                ],
+                "method": "paired-t"
+              },
+              "current": {
+                "result": "equivalent",
+                "reason": "Toplam süre farkı pratik eşdeğerlik aralığında. İki kalite sınırı da karşılandı.",
+                "effect": 2.8006684843587077,
+                "interval": [
+                  -0.30980405553268753,
+                  5.780517717797302
+                ],
+                "method": "bounded-time"
+              }
+            }
+          },
+          "old": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 1000,
+            "held": 0,
+            "wrong": 0,
+            "counts": {
+              "equivalent": 1000
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "exact",
+          "title": "Sınırlı süre, tam eşik",
+          "truth": "boundary",
+          "n": 204,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "916cd47ba02e1b413621ca4f06e07aba2c0d7c40500231f8ff322bb6fab297a2",
+          "rate": false,
+          "effects": [
+            15,
+            0,
+            0
+          ],
+          "cap": 120,
+          "pairs": {
+            "uncertain-uncertain": 1000
+          },
+          "examples": {
+            "uncertain-uncertain": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 14.661207380854613,
+                "interval": [
+                  13.749726730115668,
+                  15.572688031593557
+                ],
+                "method": "paired-t"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 14.661207380854613,
+                "interval": [
+                  13.749726730115668,
+                  15.572688031593557
+                ],
+                "method": "paired-t"
+              },
+              "current": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 14.661207380854613,
+                "interval": [
+                  10.600665282194406,
+                  17.890424953492357
+                ],
+                "method": "bounded-time"
+              }
+            }
+          },
+          "old": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "cliff",
+          "title": "Binde altı ağır gecikme",
+          "truth": "harm",
+          "n": 240,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "c1ac19bca605dcb4101a0786db407a2c961e9acc879f1edd6ed840487c2a3fc7",
+          "rate": false,
+          "effects": [
+            -18,
+            0,
+            0
+          ],
+          "cap": 0,
+          "pairs": {
+            "uncertain-uncertain": 1000
+          },
+          "examples": {
+            "uncertain-uncertain": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 23.829651314189054,
+                "interval": [
+                  22.983448712462216,
+                  24.67585391591589
+                ],
+                "method": "paired-t"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 23.829651314189054,
+                "interval": [
+                  22.983448712462216,
+                  24.67585391591589
+                ],
+                "method": "paired-t"
+              },
+              "current": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 23.829651314189054,
+                "interval": [
+                  22.983448712462216,
+                  24.67585391591589
+                ],
+                "method": "paired-t"
+              }
+            }
+          },
+          "old": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "windfall",
+          "title": "Seyrek ve büyük hızlanma",
+          "truth": "benefit",
+          "n": 220,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "6df91fe1f34ddc304fa3cf1d17cf92ca4071bbd4cd48a53865bc780f3e9e9eee",
+          "rate": false,
+          "effects": [
+            19,
+            0,
+            0
+          ],
+          "cap": 0,
+          "pairs": {
+            "uncertain-uncertain": 1000
+          },
+          "examples": {
+            "uncertain-uncertain": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 8.775471165699809,
+                "interval": [
+                  -45.36066620431677,
+                  62.91160853571638
+                ],
+                "method": "paired-t"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 8.775471165699809,
+                "interval": [
+                  -45.36066620431677,
+                  62.91160853571638
+                ],
+                "method": "paired-t"
+              },
+              "current": {
+                "result": "uncertain",
+                "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+                "effect": 8.775471165699809,
+                "interval": [
+                  -45.36066620431677,
+                  62.91160853571638
+                ],
+                "method": "paired-t"
+              }
+            }
+          },
+          "old": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "break",
+          "title": "Çarpık süre ve kalite kaybı",
+          "truth": "harm",
+          "n": 185,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "10558b1250da7ce3e2cff7299a4eb313b7bea920e79782d4d7e0d6e6ff5d8708",
+          "rate": false,
+          "effects": [
+            37,
+            -16,
+            -16
+          ],
+          "cap": 0,
+          "pairs": {
+            "harm-harm": 922,
+            "uncertain-uncertain": 78
+          },
+          "examples": {
+            "harm-harm": {
+              "index": 0,
+              "old": {
+                "result": "harm",
+                "reason": "Tam başarı oranındaki düşüş sınırı aştı. Gerileme oranındaki artış sınırı aştı.",
+                "effect": 36.47888095864,
+                "interval": [
+                  35.56133759290849,
+                  37.39642432437151
+                ],
+                "method": "paired-t"
+              },
+              "plain": {
+                "result": "harm",
+                "reason": "Tam başarı oranındaki düşüş sınırı aştı. Gerileme oranındaki artış sınırı aştı.",
+                "effect": 36.47888095864,
+                "interval": [
+                  35.56133759290849,
+                  37.39642432437151
+                ],
+                "method": "paired-t"
+              },
+              "current": {
+                "result": "harm",
+                "reason": "Tam başarı oranındaki düşüş sınırı aştı. Gerileme oranındaki artış sınırı aştı.",
+                "effect": 36.47888095864,
+                "interval": [
+                  35.56133759290849,
+                  37.39642432437151
+                ],
+                "method": "paired-t"
+              }
+            },
+            "uncertain-uncertain": {
+              "index": 3,
+              "old": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 36.80970205426952,
+                "interval": [
+                  35.72805470268041,
+                  37.891349405858634
+                ],
+                "method": "paired-t"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 36.80970205426952,
+                "interval": [
+                  35.72805470268041,
+                  37.891349405858634
+                ],
+                "method": "paired-t"
+              },
+              "current": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 36.80970205426952,
+                "interval": [
+                  35.72805470268041,
+                  37.891349405858634
+                ],
+                "method": "paired-t"
+              }
+            }
+          },
+          "old": {
+            "correct": 922,
+            "held": 78,
+            "wrong": 0,
+            "counts": {
+              "harm": 922,
+              "uncertain": 78
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 922,
+            "held": 78,
+            "wrong": 0,
+            "counts": {
+              "harm": 922,
+              "uncertain": 78
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 922,
+            "held": 78,
+            "wrong": 0,
+            "counts": {
+              "harm": 922,
+              "uncertain": 78
+            },
+            "upper": 0.005751716174892191
+          }
+        },
+        {
+          "key": "unknown",
+          "title": "Belgesiz süre kontrolü",
+          "truth": "benefit",
+          "n": 192,
+          "draws": 1000,
+          "repeats": 1,
+          "inputs": "ed317750f9ce2c7b4f24af0ddbd30a53d3f1dbe8727210410684307fa7647747",
+          "rate": false,
+          "effects": [
+            33,
+            0,
+            0
+          ],
+          "cap": 0,
+          "pairs": {
+            "uncertain-uncertain": 1000
+          },
+          "examples": {
+            "uncertain-uncertain": {
+              "index": 0,
+              "old": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 32.31504553926098,
+                "interval": [
+                  31.34762595411398,
+                  33.28246512440798
+                ],
+                "method": "paired-t"
+              },
+              "plain": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 32.31504553926098,
+                "interval": [
+                  31.34762595411398,
+                  33.28246512440798
+                ],
+                "method": "paired-t"
+              },
+              "current": {
+                "result": "uncertain",
+                "reason": "Bir çağrı süresi kadar seyrek bir gecikme veya kazanç, süre kararını değiştirebilir.",
+                "effect": 32.31504553926098,
+                "interval": [
+                  31.34762595411398,
+                  33.28246512440798
+                ],
+                "method": "paired-t"
+              }
+            }
+          },
+          "old": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "plain": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          },
+          "current": {
+            "correct": 0,
+            "held": 1000,
+            "wrong": 0,
+            "counts": {
+              "uncertain": 1000
+            },
+            "upper": 0.005751716174892191
+          }
+        }
+      ]
+    }
+  ],
+  "engine": "9ef74b8f57884e9a46a367e78a3e023aef3797837bc58ed240087d29a3dce185",
+  "previous": "d8a86c869af10f5435794de48becd39a34672c913f94bbfbffc331de69209278",
+  "numpy": "2.5.5",
+  "python": "3.13.2",
+  "scipy": "1.18.1",
+  "generator": "2315d7378217e1a24b91c8c4831aefb353a20e5201ebb1d45d5de46382e7171d",
+  "runner": "7116d564717796d053ef55967eb204f1972af2c129e9d10b5b9c959f7f7c6f84",
+  "checksum": "273bac18f2b2442269f610ee4da4c84f2377d25c88eb1096eedf908ea56f6c15"
+}

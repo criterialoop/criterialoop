@@ -15,7 +15,9 @@ from typing import Any
 import yaml
 
 from evalcore.config import load_rubric_spec, load_study_spec
+from evalcore.grading import isolated_grade
 from evalcore.judge import build_anchor_overlay_diff, load_task_judge_items
+from evalcore.sandbox import docker_image_id, resolve_docker_image
 from evalcore.schemas import (
     GradeResult,
     JudgeItemResult,
@@ -217,11 +219,17 @@ def _load_grader(root: Path, task_id: str) -> Any:
 
 
 def verify_task_references(
-    root: Path, task_ids: list[str] | None = None
+    root: Path, task_ids: list[str] | None = None, *, quality_examples: bool = False
 ) -> tuple[bool, list[dict[str, Any]]]:
     """Verify gold (>=9.5 & all gates pass) and negative cases (expected failures) per task."""
     spec = load_study_spec(root)
     rubric = load_rubric_spec(root)
+    if rubric["product_scoring"].get("method") == "requirements":
+        # Reference verification is a local functional test. Never invent Jev evidence.
+        rubric = {
+            **rubric,
+            "product_scoring": {**rubric["product_scoring"], "method": "local_checks"},
+        }
     wanted = set(task_ids) if task_ids else None
     all_ok = True
     records: list[dict[str, Any]] = []
@@ -232,11 +240,12 @@ def verify_task_references(
             continue
         tdir = root / "tasks" / tid
         starter_dir = tdir / "starter"
-        mod = _load_grader(root, tid)
+        private = (tdir / "grader/cases.json").is_file()
+        mod = None if private else _load_grader(root, tid)
         weights = (
             rubric["product_scoring"]["visual_artifact_weights"]
             if task.get("visual_review")
-            else rubric["product_scoring"]["default_weights"]
+            else rubric["product_scoring"].get("default_weights")
         )
         manifest = RunManifest(
             run_id=f"REF-{tid}",
@@ -256,48 +265,67 @@ def verify_task_references(
             status="completed",
             started_utc=datetime.now(UTC),
         )
-        perfect_judge = _simulated_perfect_judge(root, tid)
+        if private:
+            manifest.docker_image_id = docker_image_id(resolve_docker_image(root))
+        perfect_judge = None if "evaluation" in spec else _simulated_perfect_judge(root, tid)
 
-        gold_dir = tdir / "reference" / "gold"
-        with tempfile.TemporaryDirectory(prefix=f"ref-gold-{tid}-") as tmp:
-            tpath = Path(tmp)
-            ws = tpath / "workspace"
-            deliv = tpath / "deliverables"
-            deliv.mkdir()
-            materialize_reference(starter_dir, gold_dir, ws, deliv)
-            grade: GradeResult = mod.grade(
-                run_id=f"GOLD-{tid}",
-                workspace=ws,
-                deliverables=deliv,
-                task_dir=tdir,
-            )
-            card = compute_scorecard(
-                manifest, grade, None, perfect_judge, rubric, task_weights_override=weights
-            )
-            errors: list[str] = []
-            if grade.status != "graded":
-                errors.append(f"status={grade.status}: {grade.error_detail}")
-            if not grade.gates.all_passed:
-                errors.append(f"gates={grade.gates.model_dump()}")
-            if card.passed is not True:
-                errors.append(f"card.passed={card.passed}")
-            if card.product_score is None or card.product_score < 9.5:
-                errors.append(f"product_score={card.product_score} < 9.5")
-            ok = not errors
-            if not ok:
-                all_ok = False
-            failed_checks = [c.id for c in grade.checks if c.passed is False]
-            records.append(
-                {
-                    "task_id": tid,
-                    "case": "gold",
-                    "ok": ok,
-                    "score": card.product_score,
-                    "gates": grade.gates.model_dump(),
-                    "failed_checks": failed_checks,
-                    "errors": errors,
-                }
-            )
+        positives = {"gold": tdir / "reference/gold"}
+        if (tdir / "reference/alternate").is_dir():
+            positives["alternate"] = tdir / "reference/alternate"
+        if quality_examples:
+            for anchor in sorted((tdir / "anchors").iterdir()):
+                if anchor.is_dir():
+                    overlay = anchor / "overlay"
+                    if not (overlay / "main.py").is_file() or len(list(overlay.iterdir())) != 1:
+                        raise ValueError("Quality examples require a standalone main.py")
+                    positives["quality/" + anchor.name] = overlay
+        for reference, gold_dir in positives.items():
+            with tempfile.TemporaryDirectory(prefix=f"ref-gold-{tid}-") as tmp:
+                tpath = Path(tmp)
+                ws = tpath / "workspace_final"
+                deliv = tpath / "deliverables"
+                deliv.mkdir()
+                materialize_reference(starter_dir, gold_dir, ws, deliv)
+                grade: GradeResult = (
+                    isolated_grade(tdir, tpath, manifest)
+                    if private
+                    else mod.grade(
+                        run_id=f"GOLD-{tid}",
+                        workspace=ws,
+                        deliverables=deliv,
+                        task_dir=tdir,
+                    )
+                )
+                card = compute_scorecard(
+                    manifest, grade, None, perfect_judge, rubric, task_weights_override=weights
+                )
+                errors: list[str] = []
+                if grade.status != "graded":
+                    errors.append(f"status={grade.status}: {grade.error_detail}")
+                if not grade.gates.all_passed:
+                    errors.append(f"gates={grade.gates.model_dump()}")
+                if card.passed is not True:
+                    errors.append(f"card.passed={card.passed}")
+                if card.product_score is None or card.product_score < 9.5:
+                    errors.append(f"product_score={card.product_score} < 9.5")
+                ok = not errors
+                if not ok:
+                    all_ok = False
+                failed_checks = [c.id for c in grade.checks if c.passed is False]
+                if reference.startswith("quality/") and failed_checks:
+                    errors.append("Functional error in quality example")
+                    ok = all_ok = False
+                records.append(
+                    {
+                        "task_id": tid,
+                        "case": reference,
+                        "ok": ok,
+                        "score": card.product_score,
+                        "gates": grade.gates.model_dump(),
+                        "failed_checks": failed_checks,
+                        "errors": errors,
+                    }
+                )
 
         neg_root = tdir / "reference" / "negative-cases"
         neg_dirs = sorted(p for p in neg_root.iterdir() if p.is_dir()) if neg_root.is_dir() else []
@@ -317,20 +345,28 @@ def verify_task_references(
         for ndir in neg_dirs:
             with tempfile.TemporaryDirectory(prefix=f"ref-neg-{tid}-{ndir.name}-") as tmp:
                 tpath = Path(tmp)
-                ws = tpath / "workspace"
+                ws = tpath / "workspace_final"
                 deliv = tpath / "deliverables"
                 deliv.mkdir()
                 expected = materialize_reference(starter_dir, ndir, ws, deliv)
-                grade = mod.grade(
-                    run_id=f"NEG-{tid}-{ndir.name}",
-                    workspace=ws,
-                    deliverables=deliv,
-                    task_dir=tdir,
+                grade = (
+                    isolated_grade(tdir, tpath, manifest)
+                    if private
+                    else mod.grade(
+                        run_id=f"NEG-{tid}-{ndir.name}",
+                        workspace=ws,
+                        deliverables=deliv,
+                        task_dir=tdir,
+                    )
                 )
                 card = compute_scorecard(
                     manifest, grade, None, perfect_judge, rubric, task_weights_override=weights
                 )
                 errors = []
+                if "evaluation" in spec and any(
+                    c.detail == "execution_error" for c in grade.checks
+                ):
+                    errors.append("Negative fixture crashed instead of producing a wrong answer")
                 must_fail_gates = expected.get("must_fail_gates") or []
                 for gname in must_fail_gates:
                     if getattr(grade.gates, gname, None) is not False:

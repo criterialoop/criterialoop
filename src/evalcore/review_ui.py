@@ -64,7 +64,12 @@ def generate_blind_review_ui(
     task_meta_cache: dict[str, tuple[str, dict[str, dict[str, str]], dict[str, str]]] = {}
     cards: list[dict[str, Any]] = []
 
-    if runs_dir.is_dir():
+    research = root is not None and (root / "specs/plan.yaml").is_file()
+    if research:
+        from evalcore.evaluation import review_cards
+
+        cards = review_cards(root, study_dir.name)
+    elif runs_dir.is_dir():
         for run_dir in sorted(runs_dir.iterdir()):
             jpath = run_dir / "judge.json"
             if not jpath.is_file():
@@ -122,7 +127,8 @@ def generate_blind_review_ui(
 
     random.Random(seed).shuffle(cards)
 
-    payload_json = json.dumps({"cards": cards, "saved": saved}, ensure_ascii=False)
+    payload_json = json.dumps({"cards": cards, "saved": saved, "research":research},
+                              ensure_ascii=False).replace("<", "\\u003c")
     out_path = review_dir / "blind-review.html"
     out_path.write_text(
         f"""<!doctype html>
@@ -130,7 +136,7 @@ def generate_blind_review_ui(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EvalCore · Anonim Kör Görsel Değerlendirme</title>
+<title>EvalCore · Anonim Kör Değerlendirme</title>
 <style>
 :root {{ font: 15px/1.55 system-ui, -apple-system, sans-serif; color: #16212c; background: #f3f6f8; }}
 body {{ margin: 0; padding: 24px; max-width: 1120px; margin-inline: auto; }}
@@ -157,13 +163,13 @@ input.note {{ padding: 6px 10px; border: 1px solid #cad6df; border-radius: 6px; 
 <body>
 <header>
   <div>
-    <h1 style="margin:0;font-size:1.4rem;">EvalCore · Kör Görsel Değerlendirme</h1>
+    <h1 style="margin:0;font-size:1.4rem;">EvalCore · Kör Değerlendirme</h1>
     <div id="progress" style="opacity:.85;font-size:.9rem;">Koşul, model ve sağlayıcı bilgisi tamamen gizlidir.</div>
   </div>
   <button class="primary" onclick="exportDecisions()">human-decisions.json İndir</button>
 </header>
 <div class="banner-note">
-  Yalnızca görsel inceleme maddeleri gösterilir. Kod maddeleri 2 geçişli kör Jev + <code>jev_prob</code> ile otomatik çözülmüştür.
+  Her ölçüt için teslimi incele. Kararını ve gerekçeni kaydet. Araştırma planında Jev görüşü varsa yalnızca danışma amaçlıdır.
 </div>
 <div id="root"></div>
 <script>
@@ -181,7 +187,7 @@ function updateProgress() {{
     }}
   }}
   document.getElementById('progress').textContent =
-    `Tamamlanan: ${{done}} / ${{total}} görsel madde (${{DATA.cards.length}} kart) · Körlük aktif.`;
+    `Tamamlanan: ${{done}} / ${{total}} madde (${{DATA.cards.length}} kart) · Körlük aktif.`;
 }}
 function setDecision(key, val, btn) {{
   decisions[key] = Object.assign({{}}, decisions[key], {{ decision: val }});
@@ -193,6 +199,11 @@ function setNote(key, val) {{
   decisions[key] = Object.assign({{}}, decisions[key], {{ note: val }});
 }}
 function exportDecisions() {{
+  if (DATA.research && DATA.cards.some(c => c.items.some(it =>
+      !['pass','fail'].includes(decisions[it.key]?.decision) || !decisions[it.key]?.note?.trim()))) {{
+    alert('Her ölçüt için karar ve gerekçe yaz.');
+    return;
+  }}
   const blob = new Blob([JSON.stringify(decisions, null, 2)], {{ type: 'application/json' }});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -202,7 +213,7 @@ function exportDecisions() {{
 function render() {{
   const root = document.getElementById('root');
   if (!DATA.cards.length) {{
-    root.innerHTML = '<div class="card">İncelenecek bekleyen görsel madde yok.</div>';
+    root.innerHTML = '<div class="card">İncelenecek bekleyen madde yok.</div>';
     updateProgress();
     return;
   }}
@@ -222,6 +233,7 @@ function render() {{
         <span class="badge">${{card.previews.length}} görsel</span>
       </div>
       ${{imgs ? `<div class="gallery">${{imgs}}</div>` : ''}}
+      ${{card.evidence ? '<pre style="white-space:pre-wrap">' + escHtml(card.evidence) + '</pre>' : ''}}
       <div class="questions"></div>
     `;
     const qbox = el.querySelector('.questions');
@@ -231,12 +243,12 @@ function render() {{
       const row = document.createElement('div');
       row.className = 'qrow';
       row.innerHTML = `
-        <div><strong>[Görsel]</strong> ${{escHtml(it.question)}}</div>
+        <div><strong>${{DATA.research ? '[Nitel]' : '[Görsel]'}}</strong> ${{escHtml(it.question)}}</div>
         ${{it.scope ? `<div class="scope">${{escHtml(it.scope)}}</div>` : ''}}
         <div class="choices">
-          ${{['pass', 'partial', 'fail'].map(v => `<button data-val="${{v}}" class="${{cur===v?'active':''}}">${{v==='pass'?'Geçti (1.0)':v==='partial'?'Kısmi (0.5)':'Kaldı (0.0)'}}</button>`).join('')}}
+          ${{(DATA.research ? ['pass','fail'] : ['pass','partial','fail']).map(v => `<button data-val="${{v}}" class="${{cur===v?'active':''}}">${{v==='pass'?'Geçti':v==='partial'?'Kısmi (0.5)':'Kaldı'}}</button>`).join('')}}
         </div>
-        <input class="note" placeholder="Opsiyonel kısa not..." value="${{escHtml(note)}}">
+        <input class="note" placeholder="Kararın gerekçesi" value="${{escHtml(note)}}">
       `;
       row.querySelectorAll('.choices button').forEach(btn => {{
         btn.onclick = () => setDecision(it.key, btn.dataset.val, btn);

@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- evalcore-design -->
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Evalcore · Araştırma planlayıcısı</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#172f34;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1120px,94%);margin:auto}header{background:white;border-bottom:1px solid #dbe4e2}header>div,.row,nav,button,.logo{display:flex;align-items:center;gap:12px}.row,header>div{justify-content:space-between;flex-wrap:wrap}header>div{min-height:72px;padding:10px 0}.logo{font-weight:720;font-size:22px;letter-spacing:-.8px}.logo svg{width:33px}.tag{font-size:12px;color:#51696a;letter-spacing:0;font-weight:550;border-left:1px solid #dbe4e2;padding:4px 14px}
+main{padding:33px 0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{font-size:14px;background:white;border:1px solid #d3dddb;padding:9px 15px;border-radius:9px;font-weight:600;justify-content:center}button:hover{background:#eef7f4}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #62afeb;outline-offset:2px}nav{background:#edf2f0;padding:4px;gap:0;border-radius:11px}nav button{color:#536968;background:none;border:0;padding:8px 17px}nav button[aria-pressed=true]{background:white;color:#096651;box-shadow:0 1px 5px #18373218}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.2vw,40px);letter-spacing:-1.3px;line-height:1.2;margin:8px 0}h2{font-size:19px;letter-spacing:-.45px}h3{font-size:16px;letter-spacing:-.2px}small,.muted,summary{color:#53696a;font-size:14px}.over{font-weight:700;font-size:11px;color:#087962;letter-spacing:1.3px;text-transform:uppercase}#topic{max-width:700px;overflow-wrap:anywhere}.banner{margin-top:20px;background:#fff3d7;color:#795314;padding:12px 16px;border-radius:9px}
+.grid{margin-top:24px;display:grid;grid-template-columns:minmax(260px,32%) minmax(0,1fr);gap:22px;align-items:start}.stack{display:grid;gap:18px;min-width:0}.card{border:1px solid #dce4e1;background:white;border-radius:17px;padding:23px;box-shadow:0 3px 4px #233d3804}.hero{border:0;background:#103c3d;color:#fff;overflow:hidden;padding:25px 28px}.hero small{color:#c0dfda}.hero .over{color:#a3e3cf}.hero h2{font-size:clamp(29px,3.3vw,38px);line-height:1.22;margin:7px 0 10px;letter-spacing:-.9px}.hero p{color:#d5e8e4;font-size:14px}.badge{background:#255454;color:#d4f6e8;display:inline-block;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600}.amber{background:#fff0cb;color:#774f07}.warn{color:#9e4a13}.ok{color:#066350}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;border-top:1px solid #ffffff33;padding-top:15px}.stats div{display:flex;flex-direction:column}.stats b{font-size:27px}.stats small{font-size:13px}.split{display:flex;height:11px;gap:3px;border-radius:4px;overflow:hidden;margin:18px 0 10px}.split i{display:block;background:#5ad4aa}.split i+i{background:#99b9ff}.key:before{content:"";background:#5ad4aa;display:inline-block;border-radius:3px;width:10px;height:10px;margin-right:7px}.blue:before{background:#99b9ff}
+.controls label{font-size:14px;font-weight:590}input,select{border:1px solid #cddbd7;border-radius:8px;background:#fff;padding:8px 10px;min-width:0}input[type=number]{width:90px}input[type=range]{width:100%;margin:12px 0 0;padding:0;accent-color:#0c8068}select{display:block;margin-top:7px;width:100%}.control{margin-top:20px}.control small{display:block;padding-top:4px;font-size:12px}hr{border:0;border-top:1px solid #e2e8e6;margin:20px 0}.fact{background:#f0f6f3;border-radius:9px;padding:13px 15px;margin-top:14px;font-size:14px}.fact b{color:#066752}.label{font-size:13px;font-weight:620}.ghost{border:0;padding:5px;background:none;color:#08745e}.action{background:#09775e;color:white;border:0}.action:hover{background:#095e50}.dots{display:flex;gap:6px;margin:15px 0;flex-wrap:wrap}.dots i{flex:1;height:16px;background:#14886d;border-radius:4px}.dots .empty{background:#e6edeb}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{padding:10px 9px;text-align:right;border-bottom:1px solid #e4eae8}th{color:#526a69;font-size:12px}td:first-child,th:first-child{text-align:left}tr.best{background:#e7f7ef;color:#03674f;font-weight:650}.bar{width:26%}.bar i{display:block;background:#9cb6d9;height:9px;border-radius:5px}tr.best i{background:#0b936e}
+details{margin-top:20px}summary{cursor:pointer;font-weight:600}details p{margin-top:10px;max-width:88ch}footer{margin:24px 0 6px;color:#627376;font-size:12px}[hidden]{display:none!important}#error{color:#9e4a13;margin-top:10px}#note{margin-top:9px}#reason{margin-top:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:16px}.tag,.bar{display:none}header>div{justify-content:center}main{padding:22px 0}.card{padding:18px}nav button{padding:7px 10px}th,td{padding:9px 4px}h2{font-size:18px}.stats b{font-size:22px}.stats small{font-size:12px}.stats{gap:4px}#download{padding:8px 12px}.control{margin-top:12px}.controls .muted{font-size:13px}}
+@media print{nav,button,input[type=range]{display:none}.hero{print-color-adjust:exact}.grid{grid-template-columns:30% 1fr}.card{break-inside:avoid}main{padding:12px 0}}
+.help{margin-top:7px;color:#45615e;font-size:13px;border-left:2px solid #c3dcd3;padding-left:10px}.help summary{color:#106653}.help p{font-size:13px;margin:6px 0}.help span{display:block;font-weight:630;color:#1d4845}
+</style>
+<header><div><div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103c3d"/><path d="M9 25V16m9 9V9m9 16V13" stroke="#77e5b9" stroke-width="4" stroke-linecap="round"/></svg>evalcore<span class="tag">Araştırma planlayıcısı</span></div>
+<nav id="tabs" aria-label="Veri kaynağı"><button id="live">Planım</button><button id="example">Örnek kalibrasyon</button></nav></div></header>
+<main><div class="row"><div><div class="over" id="topic"></div><h1>Kaç soru, kaç tekrar?</h1><p class="muted" id="subtitle"></p></div>
+<button id="download"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Özeti indir</button></div>
+<div class="banner" id="banner" hidden>Yapay örnek · 1.800 koşu ve 4.200 Jev isteği bu alıştırma için seçilmiş başlangıç sınırlarıdır. Gerçek planın değişmez.</div>
+<div class="grid"><section class="card controls">
+<div class="row"><h2 id="panel"></h2><button class="ghost" id="reset">Sıfırla</button></div>
+<div id="counts">
+<div class="control"><div class="row"><label for="q">Bağımsız soru</label><input id="q" type="number" min="1" max="100000"></div><input type="range" min="1" max="40" id="qr" aria-label="Soru sayısını ayarla"></div>
+<div class="control"><div class="row"><label for="k">Ana tekrar</label><input id="k" type="number" min="1" max="100000"></div><input type="range" min="1" max="20" id="kr" aria-label="Ana tekrar sayısını ayarla"><small>Her soru, kol ve model için</small></div>
+<div class="control row"><label for="pilot">Pilot tekrarı</label><input type="number" id="pilot" min="1" max="100000"></div>
+</div>
+<div id="targets">
+<div class="control"><label id="unit" for="effect"></label><select id="effect"></select><small>Uygulamada kararını değiştirecek fark</small></div>
+<div class="control"><label for="goal">Hedef güç</label><select id="goal"></select><small>Bu fark gerçekten varsa onu saptama olasılığı</small></div>
+<div class="control"><label for="stress">Değişkenlik</label><select id="stress"><option value="1">Pilot düzeyi</option><option value="1.5">%50 daha yüksek</option></select></div>
+</div>
+<hr><h3>Plan sınırları</h3>
+<div class="control row"><label for="cap">Toplam koşu</label><input type="number" min="1" max="100000" id="cap" aria-describedby="runhint"></div>
+<details class="help"><summary>Bir koşu ne demek?</summary><p>Tek modelin, tek soruyu, tek yöntemle bir kez denemesi. SDD’de ilk iş ve yeni istek birlikte bir koşu sayılır. Bir koşuda birden çok ajan çağrısı olabilir.</p></details>
+<div class="help" id="runhint">Pilot ve ana deney için toplam üst sınır.</div>
+<div class="control row"><label for="judge">Jev isteği</label><input type="number" min="0" max="100000000" id="judge" aria-describedby="jevhint"></div>
+<details class="help"><summary>Jev neden daha fazla istek alıyor?</summary><p>Jev, hangi modelin çalıştığını görmeden çözümü puanlayan hakem. Her çözümü iki kez inceler. Ayrıca her soru için önceden sonucu bilinen dört örneği ikişer kez değerlendirir.</p></details>
+<div class="help" id="jevhint">Hakeme gönderilecek planlı isteklerin üst sınırı.</div>
+<p class="help">Bu sınırlar planı kontrol eder. Harcama, kalan hesap kotası veya otomatik ödeme limiti göstermez. Yeniden denemeler ek ücret doğurabilir.</p>
+<p id="error" role="alert" hidden>Alanlara geçerli pozitif tam sayılar gir.</p>
+<div class="fact" id="formula"></div>
+</section>
+<div class="stack"><section class="card hero" aria-live="polite">
+<div class="row"><span class="over" id="caption"></span><span class="badge" id="status"></span></div>
+<h2 id="headline"></h2><p id="short"></p>
+<div class="stats"><div><small>Toplam koşu</small><b id="total"></b></div><div><small>Ajan çağrısı</small><b id="steps"></b></div><div><small>Jev isteği</small><b id="calls"></b></div></div>
+<div class="split"><i id="ratio"></i><i style="flex:1"></i></div><div class="row"><small class="key" id="part1"></small><small class="key blue" id="part2"></small></div>
+</section>
+<section class="card">
+<div class="row"><h2 id="reasonTitle"></h2><span class="label" id="aside"></span></div>
+<p id="reason"></p><div class="dots" id="dots" aria-hidden="true"></div>
+<div id="frontier" hidden><table><thead><tr><th>Ana tekrar</th><th>Soru</th><th class="bar"></th><th>Koşu</th><th>Güç</th></tr></thead><tbody id="list"></tbody></table>
+<button class="ghost" id="more">Tüm seçenekleri göster</button></div>
+<div class="fact" id="note"></div>
+</section></div></div>
+<details class="card"><summary>Bu hesap nasıl yapılıyor?</summary>
+<p>A ve B aynı görevin iki farklı çalışma biçimidir. Her profil kendi içinde karşılaştırılır. Sorular bağımsız vakalar olmalıdır. Aynı vakanın yeni bir sürümü bağımsız soru sayısını artırmaz.</p>
+<p>Pilot için 9 bağımsız soru ve hücre başına en az 4 tekrar, değişkenliği incelemek için seçilen ön eşiklerdir. Normal dağılım varsayımında 9 soruyla örnek varyansının göreli standart hatası hâlâ yaklaşık %50’dir. Bu eşikler yeterlilik garantisi vermez.</p>
+<p id="method"></p>
+<p>Örneğin %80 güç, belirlediğin fark gerçekten varsa aynı koşullardaki deneylerin yaklaşık %80’inde farkın saptanabilmesi demektir. Süre kazanımı tek başına eski davranışların korunduğunu göstermez.</p>
+<p>Toplamlar yeni bir sürüm için pilotu, ana koşuları ve her soruda dört hakem örneğinin ikişer geçişini içerir. Ücretler, başarısız denemeler ve yeniden çalıştırmalar ayrıca değerlendirilir. Tekrar sayısı arttığında aynı sorudaki rastlantısal değişim azalır. Yeni sorular daha farklı vakaları kapsar.</p>
+<p>Bu sayfa bir anlık görüntüdür. Seçimler mevcut planı ve onayları değiştirmez. Yeni kalibrasyon sonrasında sayfayı yeniden üret.</p>
+</details>
+<footer>Evalcore · Yerel hesaplama · Model veya hakem çağrısı yapılmaz</footer>
+</main>
+<script>
+const pages=/*REPORTS*/;
+const el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v;
+const fmt=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:2}), pct=v=>'%'+fmt(100*v);
+let d,mode,ready,all=false,current;
+const value=id=>Number(el(id).value);
+function options(id,values,selected,fmt){
+ el(id).replaceChildren(...[...new Set(values)].map(x=>new Option(fmt(x),x,false,x===selected)));
+}
+function start(i){
+ mode=i; d=pages[i]; ready=d.options.length>0; all=false;
+ el('tabs').hidden=pages.length<2; el('banner').hidden=!i;
+ el('live').setAttribute('aria-pressed',String(!i)); el('example').setAttribute('aria-pressed',String(!!i));
+ put('topic',(i?'Yapay veri · ':'')+d.topic);
+ put('subtitle',[d.arms+' kol',d.profiles+' model profili',d.observed?d.observed+' pilot koşusu':'Kalibrasyon bekleniyor'].join('   ·   '));
+ el('targets').hidden=!ready; el('counts').hidden=ready;
+ put('panel',ready?'Hesap hedefleri':'Planı dene');
+ el('q').value=d.current.questions;el('k').value=d.current.repeats;el('pilot').value=d.pilot_k;
+ el('cap').value=d.max_runs;el('judge').value=d.max_judge_calls;
+ el('stress').value=1;
+ if(ready){
+ const seconds=d.metric==='seconds';
+ put('unit',seconds?'En küçük süre farkı':'En küçük başarı farkı');
+ options('effect',d.options.map(x=>x.effect),d.effect,x=>fmt(x)+(seconds?' saniye':' yüzde puan'));
+ if(d.effect===null){el('effect').prepend(new Option('Önce bir fark seç',''));el('effect').value=''}
+ options('goal',d.options.map(x=>x.target),d.target,pct);
+ }
+ put('method','İki yönlü eşleştirilmiş t modeli, ilk iki kolun soru bazındaki farklarını kullanır. Aile düzeyinde yanlış alarm sınırı '+pct(d.alpha)+' olup profil sayısına bölünür. Hedef güç her profil için ayrı aranır. Ana tasarımda en az 20 bağımsız soru değerlendirilir. Bu tahmin tek bir ölçütte sıfırdan fark yakalama gücünü gösterir. Ana raporda pratik eşikler, oranlar için daha temkinli aralıklar ve SDD’de üç ölçüt birlikte değerlendirilir. Nihai karar için daha fazla soru gerekebilir.');
+ render();
+}
+function render(){
+ const bad=[...document.querySelectorAll('input[type=number]')].some(n=>!n.value||!n.validity.valid);
+ el('error').hidden=!bad;el('download').disabled=bad;
+ if(bad)return;
+ const cap=value('cap'),j=value('judge'), pk=value('pilot');
+ const fits=c=>c.runs<=cap&&c.judge_calls<=j;
+ put('runhint','Pilot ve ana deney için toplam üst sınır.');
+ put('jevhint','Hakeme gönderilecek planlı isteklerin üst sınırı.');
+ const a=d.arms*d.profiles;
+ let c,opts=null;
+ el('frontier').hidden=!ready;
+ el('dots').hidden=ready||d.status==='review';
+ if(ready){
+ const choice=d.options.find(o=>o.effect===value('effect')&&o.target===value('goal')&&o.stress===value('stress'));
+ if(!choice){
+ put('headline','Önce anlamlı farkı seç');put('status','Hedef bekleniyor');
+ put('short','Hangi fark çalışma yöntemini değiştirmene değer?');
+ put('reasonTitle','Neden bu seçim gerekli?');
+ put('reason','Pilot bize sonuçların ne kadar değiştiğini gösterir. Senin için hangi farkın önemli olduğunu kendiliğinden belirleyemez.');
+ put('note','Önemli farkı ana deneyden önce belirle ve araştırma planına kaydet.');
+ for(const key of ['formula','part1','part2','aside','total','steps','calls','caption'])put(key,'—');
+ el('frontier').hidden=true;el('download').disabled=true;return;
+ }
+ opts=choice.choices;
+ c=opts.find(fits)||opts[0];
+ if(!c){
+ put('headline','Arama sınırı aşıldı');put('status','Hedefe ulaşılamadı');
+ for(const key of ['short','formula','part1','part2','reason','aside','note','total','steps','calls','caption'])put(key,'—');
+ put('reasonTitle','Daha fazla soru gerekiyor');el('frontier').hidden=true;el('download').disabled=true;return;
+ }
+ put('caption',mode?'Örnek veri · Ana deney':'Ana deney için tahmin');
+ put('short','Her profil için tahmini güç en az '+pct(c.power)+'. Pilot tekrar sayısı '+pk+'.');
+ put('reasonTitle','Neden bu dağılım?');
+ put('aside','Hedef güç '+pct(choice.target));
+ put('reason','En çok soru gerektiren profilde değişkenliğin yaklaşık '+pct(c.share)+' kadarı sorular arasındaki farklardan geliyor. '+(c.share>.5?'Bu nedenle farklı vakaları kapsamak önemli.':'Her soruda tekrar yapmak rastlantısal farkları azaltır.'));
+ put('note',fits(c)?'Hedefi karşılayan ve iki sınıra da uyan en az koşulu seçenek gösteriliyor. Yeni sorular için kalibrasyonu yenile.':'Bu hedef için iki sınıra da uyan bir seçenek bulunamadı. Gösterilen sayı en az toplam koşu gerektiren tahmindir.');
+ const display=(all?opts:opts.slice(0,4)).slice();
+ if(!display.includes(c))display.unshift(c);
+ el('list').replaceChildren(...display.map(x=>{
+ const tr=document.createElement('tr');if(x===c)tr.className='best';
+ for(const v of [x.repeats,x.questions,null,x.runs,pct(x.power)]){
+ const cell=tr.insertCell(); if(v===null){cell.className='bar';const bar=document.createElement('i');bar.style.width=(x.runs/Math.max(...display.map(y=>y.runs))*100)+'%';cell.append(bar)}else cell.textContent=typeof v==='number'?fmt(v):v;
+ }return tr;
+ }));
+ el('more').hidden=opts.length<=4;put('more',all?'İlk seçeneklere dön':'Tüm seçenekleri göster');
+ }else{
+ const q=value('q'),k=value('k'),p=q*a*pk,m=q*a*k;
+ c={questions:q,repeats:k,pilot:p,main:m,runs:p+m,agent_steps:(p+m)*(d.sdd?2.5:1),judge_calls:d.current.judge_calls ? 2*(p+m)+8*q : 0};
+ put('caption','Taslak · Koşu hesabı');
+ put('short','Bu sayılar iş yükünü gösterir. İstatistiksel güç henüz hesaplanmadı.');
+ const screen=d.pilot_screen, n=d.independent;
+ put('reasonTitle',d.status==='review'?'Önce ölçümü incele':'Kalibrasyon için ilk adım');
+ put('aside',n+' bağımsız soru planlandı');
+ put('reason',d.status==='review'?d.notice:'Mevcut planda '+n+' bağımsız soru var. '+(n<9?'Pilot değişkenliğini incelemek için '+(9-n)+' farklı soru daha düşün. Aynı soruyu tekrarlamak bu açığı kapatmaz.':d.pilot_k<4?'Her soru, kol ve profil için en az 4 pilot tekrarı planla.':'Soru sayısı ön eşiği karşılıyor. Doğrulanmış pilot raporunu oluştur.'));
+ el('dots').replaceChildren(...Array.from({length:9},(_,i)=>{const b=document.createElement('i');if(i>=n)b.className='empty';return b}));
+ put('note',d.status==='review'?'Detaylar için kalibrasyon raporuna bak.':screen.questions+' soru × '+screen.repeats+' tekrar × '+d.arms+' kol × '+d.profiles+' profil = '+fmt(screen.runs)+' pilot koşusu ve '+fmt(screen.judge_calls)+' Jev isteği. '+(fits(screen)?'Bu pilot senaryosu sınırlara sığıyor.':'Bu pilot tek başına sınırları aşıyor.')+' Ana deney için henüz öneri yok.');
+ }
+ const ok=fits(c);
+ put('runhint',fmt(c.pilot)+' pilot + '+fmt(c.main)+' ana = '+fmt(c.runs)+' koşu. '+(mode?'Örnek sınır ':'Plan sınırı ')+fmt(cap)+'.');
+ put('jevhint',!d.current.judge_calls?'Jev kapalı · 0 istek':fmt(c.runs)+' × 2 + '+fmt(c.questions)+' × 8 = '+fmt(c.judge_calls)+' istek. '+(mode?'Örnek sınır ':'Plan sınırı ')+fmt(j)+'.');
+ put('status',ok?'Sınırlar içinde':'Sınır aşıldı');el('status').className=ok?'badge':'badge amber';
+ put('headline',fmt(c.questions)+' soru × '+fmt(c.repeats)+' tekrar');
+ put('total',fmt(c.runs)); put('steps',fmt(c.agent_steps)); put('calls',fmt(c.judge_calls));
+ put('part1','Pilot · '+fmt(c.pilot));put('part2','Ana deney · '+fmt(c.main));el('ratio').style.flex=String(c.pilot/c.main);
+ const excess=[];if(c.runs>cap)excess.push(fmt(c.runs-cap)+' ek koşu');if(c.judge_calls>j)excess.push(fmt(c.judge_calls-j)+' ek Jev isteği');
+ put('formula',ok?fmt(c.questions)+' × '+d.arms+' kol × '+d.profiles+' profil × ('+pk+' pilot + '+c.repeats+' ana tekrar) = '+fmt(c.runs)+' koşu':excess.join(' ve ')+' gerekiyor.');
+ current={source:mode?'synthetic':'plan',topic:d.topic,verified_pilot_rows:d.observed,metric:d.metric,effect:ready?value('effect'):null,target:ready?value('goal'):null,stress:ready?value('stress'):null,pilot_repeats:pk,max_runs:cap,max_judge_calls:j,scenario:{...c,fits:ok},note:el('note').textContent};
+}
+for(const key of ['q','k']){
+ el(key+'r').oninput=()=>{el(key).value=value(key+'r');render()};
+ el(key).oninput=()=>{el(key+'r').value=value(key);render()};
+}
+for(const id of ['pilot','judge','cap','effect','goal','stress'])el(id).oninput=render;
+el('more').onclick=()=>{all=!all;render()};el('example').onclick=()=>start(1);el('live').onclick=()=>start(0);
+el('reset').onclick=()=>start(mode);
+el('download').onclick=()=>{
+ const link=document.createElement('a'); link.href=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));
+ link.download=mode?'ornek-veri.json':'tasarim-ozeti.json'; link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+const resetRanges=()=>{for(const key of ['q','k'])el(key+'r').value=value(key)};
+start(0);resetRanges();
+for(const key of ['reset','live','example'])el(key).addEventListener('click',resetRanges);
+</script>
+</html>

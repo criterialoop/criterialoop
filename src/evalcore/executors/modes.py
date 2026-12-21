@@ -151,7 +151,7 @@ def _aggregate_session_result(
         combined_session_jsonl=combined_session,
         combined_hook_jsonl=combined_hooks,
         total_agent_seconds=total_secs,
-        total_tokens=total_tokens,
+        total_tokens=total_tokens if all(t.telemetry.tokens is not None for t in turns) else None,
         total_cost_usd=total_cost,
         docker_image_id=docker_image_id,
         prompt_sha256=prompt_sha256,
@@ -567,6 +567,10 @@ class TwoStageExecutor(SessionExecutor):
         deliverables_dir.mkdir(parents=True, exist_ok=True)
 
         stage2_cfg: dict[str, Any] = dict(row.stage2 or {})
+        if stage2_cfg.get("sdd"):
+            from evalcore.sdd import execute_change
+
+            return execute_change(root, row, attempt_dir, step_runner)
         task_dir = root / "tasks" / row.task_id
         s2_prompt = str(stage2_cfg.get("prompt") or "")
         if not s2_prompt and stage2_cfg.get("prompt_file"):

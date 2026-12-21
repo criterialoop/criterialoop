@@ -31,13 +31,10 @@ def _row(provider: str = "claude", model: str = "claude-sonnet-5-5", condition: 
 
 def test_claude_wrapper_syncs_only_credentials_and_merges_hooks(tmp_path: Path) -> None:
     script = build_claude_ephemeral_wrapper(persist_session=False)
-    assert 'EPHEMERAL_CLAUDE_DIR="/tmp/claude-ephemeral-$$"' in script
-    assert "sha256sum" in script
-    assert "json.load" in script
-    assert "chmod 600" in script
-    assert 'mv -f "${TMP_CRED}" /claude-auth-sync/.credentials.json' in script
-    for forbidden in ("/.claude.json", "/projects", "/sessions", "/backups"):
-        assert f"/claude-auth-sync{forbidden}" not in script
+    assert 'export CLAUDE_CONFIG_DIR="/tmp/claude-config-$$"' in script
+    assert 'cat > "${CLAUDE_CONFIG_DIR}/.credentials.json"' in script
+    assert "auth-sync" not in script
+    assert "umask 077" in script
 
     inj = InjectionRecord(
         extra_allowed_tools=["mcp__demo__*"],
@@ -71,8 +68,9 @@ def test_claude_wrapper_syncs_only_credentials_and_merges_hooks(tmp_path: Path) 
 
 def test_codex_wrapper_commands_telemetry_and_normalization(tmp_path: Path) -> None:
     script = build_codex_ephemeral_wrapper(persist_session=False)
-    assert 'EPHEMERAL_CODEX_DIR="/home/runner/.codex-ephemeral-$$"' in script
-    assert 'mv -f "${TMP_AUTH}" /codex-auth-sync/auth.json' in script
+    assert 'export CODEX_HOME="/tmp/codex-home-$$"' in script
+    assert 'cat > "${CODEX_HOME}/auth.json"' in script
+    assert "auth-sync" not in script
     assert ".codex-global-state" not in script
 
     adapter = CodexAdapter()

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -100,64 +99,19 @@ def build_claude_settings(ctx: AdapterRunContext) -> dict[str, Any]:
 
 
 def build_claude_ephemeral_wrapper(*, persist_session: bool = False) -> str:
-    """Wrap container command to isolate HOME/CLAUDE_CONFIG_DIR and sync ONLY `.credentials.json`."""
-    if persist_session:
-        config_init = """EPHEMERAL_CLAUDE_DIR="/ephemeral-session/claude-config"
-mkdir -p "${EPHEMERAL_CLAUDE_DIR}"
-if [ -d "/claude-auth-sync" ] && [ ! -f "${EPHEMERAL_CLAUDE_DIR}/.credentials.json" ]; then
-  cp -a /claude-auth-sync/. "${EPHEMERAL_CLAUDE_DIR}/" 2>/dev/null || true
-fi"""
-    else:
-        config_init = """EPHEMERAL_CLAUDE_DIR="/tmp/claude-ephemeral-$$"
-mkdir -p "${EPHEMERAL_CLAUDE_DIR}"
-if [ -d "/claude-auth-sync" ]; then
-  cp -a /claude-auth-sync/. "${EPHEMERAL_CLAUDE_DIR}/" 2>/dev/null || true
-fi"""
+    from evalcore.adapters.base import ephemeral_wrapper
 
-    return f"""#!/usr/bin/env bash
-set -euo pipefail
-
-{config_init}
-
-BEFORE_SHA=""
-if [ -f "${{EPHEMERAL_CLAUDE_DIR}}/.credentials.json" ]; then
-  BEFORE_SHA="$(sha256sum "${{EPHEMERAL_CLAUDE_DIR}}/.credentials.json" 2>/dev/null | awk '{{print $1}}' || true)"
-fi
-
-export CLAUDE_CONFIG_DIR="${{EPHEMERAL_CLAUDE_DIR}}"
-export HOME="/tmp/home-ephemeral-$$"
-mkdir -p "${{HOME}}"
-export GIT_CONFIG_GLOBAL=/dev/null
-export GIT_CONFIG_NOSYSTEM=1
-
-set +e
-"$@" < /control/prompt.txt
-RC=$?
-set -e
-
-if [ -s "${{EPHEMERAL_CLAUDE_DIR}}/.credentials.json" ] && [ -d "/claude-auth-sync" ]; then
-  AFTER_SHA="$(sha256sum "${{EPHEMERAL_CLAUDE_DIR}}/.credentials.json" 2>/dev/null | awk '{{print $1}}' || true)"
-  if [ -n "${{AFTER_SHA}}" ] && [ "${{AFTER_SHA}}" != "${{BEFORE_SHA}}" ]; then
-    if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d, dict) and d' "${{EPHEMERAL_CLAUDE_DIR}}/.credentials.json" 2>/dev/null; then
-      TMP_CRED="/claude-auth-sync/.credentials.json.tmp.$$"
-      if cp "${{EPHEMERAL_CLAUDE_DIR}}/.credentials.json" "${{TMP_CRED}}" 2>/dev/null; then
-        chmod 600 "${{TMP_CRED}}" 2>/dev/null || true
-        mv -f "${{TMP_CRED}}" /claude-auth-sync/.credentials.json 2>/dev/null || rm -f "${{TMP_CRED}}" 2>/dev/null || true
-      fi
-    fi
-  fi
-fi
-
-exit "${{RC}}"
-"""
+    directory = "/ephemeral-session/claude-config" if persist_session else "/tmp/claude-config-$$"
+    return ephemeral_wrapper("CLAUDE_CONFIG_DIR", directory, ".credentials.json")
 
 
 class ClaudeAdapter(AgentAdapter):
     provider = "claude"
+    credential_file = ".credentials.json"
     default_auth_volume = "evalcore-claude-auth"
 
     def auth_mount_spec(self, volume: str) -> str:
-        return f"{volume}:/claude-auth-sync:rw"
+        return f"{volume}:/claude-auth-sync:ro"
 
     def check_auth_volume(
         self, image: str, volume: str, *, lock_dir: Path | None = None
@@ -178,27 +132,14 @@ class ClaudeAdapter(AgentAdapter):
                     "run",
                     "--rm",
                     "-v",
-                    f"{volume}:/claude-auth-sync:rw",
+                    f"{volume}:/claude-auth-sync:ro",
                     image,
                     "bash",
                     "-lc",
                     (
                         'TMP="/tmp/auth-check-$$"; mkdir -p "$TMP"; '
-                        'cp -a /claude-auth-sync/. "$TMP/" 2>/dev/null || true; '
-                        'BEFORE_SHA=""; '
-                        'if [ -f "$TMP/.credentials.json" ]; then '
-                        'BEFORE_SHA="$(sha256sum "$TMP/.credentials.json" 2>/dev/null | awk \'{print $1}\' || true)"; '
-                        'fi; '
+                        'cp /claude-auth-sync/.credentials.json "$TMP/" 2>/dev/null || true; '
                         'set +e; CLAUDE_CONFIG_DIR="$TMP" claude auth status; RC=$?; set -e; '
-                        'if [ -s "$TMP/.credentials.json" ] && [ -d "/claude-auth-sync" ]; then '
-                        'AFTER_SHA="$(sha256sum "$TMP/.credentials.json" 2>/dev/null | awk \'{print $1}\' || true)"; '
-                        'if [ -n "$AFTER_SHA" ] && [ "$AFTER_SHA" != "$BEFORE_SHA" ]; then '
-                        'if python3 -c \'import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d, dict) and d\' "$TMP/.credentials.json" 2>/dev/null; then '
-                        'TMP_CRED="/claude-auth-sync/.credentials.json.tmp.$$"; '
-                        'if cp "$TMP/.credentials.json" "$TMP_CRED" 2>/dev/null; then '
-                        'chmod 600 "$TMP_CRED" 2>/dev/null || true; '
-                        'mv -f "$TMP_CRED" /claude-auth-sync/.credentials.json 2>/dev/null || rm -f "$TMP_CRED" 2>/dev/null || true; '
-                        'fi; fi; fi; fi; '
                         'exit "$RC"'
                     ),
                 ],
@@ -382,7 +323,17 @@ class ClaudeAdapter(AgentAdapter):
             raw_cost = final_result.get("total_cost_usd")
             provider_cost = float(raw_cost) if isinstance(raw_cost, (int, float)) else None
             usage = final_result.get("usage")
-            if isinstance(usage, dict):
+            if (
+                isinstance(usage, dict)
+                and all(
+                    type(usage.get(k)) is int and usage[k] >= 0
+                    for k in ("input_tokens", "output_tokens")
+                )
+                and all(
+                    type(usage.get(k, 0)) is int and usage.get(k, 0) >= 0
+                    for k in ("cache_creation_input_tokens", "cache_read_input_tokens")
+                )
+            ):
                 tokens = TokenUsage(
                     input_tokens=int(usage.get("input_tokens") or 0),
                     cache_creation_input_tokens=int(usage.get("cache_creation_input_tokens") or 0),
@@ -492,27 +443,18 @@ class ClaudeAdapter(AgentAdapter):
     def detect_quota_rejection(
         self, session_jsonl: Path, stderr_text: str
     ) -> tuple[bool, int]:
-        import time as _time
+        from evalcore.subscriptions import quota_delay
 
-        for ev in _iter_jsonl(session_jsonl):
-            if (
-                ev.get("type") == "rate_limit_event"
-                and (ev.get("rate_limit_info") or {}).get("status") == "rejected"
-            ):
-                resets_at = (ev.get("rate_limit_info") or {}).get("resetsAt")
-                if isinstance(resets_at, (int, float)):
-                    wait = max(60, int(resets_at - _time.time()) + 30)
-                    return True, min(wait, 6 * 3600)
-                return True, 900
-
-        low = stderr_text.lower()
-        if "rate limit" in low or ("limit" in low and "resets" in low):
-            m = re.search(r"(\d+)\s*(minute|min|hour|hr)", low)
-            if m:
-                n = int(m.group(1))
-                wait = n * 3600 if m.group(2).startswith("h") else n * 60
-                return True, max(60, min(wait + 60, 6 * 3600))
-            return True, 900
+        events = _iter_jsonl(session_jsonl)
+        rejected = [
+            ev for ev in events if ev.get("type") == "rate_limit_event"
+            and (ev.get("rate_limit_info") or {}).get("status") == "rejected"
+        ]
+        errors = [str(ev.get("result", "")) for ev in events
+                  if ev.get("type") == "result" and ev.get("is_error") is True]
+        low = "\n".join([stderr_text, *errors, json.dumps(rejected)]).lower()
+        if rejected or "rate limit" in low or ("limit" in low and "resets" in low):
+            return True, quota_delay(rejected, low)
         return False, 0
 
     def detect_auth_failure(

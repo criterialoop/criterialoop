@@ -1,0 +1,2058 @@
+{
+  "schema": 1,
+  "seed": 47931,
+  "draws": 1000,
+  "source": "synthetic",
+  "engine": "06ae01ae3cf3d966c97313634c27a669ed66d03d5a0b84716382cdaa5b12bc6b",
+  "cases": [
+    {
+      "key": "rare",
+      "title": "Seyrek uzun gecikme",
+      "target": "harm",
+      "mean": 29,
+      "why": "B genelde 29 sn kazandırıyor. Soruların %1’inde ek 4.800 sn kaybediyor. Bu olay örneğe hiç girmezse süre aralığı dar ve iyimser kalabiliyor.",
+      "advice": "Uzun sürebilecek işleri örnekleme planına dahil et. Kuyruk riskini ayrıca raporla.",
+      "q": 160,
+      "repeats": 1,
+      "shock": -4800,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "tail",
+      "truth": [
+        -19.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 213,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 787
+      },
+      "wrong": 213,
+      "interval": [
+        0.1879988518060794,
+        0.2397029679261252
+      ],
+      "tested": 1000,
+      "missed": 213,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": 1,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 1.5511054000588977,
+              "interval": [
+                -71.30064245749996,
+                74.40285325761776
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "benefit": {
+          "index": 2,
+          "events": 0,
+          "reason": "Toplam süre kazancı seçilen farkı aşıyor. İki kalite sınırı da karşılandı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 27.347245783968418,
+              "interval": [
+                22.352844045716523,
+                32.34164752222031
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        }
+      },
+      "absent": 213,
+      "wrong_absent": 213
+    },
+    {
+      "key": "rare-more",
+      "title": "Aynı risk, dört kat soru",
+      "target": "harm",
+      "mean": 29,
+      "why": "Aynı %1 gecikme riski 640 bağımsız soruda daha sık görünür. Az sayıdaki büyük gecikme aralığı genişletebilir.",
+      "advice": "Karar verilemeyen deneyleri de incele. Soru sayısını artırmak tek başına yeterli olmayabilir.",
+      "q": 640,
+      "repeats": 1,
+      "shock": -4800,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "tail",
+      "truth": [
+        -19.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 4,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 996
+      },
+      "wrong": 4,
+      "interval": [
+        0.0010909079877259717,
+        0.010209664683929868
+      ],
+      "tested": 1000,
+      "missed": 50,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": 4,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -2.4455670518441344,
+              "interval": [
+                -38.43795378284388,
+                33.546819679155604
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -0.9482839494996398,
+                0.9482839494996398
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -0.9482839494996398,
+                0.9482839494996398
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "benefit": {
+          "index": 193,
+          "events": 0,
+          "reason": "Toplam süre kazancı seçilen farkı aşıyor. İki kalite sınırı da karşılandı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 29.49104756345526,
+              "interval": [
+                26.994718716941247,
+                31.987376409969276
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -0.9482839494996398,
+                0.9482839494996398
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -0.9482839494996398,
+                0.9482839494996398
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        }
+      },
+      "absent": 4,
+      "wrong_absent": 4
+    },
+    {
+      "key": "rare-reverse",
+      "title": "Seyrek büyük kazanç",
+      "target": "benefit",
+      "mean": -29,
+      "why": "B çoğunlukla 29 sn kaybediyor. %1 olasılıkla ek 4.800 sn kazanması beklenen sonucu tersine çeviriyor.",
+      "advice": "Nadir kazançların sıklığını ve büyüklüğünü ayrı ölç. Yalnız ortalamaya dayanma.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 4800,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "truth": [
+        19.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 230,
+        "equivalent": 0,
+        "uncertain": 770
+      },
+      "wrong": 230,
+      "interval": [
+        0.20424301848561768,
+        0.25735691750322987
+      ],
+      "tested": 1000,
+      "missed": 230,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": 1,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -0.22461630128794194,
+              "interval": [
+                -73.25170594628752,
+                72.80247334371164
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "harm": {
+          "index": 1,
+          "events": 0,
+          "reason": "Toplam süre kabul edilen sınırdan fazla uzadı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -29.753654072189356,
+              "interval": [
+                -34.50890873715277,
+                -24.998399407225936
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı kabul edilebilir kaybın ötesinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        }
+      },
+      "absent": 230,
+      "wrong_absent": 230
+    },
+    {
+      "key": "rare-equal",
+      "title": "Görünürde eşdeğer",
+      "target": "harm",
+      "mean": 0,
+      "why": "Gündelik fark sıfıra yakın. %1 olasılıkla 3.000 sn ek gecikme var. Bu olay görülmezse yöntemler eşdeğer görünebilir.",
+      "advice": "Eşdeğerlik iddiasından önce uç durumların temsilini kontrol et.",
+      "q": 160,
+      "repeats": 1,
+      "shock": -3000,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "truth": [
+        -30.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 1,
+        "equivalent": 195,
+        "uncertain": 804
+      },
+      "wrong": 195,
+      "interval": [
+        0.17087042902298144,
+        0.22093962539267162
+      ],
+      "tested": 1000,
+      "missed": 195,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": 1,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -19.143921885621538,
+              "interval": [
+                -65.19061443321445,
+                26.902770661971374
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "equivalent": {
+          "index": 7,
+          "events": 0,
+          "reason": "Toplam süre farkı pratik eşdeğerlik aralığında. İki kalite sınırı da karşılandı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -0.09430594740645368,
+              "interval": [
+                -4.978991763988386,
+                4.790379869175478
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı önceden belirlenen iki eşik arasında."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "harm": {
+          "index": 618,
+          "events": 7,
+          "reason": "Toplam süre kabul edilen sınırdan fazla uzadı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -133.01369804200093,
+              "interval": [
+                -250.5848533134956,
+                -15.442542770506236
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı kabul edilebilir kaybın ötesinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        }
+      },
+      "absent": 195,
+      "wrong_absent": 195
+    },
+    {
+      "key": "copies",
+      "title": "Gizli soru akrabalığı",
+      "target": "equivalent",
+      "mean": 14,
+      "why": "20 ayrı vakanın her biri sekiz kez kopyalandı. Motor bunları 160 bağımsız soru sanınca aralık gereğinden daralabiliyor.",
+      "advice": "Aynı kökten türeyen soruları aynı aileye kaydet. Bağımsız vaka sayısını artır.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 8,
+      "declared": false,
+      "rate": false,
+      "stream": "cluster",
+      "truth": [
+        14.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 174,
+        "harm": 0,
+        "equivalent": 247,
+        "uncertain": 579
+      },
+      "wrong": 174,
+      "interval": [
+        0.15099005847602562,
+        0.19894685799303644
+      ],
+      "tested": 1000,
+      "missed": 411,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 13.541037452100994,
+              "interval": [
+                9.778097072897896,
+                17.303977831304092
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "equivalent": {
+          "index": 4,
+          "events": null,
+          "reason": "Toplam süre farkı pratik eşdeğerlik aralığında. İki kalite sınırı da karşılandı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 2.9553275269837096,
+              "interval": [
+                -2.263655216741661,
+                8.17431027070908
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı önceden belirlenen iki eşik arasında."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "benefit": {
+          "index": 14,
+          "events": null,
+          "reason": "Toplam süre kazancı seçilen farkı aşıyor. İki kalite sınırı da karşılandı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 21.880794925594106,
+              "interval": [
+                17.988703845162533,
+                25.77288600602568
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "declared",
+      "title": "Aileler işaretlendi",
+      "target": "equivalent",
+      "mean": 14,
+      "why": "Gizli akrabalık örneğindeki veriler aynen kullanılıyor. Aileler kaydedilince motor karar vermeyi durduruyor.",
+      "advice": "Aile başına bağımsız bir vaka seçip araştırmayı yeniden planla.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 8,
+      "declared": true,
+      "rate": false,
+      "stream": "cluster",
+      "truth": [
+        14.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 0,
+      "missed": 0,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aynı vaka ailesinden birden fazla soru var.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 13.541037452100994,
+              "interval": null,
+              "margin": 15.0,
+              "reason": "Bağımsız soru koşulu karşılanmadı. Yalnız gözlenen ortalamaları gösteriyoruz."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": null,
+              "margin": 5.0,
+              "reason": "Bağımsız soru koşulu karşılanmadı. Yalnız gözlenen ortalamaları gösteriyoruz."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": null,
+              "margin": 5.0,
+              "reason": "Bağımsız soru koşulu karşılanmadı. Yalnız gözlenen ortalamaları gösteriyoruz."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "edge",
+      "title": "Tam karar sınırı",
+      "target": "boundary",
+      "mean": 15,
+      "why": "Gerçek kazanç 15 sn ile eşiğe tam eşit. Rastgele örnekler eşiğin iki yanında da kalabilir. Burada her kesin karar hatadır.",
+      "advice": "Sınırdaki sonucu kesin bir kazanç olarak yayımlama.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "truth": [
+        15.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 6,
+        "harm": 0,
+        "equivalent": 7,
+        "uncertain": 987
+      },
+      "wrong": 13,
+      "interval": [
+        0.006939617502851478,
+        0.022127803636778513
+      ],
+      "tested": 1000,
+      "missed": 13,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 18.905938566535514,
+              "interval": [
+                14.218724914403335,
+                23.593152218667694
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "benefit": {
+          "index": 68,
+          "events": null,
+          "reason": "Toplam süre kazancı seçilen farkı aşıyor. İki kalite sınırı da karşılandı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 20.14947140354627,
+              "interval": [
+                15.155062855528787,
+                25.14387995156375
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "equivalent": {
+          "index": 72,
+          "events": null,
+          "reason": "Toplam süre farkı pratik eşdeğerlik aralığında. İki kalite sınırı da karşılandı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 9.421998869873223,
+              "interval": [
+                4.780554577936908,
+                14.063443161809538
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı önceden belirlenen iki eşik arasında."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "almost",
+      "title": "Eşiğin hemen altında",
+      "target": "equivalent",
+      "mean": 14.9,
+      "why": "Gerçek kazanç eşikten yalnızca 0,1 sn küçük. Örnek ortalaması rastlantıyla yüksek çıkabilir.",
+      "advice": "Pratik eşiği veri toplamadan önce seç. Eşik çevresindeki belirsizliği belirt.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "truth": [
+        14.9,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 4,
+        "harm": 0,
+        "equivalent": 6,
+        "uncertain": 990
+      },
+      "wrong": 4,
+      "interval": [
+        0.0010909079877259717,
+        0.010209664683929868
+      ],
+      "tested": 1000,
+      "missed": 13,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 15.006542035164358,
+              "interval": [
+                10.028865917354471,
+                19.984218152974243
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "benefit": {
+          "index": 63,
+          "events": null,
+          "reason": "Toplam süre kazancı seçilen farkı aşıyor. İki kalite sınırı da karşılandı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 19.323033807909457,
+              "interval": [
+                15.172765835930607,
+                23.47330177988831
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "equivalent": {
+          "index": 244,
+          "events": null,
+          "reason": "Toplam süre farkı pratik eşdeğerlik aralığında. İki kalite sınırı da karşılandı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 10.36479029145946,
+              "interval": [
+                6.265292630457379,
+                14.464287952461541
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı önceden belirlenen iki eşik arasında."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "almost-loss",
+      "title": "Zarar sınırının yakınında",
+      "target": "equivalent",
+      "mean": -14.9,
+      "why": "Gerçek kayıp 14,9 sn. Örneklemdeki küçük bir sapma zararı abartabilir.",
+      "advice": "Belirsizliği raporla. Tek bir ortalamadan zarar sonucu çıkarma.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "truth": [
+        -14.9,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 7,
+        "equivalent": 7,
+        "uncertain": 986
+      },
+      "wrong": 7,
+      "interval": [
+        0.0028188587596205262,
+        0.014369194978918656
+      ],
+      "tested": 1000,
+      "missed": 14,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -16.05391064909732,
+              "interval": [
+                -21.166393173348496,
+                -10.94142812484614
+              ],
+              "margin": 15.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "equivalent": {
+          "index": 75,
+          "events": null,
+          "reason": "Toplam süre farkı pratik eşdeğerlik aralığında. İki kalite sınırı da karşılandı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -8.485324050263767,
+              "interval": [
+                -13.310104851194179,
+                -3.6605432493333545
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı önceden belirlenen iki eşik arasında."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        },
+        "harm": {
+          "index": 347,
+          "events": null,
+          "reason": "Toplam süre kabul edilen sınırdan fazla uzadı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -19.211424295535704,
+              "interval": [
+                -23.361210411026093,
+                -15.061638180045314
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı kabul edilebilir kaybın ötesinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "small",
+      "title": "Az bağımsız soru",
+      "target": "benefit",
+      "mean": 29,
+      "why": "20 soruda kalite kaybı görülmese bile 5 puandan büyük kayıp dışlanamayabilir.",
+      "advice": "Aynı soruyu tekrarlamak yerine farklı bağımsız vakalar topla.",
+      "q": 20,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "truth": [
+        29.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 14,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Tam başarı, Gerileme için kabul edilebilir kayıp sınırının korunduğu gösterilemedi.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 32.73006028029779,
+              "interval": [
+                17.38980106150514,
+                48.070319499090445
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -26.097868611892494,
+                26.097868611892494
+              ],
+              "margin": 5.0,
+              "reason": "İzin verilenden daha büyük bir kayıp olasılığı dışlanamıyor."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -26.097868611892494,
+                26.097868611892494
+              ],
+              "margin": 5.0,
+              "reason": "İzin verilenden daha büyük bir kayıp olasılığı dışlanamıyor."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "loss",
+      "title": "Hızlı ama kalite düşüyor",
+      "target": "harm",
+      "mean": 29,
+      "why": "B ortalama 29 sn kazandırıyor. Soruların %20’sinde eski kontrol bozuluyor ve tam başarı düşüyor.",
+      "advice": "Süreyle birlikte tam başarı ve gerileme sınırlarına bak.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 20,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "truth": [
+        29.0,
+        -20,
+        -20
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 991,
+        "equivalent": 0,
+        "uncertain": 9
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 17,
+      "examples": {
+        "harm": {
+          "index": 0,
+          "events": null,
+          "reason": "Süre kısaldı. Tam başarı oranındaki düşüş sınırı aştı. Gerileme oranındaki artış sınırı aştı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 26.25757114682501,
+              "interval": [
+                21.80188828453865,
+                30.713254009111374
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": -18.125,
+              "interval": [
+                -30.77109736659933,
+                -9.428665632265432
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın tamamı kabul edilebilir kaybın ötesinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": -18.125,
+              "interval": [
+                -30.77109736659933,
+                -9.428665632265432
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın tamamı kabul edilebilir kaybın ötesinde."
+            }
+          ]
+        },
+        "uncertain": {
+          "index": 24,
+          "events": null,
+          "reason": "Tam başarı, Gerileme için kabul edilebilir kayıp sınırının korunduğu gösterilemedi.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 27.480740548409734,
+              "interval": [
+                23.085699391959544,
+                31.875781704859925
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": -11.25,
+              "interval": [
+                -22.251900834907445,
+                -4.226322849614039
+              ],
+              "margin": 5.0,
+              "reason": "İzin verilenden daha büyük bir kayıp olasılığı dışlanamıyor."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": -11.25,
+              "interval": [
+                -22.251900834907445,
+                -4.226322849614039
+              ],
+              "margin": 5.0,
+              "reason": "İzin verilenden daha büyük bir kayıp olasılığı dışlanamıyor."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "guard",
+      "title": "Kalite sınırında",
+      "target": "boundary",
+      "mean": 29,
+      "why": "Tam başarı kaybı ve gerileme artışı tam 5 puan. Örnekte nadir hatalar görünmezse güvenli sanılabilir.",
+      "advice": "Başarı ve gerileme oranlarının aralıklarını birlikte incele.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 5,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "truth": [
+        29.0,
+        -5,
+        -5
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 19,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Tam başarı, Gerileme için kabul edilebilir kayıp sınırının korunduğu gösterilemedi.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 26.4186890703455,
+              "interval": [
+                21.90047893622744,
+                30.93689920446356
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": -5.625,
+              "interval": [
+                -14.522631894908233,
+                -0.16141325519383187
+              ],
+              "margin": 5.0,
+              "reason": "İzin verilenden daha büyük bir kayıp olasılığı dışlanamıyor."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": -5.625,
+              "interval": [
+                -14.522631894908233,
+                -0.16141325519383187
+              ],
+              "margin": 5.0,
+              "reason": "İzin verilenden daha büyük bir kayıp olasılığı dışlanamıyor."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "gain",
+      "title": "Düzenli süre kazancı",
+      "target": "benefit",
+      "mean": 29,
+      "why": "Süre farkları normal dağılıyor. Kalite değişmiyor ve kazanç 15 sn sınırının üzerinde.",
+      "advice": "Bu örneğin sonucunu farklı süre dağılımlarına genelleme.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "truth": [
+        29.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 1000,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 0
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 17,
+      "examples": {
+        "benefit": {
+          "index": 0,
+          "events": null,
+          "reason": "Toplam süre kazancı seçilen farkı aşıyor. İki kalite sınırı da karşılandı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 28.508315874525852,
+              "interval": [
+                24.085253913596027,
+                32.93137783545568
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "neutral",
+      "title": "Sürede fark yok",
+      "target": "equivalent",
+      "mean": 0,
+      "why": "Süre farkı sıfır etrafında simetrik. Kalite aynı. Aralığın tamamı iki eşik arasına girebilir.",
+      "advice": "Eşdeğerlik için iki sınırı ve kalite koşullarını birlikte doğrula.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "truth": [
+        0.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 1000,
+        "uncertain": 0
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 16,
+      "examples": {
+        "equivalent": {
+          "index": 0,
+          "events": null,
+          "reason": "Toplam süre farkı pratik eşdeğerlik aralığında. İki kalite sınırı da karşılandı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": 4.270305394073452,
+              "interval": [
+                -0.3469375039466138,
+                8.887548292093516
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı önceden belirlenen iki eşik arasında."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "slow",
+      "title": "Düzenli süre kaybı",
+      "target": "harm",
+      "mean": -29,
+      "why": "İkinci yöntem ortalama 29 sn daha yavaş. İki yöntemin kalitesi aynı.",
+      "advice": "Zaman kaybı eşiğini ve aralığın üst ucunu karşılaştır.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": false,
+      "stream": "",
+      "truth": [
+        -29.0,
+        0,
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 1000,
+        "equivalent": 0,
+        "uncertain": 0
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 11,
+      "examples": {
+        "harm": {
+          "index": 0,
+          "events": null,
+          "reason": "Toplam süre kabul edilen sınırdan fazla uzadı.",
+          "metrics": [
+            {
+              "title": "Toplam süre",
+              "unit": "sn",
+              "effect": -32.49029606805906,
+              "interval": [
+                -36.84722878801162,
+                -28.133363348106496
+              ],
+              "margin": 15.0,
+              "reason": "Aralığın tamamı kabul edilebilir kaybın ötesinde."
+            },
+            {
+              "title": "Tam başarı",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            },
+            {
+              "title": "Gerileme",
+              "unit": "yüzde puan",
+              "effect": 0.0,
+              "interval": [
+                -3.7365838204396873,
+                3.7365838204396873
+              ],
+              "margin": 5.0,
+              "reason": "Aralığın alt ucu izin verilen kayıp sınırının üzerinde."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "rate",
+      "title": "Başarı oranı artıyor",
+      "target": "benefit",
+      "mean": 25,
+      "why": "Başarı A’da %50, B’de %75. Soru başına tek deneme oran farkında yüksek oynaklık yaratabilir.",
+      "advice": "Aynı sorularla dört tekrar senaryosundaki belirsizlikle karşılaştır.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": true,
+      "stream": "rate",
+      "truth": [
+        25
+      ],
+      "counts": {
+        "benefit": 326,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 674
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 1,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": 23.75,
+              "interval": [
+                6.772216357915717,
+                40.43276404910792
+              ],
+              "margin": 10.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            }
+          ]
+        },
+        "benefit": {
+          "index": 5,
+          "events": null,
+          "reason": "Başarı kazancı seçilen farkı aşıyor.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": 34.375,
+              "interval": [
+                16.44496228708121,
+                50.99604527026216
+              ],
+              "margin": 10.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "repeat",
+      "title": "Başarı için dört tekrar",
+      "target": "benefit",
+      "mean": 25,
+      "why": "Aynı başarı olasılıklarıyla her soruda dört bağımsız deneme var. İlk deneme tek tekrarlı örnekle ortak.",
+      "advice": "Tekrarların belirsizliği ne kadar azalttığına bak. Bağımsız soru sayısı hâlâ 160.",
+      "q": 160,
+      "repeats": 4,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": true,
+      "stream": "rate",
+      "truth": [
+        25
+      ],
+      "counts": {
+        "benefit": 997,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 3
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 3,
+      "examples": {
+        "benefit": {
+          "index": 0,
+          "events": null,
+          "reason": "Başarı kazancı seçilen farkı aşıyor.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": 23.4375,
+              "interval": [
+                15.760581584166733,
+                31.18961848881403
+              ],
+              "margin": 10.0,
+              "reason": "Aralığın tamamı anlamlı kazanç eşiğinin üzerinde."
+            }
+          ]
+        },
+        "uncertain": {
+          "index": 795,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": 16.09375,
+              "interval": [
+                7.026924584583849,
+                24.84518374621798
+              ],
+              "margin": 10.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "null-rate",
+      "title": "Başarı oranları eşit",
+      "target": "equivalent",
+      "mean": 0,
+      "why": "İki yöntemin başarı olasılığı %50. Gerçek fark sıfır olsa bile aralık ±10 puan içine sığmayabilir.",
+      "advice": "Karar çıkmamasını eşdeğerlik olarak yazma.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": true,
+      "stream": "",
+      "truth": [
+        0
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 0,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": -3.125,
+              "interval": [
+                -21.215154991399388,
+                14.99589354980273
+              ],
+              "margin": 10.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "boundary-rate",
+      "title": "Başarı farkı sınırda",
+      "target": "boundary",
+      "mean": 10,
+      "why": "Gerçek başarı farkı 10 puanlık eşiğe eşit. İki yöndeki kesin kararlar da sayılıyor.",
+      "advice": "Eşik çevresinde geniş aralıklar bekle.",
+      "q": 160,
+      "repeats": 1,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": true,
+      "stream": "",
+      "truth": [
+        10
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 0,
+        "equivalent": 0,
+        "uncertain": 1000
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 0,
+      "examples": {
+        "uncertain": {
+          "index": 0,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": 15.625,
+              "interval": [
+                -1.297195818212682,
+                32.4740247451973
+              ],
+              "margin": 10.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    },
+    {
+      "key": "rate-loss",
+      "title": "Başarı oranı düşüyor",
+      "target": "harm",
+      "mean": -25,
+      "why": "A’nın başarı olasılığı %50, B’nin %25. Tekrarlar sorunun içinde ortalanıyor.",
+      "advice": "Zarar kararını başarı düşüşünün belirsizlik aralığıyla birlikte oku.",
+      "q": 160,
+      "repeats": 4,
+      "shock": 0,
+      "loss": 0,
+      "copies": 1,
+      "declared": false,
+      "rate": true,
+      "stream": "",
+      "truth": [
+        -25
+      ],
+      "counts": {
+        "benefit": 0,
+        "harm": 996,
+        "equivalent": 0,
+        "uncertain": 4
+      },
+      "wrong": 0,
+      "interval": [
+        0.0,
+        0.003682083896865671
+      ],
+      "tested": 1000,
+      "missed": 2,
+      "examples": {
+        "harm": {
+          "index": 0,
+          "events": null,
+          "reason": "Başarı oranındaki düşüş sınırı aştı.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": -26.40625,
+              "interval": [
+                -34.6009599560789,
+                -18.278363444816748
+              ],
+              "margin": 10.0,
+              "reason": "Aralığın tamamı kabul edilebilir kaybın ötesinde."
+            }
+          ]
+        },
+        "uncertain": {
+          "index": 31,
+          "events": null,
+          "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz.",
+          "metrics": [
+            {
+              "title": "Başarı",
+              "unit": "yüzde puan",
+              "effect": -19.21875,
+              "interval": [
+                -28.661060601291855,
+                -9.672414894083037
+              ],
+              "margin": 10.0,
+              "reason": "Aralık birden fazla pratik sonuçla uyumlu. Kesin bir yön seçemiyoruz."
+            }
+          ]
+        }
+      },
+      "absent": 0,
+      "wrong_absent": 0
+    }
+  ],
+  "python": "3.13.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "checksum": "c51191b8a1f1217697303e801e40a73f38ac4c673f1d8c4a5f074d8fa2225ab5"
+}

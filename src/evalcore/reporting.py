@@ -40,7 +40,7 @@ def _summarize_group(cards: list[ScoreCard], *, k: int = 4) -> dict[str, Any]:
     evaluated = sum(1 for c in cards if c.passed is not None)
     p1 = compute_pass_at_1(cards)
     pk = compute_pass_pow_k(cards, k=k)
-    total_cost = sum(costs) if costs else None
+    total_cost = sum(costs) if costs and len(costs) == len(cards) else None
     cost_per_pass = (total_cost / passed) if (total_cost is not None and passed > 0) else None
     return {
         "n": len(cards),
@@ -56,6 +56,8 @@ def _summarize_group(cards: list[ScoreCard], *, k: int = 4) -> dict[str, Any]:
         "avg_process": mean(proc) if proc else None,
         "median_seconds": median(secs) if secs else None,
         "total_cost_usd": total_cost,
+        "known_cost_usd": sum(costs) if costs else None,
+        "priced": len(costs),
         "cost_per_pass_usd": cost_per_pass,
         "avg_adherence": (100.0 * mean(adh)) if adh else None,
         "infra_errors": sum(c.infra_error_count for c in cards),
@@ -105,6 +107,14 @@ def _render_markdown(
         )
         return "\n".join(lines) + "\n"
 
+    lines.extend(
+        [
+            "API eşdeğeri yalnızca son koşuların model kullanımını kapsar. Jev, yeniden denemeler, abonelik ve fatura ayrıdır."
+            if is_tr
+            else "API equivalents cover final model runs only. They exclude Jev, retries, subscriptions and invoices.",
+            "",
+        ]
+    )
     # 1. Condition summary
     lines.append("## Koşullara Göre Özet" if is_tr else "## Summary by Condition")
     lines.append("")
@@ -123,11 +133,17 @@ def _render_markdown(
         if cond not in by_cond:
             continue
         s = _summarize_group(by_cond[cond], k=k)
+        cost = "—" if not s["priced"] else "$" + _fmt_num(s["known_cost_usd"], 6)
+        if 0 < s["priced"] < s["n"]:
+            cost += " (" + ("kısmi" if is_tr else "partial") + f" {s['priced']}/{s['n']})"
+        per_pass = (
+            "—" if s["cost_per_pass_usd"] is None else "$" + _fmt_num(s["cost_per_pass_usd"], 6)
+        )
         lines.append(
             f"| **{cond}** | {s['passed']}/{s['evaluated']} ({_fmt_num(s['pass_at_1'], 1, '%')}) | "
             f"{s['pass_pow_k']} | {_fmt_num(s['avg_product'])} | {_fmt_num(s['avg_process'])} | "
             f"{_fmt_num(s['avg_adherence'], 1, '%')} | {_fmt_num(s['median_seconds'], 1, 's')} | "
-            f"${_fmt_num(s['total_cost_usd'], 3)} | ${_fmt_num(s['cost_per_pass_usd'], 3)} |"
+            f"{cost} | {per_pass} |"
         )
 
     # 2. Exposure -> Adherence -> Delta
@@ -206,6 +222,23 @@ def _render_markdown(
             f"{_fmt_num(s['avg_reads_before_edit'], 1)} | {_fmt_num(s['self_verified_pct'], 1, '%')} |"
         )
 
+    if spec.get("evaluation", {}).get("scoring") == "requirements":
+        lines.extend([
+            "", "## Teslim puanları" if is_tr else "## Submission scores", "",
+            "| Koşu | Ham | Son | Jev | Testle sıfırlanan | Jev ile çelişen |" if is_tr
+            else "| Run | Raw | Final | Jev | Blocked by test | Jev conflict |",
+            "|---|---:|---:|---:|---|---|",
+        ])
+        for card in cards:
+            items = [d for d in card.dimensions if d.dimension.startswith("jev")]
+            blocked = [d.dimension.split("/")[1] for d in items if d.dimension.startswith("jev_")]
+            conflicts = [d.dimension.split("/")[1] for d in items if d.dimension.startswith("jev_conflict/")]
+            points = _fmt_num(sum(d.earned for d in items)) if items else "—"
+            lines.append(
+                f"| `{card.run_id}` | {_fmt_num(card.raw_product_score)} | "
+                f"{_fmt_num(card.product_score)} | {points} | {', '.join(blocked) or '—'} | "
+                f"{', '.join(conflicts) or '—'} |"
+            )
     return "\n".join(lines) + "\n"
 
 
@@ -230,6 +263,7 @@ def _render_html(lang: str, study_id: str, spec: dict[str, Any], cards: list[Sco
             f"<td>{escape(c.model)}</td>"
             f"<td>{escape(c.execution_mode)}</td>"
             f"<td>{c.repeat}</td>"
+            f"<td>{_fmt_num(c.raw_product_score)}</td>"
             f"<td><strong>{_fmt_num(c.product_score)}</strong>{' (cap)' if c.gate_capped else ''}</td>"
             f"<td>{badge}</td>"
             f"<td>{_fmt_num(c.process_score)}</td>"
@@ -237,7 +271,7 @@ def _render_html(lang: str, study_id: str, spec: dict[str, Any], cards: list[Sco
             f"<td>{_fmt_num(c.adherence_rate * 100 if c.adherence_rate is not None else None, 0, '%')}</td>"
             f"<td>{c.agent_error_count} / {c.infra_error_count}</td>"
             f"<td>{_fmt_num(c.agent_seconds, 1, 's')}</td>"
-            f"<td>${_fmt_num(c.api_equivalent_cost_usd, 3)}</td>"
+            f"<td>{'—' if c.api_equivalent_cost_usd is None else '$'+_fmt_num(c.api_equivalent_cost_usd, 6)}</td>"
             "</tr>"
         )
     _ = study_cfg
@@ -265,11 +299,12 @@ th {{ background: #f3f7f9; position: sticky; top: 0; }}
   </header>
   <section>
     <h2>{'Tüm Koşular' if is_tr else 'All Runs'} ({len(cards)})</h2>
+    <p>{'API eşdeğeri son koşuların model kullanımını gösterir. Jev, tekrar denemeleri, abonelik ve fatura ayrıdır.' if is_tr else 'API equivalents cover final model runs only and exclude Jev, retries, subscriptions and invoices.'}</p>
     <table>
       <thead>
         <tr>
           <th>Run</th><th>Task</th><th>Cond</th><th>Provider</th><th>Model</th><th>Mode</th><th>Rep</th>
-          <th>Product (/10)</th><th>Verdict</th><th>Process (/10)</th>
+          <th>Raw (/10)</th><th>Product (/10)</th><th>Verdict</th><th>Process (/10)</th>
           <th>Exposure</th><th>Adherence</th><th>Err (Agent/Infra)</th>
           <th>Agent Time</th><th>API Equiv</th>
         </tr>
@@ -284,15 +319,34 @@ th {{ background: #f3f7f9; position: sticky; top: 0; }}
 
 
 def generate_reports(root: Path, study_id: str) -> dict[str, Path]:
-    from evalcore.runner import score_study, study_dir
+    from evalcore.runner import load_or_verify_freeze, score_study, study_dir
 
     spec = load_study_spec(root)
     cards = score_study(root, study_id)
+    if not cards or any(c.passed is None or c.product_score is None for c in cards):
+        raise ValueError("Incomplete scores. Final report withheld.")
+    lock = load_or_verify_freeze(root, study_id)
+    plan = defaultdict(set)
+    for row in lock.matrix:
+        key = (row.task_id, row.condition, row.provider, row.model, row.execution_mode, row.effort)
+        plan[key].add(row.repeat)
+    counts = {len(v) for v in plan.values()}
+    if len(counts) != 1 or sum(map(len, plan.values())) != len(lock.matrix):
+        raise ValueError("A single pass^k table requires a uniform repeat plan without duplicates")
+    k = counts.pop()
+    if any(v != set(range(1, k + 1)) for v in plan.values()):
+        raise ValueError("Invalid planned repetitions")
+    spec["studies"][study_id]["repetitions"] = k
+    included = {c.run_id for c in cards}
+    excluded = [row.run_id for row in lock.matrix if row.run_id not in included]
     sdir = study_dir(root, study_id)
     sdir.mkdir(parents=True, exist_ok=True)
     reports_dir = root / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
 
+    (sdir / "exclusions.json").write_text(
+        json.dumps({"reason": "infra_error", "excluded": excluded}, indent=2)
+    )
     ds_json = sdir / "dataset.json"
     ds_json.write_text(
         json.dumps([c.model_dump(mode="json") for c in cards], indent=2, ensure_ascii=False) + "\n",
@@ -300,12 +354,33 @@ def generate_reports(root: Path, study_id: str) -> dict[str, Path]:
     )
     ds_csv = sdir / "dataset.csv"
     fieldnames = [
-        "run_id", "study_id", "task_id", "archetype", "condition", "provider", "model",
-        "execution_mode", "repeat", "status", "passed", "raw_product_score", "product_score",
-        "gate_capped", "process_score", "mechanism_type", "mechanism_exposure", "skill_exposure",
-        "adherence_rate", "agent_error_count", "infra_error_count",
-        "read_steps_before_first_edit", "rework_churn_ratio",
-        "self_verified_after_last_edit", "agent_seconds", "grader_seconds",
+        "run_id",
+        "study_id",
+        "task_id",
+        "archetype",
+        "condition",
+        "provider",
+        "model",
+        "execution_mode",
+        "repeat",
+        "status",
+        "passed",
+        "human_passed",
+        "raw_product_score",
+        "product_score",
+        "gate_capped",
+        "process_score",
+        "mechanism_type",
+        "mechanism_exposure",
+        "skill_exposure",
+        "adherence_rate",
+        "agent_error_count",
+        "infra_error_count",
+        "read_steps_before_first_edit",
+        "rework_churn_ratio",
+        "self_verified_after_last_edit",
+        "agent_seconds",
+        "grader_seconds",
         "api_equivalent_cost_usd",
     ]
     with ds_csv.open("w", newline="", encoding="utf-8") as fh:
@@ -320,12 +395,53 @@ def generate_reports(root: Path, study_id: str) -> dict[str, Path]:
     tr_html = reports_dir / "rapor.html"
     en_html = reports_dir / "report.html"
 
-    tr_md.write_text(_render_markdown("tr", study_id, spec, cards), encoding="utf-8")
-    en_md.write_text(_render_markdown("en", study_id, spec, cards), encoding="utf-8")
-    tr_html.write_text(_render_html("tr", study_id, spec, cards), encoding="utf-8")
-    en_html.write_text(_render_html("en", study_id, spec, cards), encoding="utf-8")
+    for lang, md, html in (("tr", tr_md, tr_html), ("en", en_md, en_html)):
+        notice = (
+            f"Geçerli {len(cards)}/{len(lock.matrix)} · Altyapı hatası {len(excluded)} · "
+            f"Yalnızca {k} geçerli tekrarlı hücreler tutarlılık hesabına girer."
+            if lang == "tr"
+            else f"Valid {len(cards)}/{len(lock.matrix)} · Infrastructure errors {len(excluded)} · "
+            f"Consistency requires {k} valid repetitions."
+        )
+        if spec.get("evaluation", {}).get("scoring") == "requirements":
+            if lang == "tr":
+                notice += " Her gereksinim bir kez puanlandı."
+                notice += " Jev katkısı en fazla 1,5 puan." if spec["judge"] else " Jev kapalı."
+                notice += " İnsan incelemesi açık." if spec["evaluation"]["human"] else " İnsan incelemesi kapalı."
+            else:
+                notice += " Each requirement counted once."
+                notice += " Jev contributes up to 1.5 points." if spec["judge"] else " Jev disabled."
+                notice += " Human review enabled." if spec["evaluation"]["human"] else " Human review disabled."
+        elif "evaluation" in spec:
+            if lang == "tr":
+                notice += " Ürün puanı yalnızca yerel testlerden hesaplandı."
+                notice += (" Nitel insan incelemesi zorunlu." if spec["evaluation"]["human"]
+                           else " Nitel kalite ölçülmedi.")
+                notice += " Jev yalnızca görüş bildirdi." if spec["judge"] else " Jev uygulanmadı."
+            else:
+                notice += " Only local checks contribute to the product score."
+                notice += (" Human review required." if spec["evaluation"]["human"]
+                           else " Qualitative quality was not assessed.")
+                notice += " Jev was advisory only." if spec["judge"] else " Jev was not used."
+        md.write_text(
+            _render_markdown(lang, study_id, spec, cards) + "\n" + notice + "\n", encoding="utf-8"
+        )
+        body = _render_html(lang, study_id, spec, cards)
+        html.write_text(body.replace("</body>", f"<p>{notice}</p></body>"), encoding="utf-8")
 
+    extra = {}
+    study = spec["studies"][study_id]
+    if (study.get("stage2") or {}).get("sdd"):
+        from evalcore.sdd import change_report
+
+        extra["sdd"] = change_report(root, study_id, study, sdir)
+        extra["sdd_markdown"] = sdir / "SDD.md"
+    if (spec.get("research") or {}).get("main") == study_id and not excluded:
+        from evalcore.reliability import export
+
+        extra.update(export(root))
     return {
+        **extra,
         "rapor_md": tr_md,
         "report_md": en_md,
         "rapor_html": tr_html,
