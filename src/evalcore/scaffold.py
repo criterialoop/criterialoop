@@ -172,9 +172,8 @@ def init_experiment(
         )
 
     (dest / "pyproject.toml").write_text(
-        f"""[build-system]
-requires = ["hatchling>=1.25"]
-build-backend = "hatchling.build"
+        f"""[tool.uv]
+package = false
 
 [project]
 name = "{name}"
@@ -199,7 +198,7 @@ testpaths = ["tests"]
     )
 
     (dest / ".gitignore").write_text(
-        ".venv/\n__pycache__/\n*.py[cod]\n.pytest_cache/\nartifacts/\nreports/\n.env\n.DS_Store\n",
+        ".venv/\nvendor/*.whl\n__pycache__/\n*.py[cod]\n.pytest_cache/\nartifacts/\nreports/\n.env\n.DS_Store\n",
         encoding="utf-8",
     )
 
@@ -214,6 +213,9 @@ testpaths = ["tests"]
     (dest / "README.md").write_text(
         f"# {name}\n\n"
         f"{tpl['title']} — built on `agent-eval-core`.\n\n"
+        "Run these commands from the study directory after selecting the engine source. "
+        "For a local wheel, follow the Quick Start in the EvalCore README. "
+        "Keep the wheel available at the same relative path or use a pinned Git dependency.\n\n"
         "## Quick Commands\n\n"
         "```bash\n"
         "uv run evalcore validate --strict-tasks\n"

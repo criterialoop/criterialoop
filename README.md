@@ -11,10 +11,27 @@ Reproducible, AERA/APA/NCME & ETS-aligned experimental benchmark harness for AI 
 
 ## Quick Start
 
+Use Python 3.12+ and uv. From the repository root, build a wheel from this checkout
+and use it in a new study. Choose an empty study directory.
+
 ```bash
-uv sync --extra dev
-uv run evalcore init-experiment my-week-experiment
+uv sync --locked --extra dev
+study="$HOME/eval-studies/my-week-experiment"
+mkdir -p "$HOME/eval-studies"
+.venv/bin/evalcore init-experiment my-week-experiment --dir "$study"
+uv build --wheel --out-dir "$study/vendor"
+cd "$study"
+uv add ./vendor/agent_eval_core-0.1.0-py3-none-any.whl
+uv run evalcore validate --strict-tasks
+uv run evalcore plan --study calibration-v1
 ```
+
+These commands validate the example and print its plan without contacting a model.
+The study uses uv in non-package mode. The wheel is local and ignored by Git.
+For a shared study, document how to rebuild it from the exact engine commit or
+pass a pinned PEP 508 Git dependency with `--core-dep` when creating the study.
+Keep credentials and personal paths out of dependency URLs. Run the remaining
+engine commands from the EvalCore repository root.
 
 ## License
 
