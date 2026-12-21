@@ -654,6 +654,16 @@ def build_parser() -> argparse.ArgumentParser:
     jd.add_argument("--dry-run", action="store_true")
     jd.set_defaults(func=cmd_judge)
 
+    from evalcore.review_pack import MODES, command as review_pack
+    rpkg = sub.add_parser("review-pack", help="Export a separate offline blind review ZIP")
+    source = rpkg.add_mutually_exclusive_group(required=True)
+    source.add_argument("--study")
+    source.add_argument("--catalog", help="Local JSON catalog of prepared evidence")
+    rpkg.add_argument("--modes", nargs="+", choices=MODES, required=True)
+    rpkg.add_argument("--output", required=True)
+    rpkg.add_argument("--render-trusted", action="store_true", help="Open trusted local catalog files with LibreOffice/Poppler")
+    rpkg.set_defaults(func=review_pack)
+
     ru = sub.add_parser("review-ui", help="Generate an offline blind review of qualitative or visual criteria")
     ru.add_argument("--study", required=True)
     ru.add_argument("--include-text", action="store_true", help="Also include unresolved text items")

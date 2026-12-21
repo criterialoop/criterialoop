@@ -129,6 +129,12 @@ Changes to the pinned core, Docker image or frozen inputs may require restoring 
 version or starting a new study. Optional visual-only human adjudication in custom task packages
 still uses the separate CLI review utility.
 
+## Supplementary review
+
+Open **Araçlar ve kayıtlar → Ek hakem** to select several human or external AI
+review modes in a single private package. See the [offline review guide](review-pack.md).
+Supplementary decisions do not affect frozen scores.
+
 ## Tests and licensing
 
 Run `.venv/bin/python -m pytest tests/test_studio.py tests/test_studio_backup.py`. The loopback test requires local socket access.

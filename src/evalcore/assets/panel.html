@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<title>@TITLE · EvalCore</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f5;color:#1c3338;font:15px/1.55 system-ui,sans-serif}
+header{background:#123f3d;color:white;padding:16px 3%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header b{font-size:19px}
+main{width:95%;max-width:1800px;margin:20px auto}
+section,details{background:white;border:1px solid #d2dfdc;border-radius:12px;padding:16px;margin-bottom:14px;overflow:auto}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;max-width:100%;padding:8px 12px;border-radius:8px;border:1px solid #a7bfbb;background:white;color:#163d38}
+button,summary{font-weight:650;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#e1f4ec}
+button[aria-pressed=true],.primary{background:#00675a;color:white}
+.primary:hover{background:#16524c}
+button:disabled{opacity:.45;cursor:default}
+h2,h3,p{margin:0 0 9px}h2{font-size:19px}h3{font-size:16px}
+small{font-size:13px;color:#486361}
+summary{color:#205c57}
+summary+p,summary+div{margin-top:10px}
+table{border-collapse:collapse;font-size:14px;width:100%}
+td,th{border:1px solid #dae6e4;text-align:left;padding:8px;vertical-align:top}
+th{background:#eef6f4}
+#message{color:#973d15;font-weight:600}
+progress{accent-color:#00675a}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr))}
+.box{min-width:0}
+.visual{overflow:auto;max-height:58vh;margin-top:10px}
+img{width:100%;display:block;cursor:zoom-in;border:1px solid #d3dddc}
+img.zoom{width:auto;max-width:none;cursor:zoom-out}
+pre{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.code{background:#15293a;color:#eef5fe;min-height:10rem;margin:0;padding:10px;white-space:pre;width:max-content;min-width:100%}
+.code span{color:#a2bbcd;display:inline-block;user-select:none;width:57px}
+.add{background:#134c41}.del{background:#603641}
+.sheet td{min-width:86px;white-space:pre-wrap}
+article{padding:14px 0;border-top:1px solid #dbe6e3}
+textarea{min-height:68px;width:100%;margin-top:6px}
+article .row button{min-width:82px}
+article small{display:block;margin:6px 0}
+@media(min-width:1050px){.single{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(380px,1fr);gap:14px}.single .box{position:sticky;top:14px;align-self:start}.single .visual{max-height:74vh}}
+</style>
+<header><b>EvalCore · @TITLE</b><span>Yerel dosya · Çevrimdışı</span></header>
+<main><div id="app"></div><p role="alert" id="message"></p></main>
+<script type="application/json" id="data">@PAYLOAD</script>
+<script>@CODE</script>
+</html>

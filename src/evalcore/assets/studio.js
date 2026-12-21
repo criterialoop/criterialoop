@@ -245,6 +245,7 @@ function studyHeader(tab) {
    costs: "Maliyet",
    plan: "Planlayıcı",
    review: "Kararlar",
+   panels: "Ek hakem",
    reliability: "Güvenilirlik",
    reports: "Raporlar",
  })
@@ -463,6 +464,7 @@ function review() {
 function reports(embedded = false) {
   if (project.error) return hint(project.error, "danger")
   return (
+    link("study/" + id + "/panels", "Ek hakem paketi hazırla", "button section") +
     (embedded ? "" : link("study/" + id + "/reliability", "Güvenilirlik ve karar gerekçeleri →", "button section")) +
     `<div class="two">${["pilot", "main"]
       .map((k) => {
@@ -626,6 +628,7 @@ function editor(plan, revision, resume = false) {
  <small>Model seçmeden taslak hazırlayabilirsin. Pilot için en az bir profil gerekli.</small>
  <div id="models" class="fields">${p.profiles.map(model).join("")}</div>${btn("＋ Profil ekle", "model")}
  <h2>Değerlendirme ve hakem</h2>
+ <small>Başarı kararını etkileyen seçimler burada yapılır. Bağımsız hızlı, detaylı, A/B ve harici yapay zekâ incelemeleri için notlandırma sonrası Araçlar ve kayıtlar → Ek hakem bölümünü aç.</small>
  ${select("Değerlendirme", "assessment", [
    ["local", "Yalnız yerel kontroller"], ["human", "Yerel kontroller ve insan incelemesi"],
    ...(p.scoring ? [["jev", "Yerel kontroller ve Jev"], ["both", "Yerel kontroller, Jev ve insan incelemesi"]]
@@ -911,7 +914,11 @@ async function route() {
         after = () => showDraft()
       } else {
         body = studyHeader(tab)
-        if (tab === "providers") {
+        if (tab === "panels") {
+          body += panelOptions(project.plan)
+          const key = id
+          after = () => bindPanel(key)
+        } else if (tab === "providers") {
           body += '<section id="providers" class="stack"></section>'
           const key = id
           after = () => providersView($("#providers"), key)

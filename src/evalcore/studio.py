@@ -671,6 +671,19 @@ class Studio:
             require(key in self.roots, "Kayıtlı bir çalışma seç.")
             root = self.roots[key]
             p = study_plan(root)
+            if op == "review-pack":
+                import base64
+                from evalcore.review_pack import archive, files, read_rows, MODES
+
+                require(not busy, "Devam eden işlemi bekle.")
+                phase, modes = body.get("phase"), body.get("modes")
+                require(phase in ("pilot", "main"), "Geçersiz aşama.")
+                require(isinstance(modes, list) and 0 < len(modes) <= len(MODES)
+                        and all(m in MODES for m in modes), "Hakem türü seçin.")
+                sid = p.pilot if phase == "pilot" else p.main
+                rows = read_rows(root, sid)
+                raw = archive(files(rows, modes))
+                return {"zip": base64.b64encode(raw).decode(), "phase": phase, "count": len(rows)}
             if op == "terminal-log":
                 return inspect_log(root,p,body["key"])
             if op == "human":
@@ -802,6 +815,7 @@ def server(app, port):
         "costs",
         "providers",
         "history",
+        "panels",
         "studio",
     )
     script = "\n;\n".join((ASSETS_DIR / f"{name}.js").read_text() for name in modules)
