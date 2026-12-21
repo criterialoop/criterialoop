@@ -1,4 +1,4 @@
-# `agent-eval-core` (`v0.1.0`)
+# `agent-eval-core` (`v0.2.0`)
 
 Reproducible, AERA/APA/NCME & ETS-aligned experimental benchmark harness for AI agent research series (Skills, Rules/Context/Memory, Hooks, MCP, AI Testing, AI Code Review).
 

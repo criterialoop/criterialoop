@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agent-eval-core"
-version = "0.1.0"
+version = "0.2.0"
 description = "Reproducible, AERA/ETS-aligned experimental benchmark harness for AI agent research (Skills, Rules/Memory, Hooks, MCP, Testing, Code Review)."
 readme = "README.md"
 license = "MIT"
