@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import sys
 import tempfile
 from datetime import datetime
 from pathlib import Path
@@ -368,11 +369,17 @@ def publish(workspace, pending):
         try:
             for path, dest in staged:
                 safe(dest).parent.mkdir(mode=0o700, exist_ok=True)
-                os.link(path, dest)
+                if sys.platform == "emscripten":
+                    # The browser worker holds the exclusive workspace lock.
+                    if dest.exists():
+                        raise FileExistsError(dest)
+                    os.replace(path, dest)
+                else:
+                    os.link(path, dest)
                 added.append((path, dest))
         except OSError:
             for path, dest in added:
-                if path.samefile(dest):
+                if sys.platform == "emscripten" or path.samefile(dest):
                     dest.unlink()
             raise
 

@@ -14,6 +14,29 @@ Keep the process running while working. The server reconstructs progress from lo
 on restart. The latest job message is session-only. Use one instance per workspace and
 avoid simultaneous CLI jobs or edits in the same project.
 
+## Browser Studio
+
+[criterialoop.github.io](https://criterialoop.github.io/) serves the same Studio
+HTML, CSS and JavaScript and runs the Python engine in a WebAssembly worker.
+Plans, case drafts, the budget planner, simulation reports and file backups work
+in the browser; the workspace is stored in that browser's IndexedDB. No local
+installation is needed for those operations. Firefox, Chromium and Safari versions
+with WebAssembly, IndexedDB and Web Locks are required. First use downloads the
+runtime and the budget planner lazily downloads the numerical libraries.
+
+To continue with Docker verification, provider access and real runs, download a
+Studio backup in **Ayarlar**, start the local Studio as above, and restore the file.
+Imported cases require local verification before being included in a study. The
+browser cannot launch the CLI, run Docker or access provider credentials. If you
+have drafts from the earlier web planner, use **Önceki tarayıcı taslakları** in
+**Ayarlar** to import them. The original browser records are preserved.
+
+The public site is built from this repository by `scripts/build_studio_web.py`.
+The separate GitHub Pages repository runs the build and deploys the generated
+artifact automatically. The source revision of a deployment is available at
+`/source-revision.txt` on the public site. The Python runtime and packages are
+versioned and verified at build time and served from the same site.
+
 ## Eight steps in Studio
 
 1. **Araştırma konusu** — Choose a template and describe the research question and success criterion.

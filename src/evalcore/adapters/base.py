@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import fcntl
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -17,6 +16,8 @@ from evalcore.schemas import MatrixRow, TokenUsage
 @contextmanager
 def provider_auth_lock(lock_dir: Path, provider: str) -> Iterator[None]:
     """Serialize host access to a provider's OAuth volume to prevent refresh-token races."""
+    import fcntl
+
     lock_dir.mkdir(parents=True, exist_ok=True)
     lock_path = lock_dir / f".auth-{provider}.lock"
     with lock_path.open("a", encoding="utf-8") as fh:

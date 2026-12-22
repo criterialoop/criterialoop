@@ -38,6 +38,8 @@ engine commands from the CriteriaLoop repository root.
 
 ## Research studio
 
+[Open Studio in your browser](https://criterialoop.github.io/) for design, cases, planning and simulations. Download a backup and restore it in the local Studio to run real experiments.
+
 Run `uv sync --locked --extra design` and then
 `.venv/bin/criterialoop studio --workspace "$HOME/eval-studies" --open` to start the local
 Turkish interface. Create a version, inspect the pilot and approve each live step

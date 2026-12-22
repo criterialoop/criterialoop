@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import fcntl
 import json
 import os
 import threading
@@ -195,6 +194,8 @@ class ProviderScheduler:
                     dispatched -= 1
 
         def _run_provider_queue(provider: str, rows: list[MatrixRow]) -> list[str]:
+            import fcntl
+
             lock_file = sdir / f".run-{provider}.lock"
             completed_ids: list[str] = []
             adapter = get_adapter(provider)

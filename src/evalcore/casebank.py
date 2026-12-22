@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -498,11 +499,17 @@ class CaseBank:
         if not ignore.exists():
             with ignore.open("x") as stream:
                 stream.write("*\n")
-        with tempfile.NamedTemporaryFile(mode="w", dir=path.parent) as stream:
-            json.dump(data, stream, ensure_ascii=False, allow_nan=False)
-            stream.flush()
-            os.fsync(stream.fileno())
-            os.link(stream.name, path)
+        if sys.platform == "emscripten":
+            # The browser worker holds the exclusive workspace lock. Its virtual
+            # filesystem cannot publish with a hard link.
+            require(not path.exists(), "Vaka sürümü değişti.")
+            atomic_write_json(path, json.dumps(data, ensure_ascii=False, allow_nan=False))
+        else:
+            with tempfile.NamedTemporaryFile(mode="w", dir=path.parent) as stream:
+                json.dump(data, stream, ensure_ascii=False, allow_nan=False)
+                stream.flush()
+                os.fsync(stream.fileno())
+                os.link(stream.name, path)
         return data
 
     def verify(self, key):

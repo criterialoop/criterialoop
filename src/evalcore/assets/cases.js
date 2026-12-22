@@ -211,7 +211,7 @@ const CaseUI = (() => {
          ? hint("Doğrulama için önce bu sürümü kaydet.", "warn")
          : busy
            ? hint("Docker denetimi sürüyor. Bu işlem birkaç dakika sürebilir.")
-           : action("Docker’da doğrula", "verify", "primary")
+           : browserMode ? hint("Docker doğrulaması yerel Studio’da yapılır. Taslağı kaydet ve Ayarlar’dan yedeğini indir.", "warn") : action("Docker’da doğrula", "verify", "primary")
    }
    <h3>Ajanın göreceği örnekler</h3><pre>${e(
      data.checks

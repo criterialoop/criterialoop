@@ -4,6 +4,7 @@ const $ = (s) => document.querySelector(s),
 const app = $("#app"),
   dlg = $("dialog"),
   ticket = $("meta[name=studio]").content
+const browserMode = typeof window.studioBrowserApi === "function"
 const e = (v) =>
   String(v ?? "").replace(
     /[&<>"']/g,
@@ -78,6 +79,7 @@ let library,
   draft,
   draftStep
 async function api(op, data = {}) {
+  if (browserMode) return window.studioBrowserApi({op, ...data})
   const response = await fetch("/api", {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Studio": ticket, ...(["preview-restore", "restore"].includes(op) ? {"X-Studio-Backup": "1"} : {}) },
@@ -166,6 +168,7 @@ function home() {
       "Araştırmalarım",
       "Haftalık deneylerini tasarla, çalıştır ve sonuçlarını incele.",
     ) +
+    (browserMode ? hint("Tarayıcıda planla ve kaydet. Pilot doğrulaması ve gerçek koşular için yerel Studio’yu kullan.") + link("help", "Yerel Studio’ya aktarım") : "") +
     focus +
     (library.drafts.length ? `<h2>Taslaklar</h2><div class="cols">${library.drafts.map((p,i) => link("draft/" + library.draft_ids[i], (p.topic || "İsimsiz taslak") + " · v" + p.revision + " · " + (p.wizard_step || 1) + ". adımdan devam et", "tile")).join("")}</div>` : "") +
     `<details class="section"><summary>Koşu bütçesi araçları</summary>${link("budget", "Örnek hesap")}${x ? link("study/" + x.id + "/budget", "Son çalışmanın bütçesi") : ""}</details>` +
@@ -642,7 +645,7 @@ function editor(plan, revision, resume = false) {
  <div id="judge-cap">${input("Jev istek sınırı", "max_judge_calls", p.max_judge_calls, "Kontrol örnekleri ve görüşler için toplam sınır", "number", 'min="0" required')}</div>
  <small>Jev’i açmak dışarıya veri göndermez. Her ücretli işlem için ayrı onay gerekir.</small></section>
  <section class="card fields" data-page="5"><h2>Pilot hazırlığı</h2><div id="summary"></div>
- <small>Çalışmayı oluşturduktan sonra yerel doğrulama, erişim kontrolü ve sabitleme yapılır. Pilot ayrıca onay ister.</small>
+ <small>${browserMode ? "Taslağı kaydet ve yerel Studio’da doğrulama, erişim kontrolü ve sabitlemeye devam et." : "Çalışmayı oluşturduktan sonra yerel doğrulama, erişim kontrolü ve sabitleme yapılır. Pilot ayrıca onay ister."}</small>
  <details id="options"><summary>Bütçe seçenekleri</summary>${btn("Bütçeleri karşılaştır", "budget-draft")}</details></section>
  <div class="actions">${btn("← Geri", "back")}${btn("Taslağı kaydet", "save-plan")}
  <button class="primary" id="next"></button></div></div>
@@ -765,7 +768,7 @@ function advance() {
     }
   }
   if (draftStep < 5) showDraft(draftStep + 1)
-  else if (!p.profiles.length) showDraft(4)
+  else if (!p.profiles.length && !browserMode) showDraft(4)
   else return true
   return false
 }
@@ -782,6 +785,7 @@ function estimate() {
   $("#next").textContent = draftStep === 5
     ? p.profiles.length ? "Çalışmayı oluştur →" : "Model seç →"
     : "Devam → " + wizardSteps[draftStep][0]
+  if (browserMode && draftStep === 5) $("#next").textContent = "Kaydet ve yerel Studio’ya aktar →"
   $("#options").hidden = !count
   const warnings = [
     q < library.minimum_cases && "Bu planla akışı deneyebilirsin. Nihai karar için en az " + library.minimum_cases + " bağımsız vaka gerekiyor.",
@@ -804,6 +808,10 @@ function estimate() {
 function guide() {
   return (
     head("Rehber", "Araştırma adımları") +
+    (browserMode ? `<section class="card stack section"><h2>Yerel Studio’ya aktar</h2><p>Tarayıcıdaki taslakları ve vakaları Ayarlar → Yedeği indir ile kaydet. Python 3.12+ ve uv ile motoru kur, ardından şu komutları çalıştır.</p><pre>git clone https://github.com/criterialoop/criterialoop.git
+cd criterialoop
+uv sync --locked --extra design
+.venv/bin/criterialoop studio --workspace "$HOME/eval-studies" --open</pre><p>Yerel Studio’da Ayarlar → Yedekten geri yükle ile dosyayı seç ve Geçmiş’ten taslağını aç. Vaka doğrulaması ve pilot yerelde yapılır.</p>${link("settings", "Yedekleme ayarları")}</section>` : "") +
     `<div class="grid section"><section class="card stack">${wizardSteps
       .map(([t, d], i) => `<div class="lines"><h3>${i + 1} · ${t}</h3><p>${d}</p></div>`)
       .join(
@@ -1160,6 +1168,11 @@ document.addEventListener("submit", async (ev) => {
   try {
     if (f.id === "editor") {
       if (!advance()) return
+      if (browserMode) {
+        await api("save-plan", {plan: collect(), step: draftStep})
+        modal("Taslak kaydedildi", `<p>Yedeğini indir ve yerel Studio’da pilot hazırlığına devam et.</p>${link("settings", "Yedeği indir", "button primary")}${link("help", "Aktarım adımları")}`)
+        return
+      }
       const { id: key } = await api("create", { plan: collect() })
       location.hash = "study/" + key
       notify("Araştırma kaydedildi. Henüz koşu başlatılmadı.")

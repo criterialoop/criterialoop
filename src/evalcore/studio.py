@@ -802,9 +802,7 @@ class Studio:
             return self.start(key, root, p, state, body)
 
 
-def server(app, port):
-    token = secrets.token_urlsafe(32)
-
+def studio_script():
     # A single deferred script avoids losing the entry point when a browser
     # opens a burst of simultaneous HTTP/1.0 connections on loopback.
     modules = (
@@ -820,7 +818,12 @@ def server(app, port):
         "panels",
         "studio",
     )
-    script = "\n;\n".join((ASSETS_DIR / f"{name}.js").read_text() for name in modules)
+    return "\n;\n".join((ASSETS_DIR / f"{name}.js").read_text() for name in modules)
+
+
+def server(app, port):
+    token = secrets.token_urlsafe(32)
+    script = studio_script()
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):

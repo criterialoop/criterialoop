@@ -50,18 +50,19 @@ function snapshotPage(record, key) {
 
 function settingsPage() {
   return head("Ayarlar", "Yerel kayıt ve yedekleme",
-    "Veriler Studio’nun çalıştığı cihazdaki çalışma klasöründe saklanır. Klasöre erişen herkes aynı geçmişi görebilir.") +
+    browserMode ? "Veriler bu tarayıcıda saklanır. Tarayıcı verilerini temizlemeden önce yedek al." : "Veriler Studio’nun çalıştığı cihazdaki çalışma klasöründe saklanır. Klasöre erişen herkes aynı geçmişi görebilir.") +
     `<section class="card fields section"><h2>Dosya yedeği</h2>
-    <p>Çalışma klasörünü silersen yerel kayıtlarını kaybedersin. Başka cihaza geçmeden önce yedeği indir.</p>
+    <p>${browserMode ? "Tarayıcı verilerini silersen kayıtlarını kaybedersin. Yerel Studio’ya veya başka cihaza aktarmak için yedeği indir." : "Çalışma klasörünü silersen yerel kayıtlarını kaybedersin. Başka cihaza geçmeden önce yedeği indir."}</p>
     <p>Dosyada bu klasördeki taslaklar, vaka tanımları, planlar, kararlar, sonuç özetleri ve raporlar bulunur. Özel araştırma içeriği taşıyabilir.</p>
     ${hint("Ham koşu kanıtları, oturumlar, anahtarlar, harcama izinleri, harici çalışmalar ve özel görev paketleri taşınmaz. Geçmiş sonuçları salt okunur açılır. İçe aktarılan vakaları yeniden doğrulaman gerekir.")}
     <div class="actions"><button type="button" id="backup" class="primary">Yedeği indir</button>
     <button type="button" id="restore">Yedekten geri yükle</button>
     <input type="file" hidden id="backup-file" accept=".json,application/json"></div>
-    <small>Studio JSON dosyası · En fazla 32 MB. Geri yüklemeden önce içeriğin özetini göreceksin.</small></section>`
+    <small>Studio JSON dosyası · En fazla 32 MB. Geri yüklemeden önce içeriğin özetini göreceksin.</small></section>` + (browserMode ? window.studioLegacyControls() : "")
 }
 
 function bindBackup() {
+  if (browserMode && $("#legacy-import")) window.bindStudioLegacy()
   const file = $("#backup-file")
   $("#backup").onclick = async () => {
     try {

@@ -1,6 +1,5 @@
 """Local per-revision ledger shared by the CLI, Studio and parallel providers."""
 
-import fcntl
 import json
 import sqlite3
 from contextlib import closing, contextmanager, nullcontext
@@ -194,6 +193,8 @@ def dashboard(root, plan, body):
 @contextmanager
 def charge(root, study, kind, name, identity):
     """Serialize capped calls across processes so a large step cannot race a second provider."""
+    import fcntl
+
     policy, db = paths(root)
     if not (root / "specs/plan.yaml").exists() and not policy.exists() and not db.exists():
         yield _Charge(root, study, kind, name, identity)
