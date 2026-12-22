@@ -24,6 +24,13 @@ jobs:
       - run: .venv/bin/ruff check --no-cache
       - run: uv build
       - run: .venv/bin/criterialoop --help
+      - name: Resolve the generated study dependencies before offline tests
+        run: |
+          study="$(mktemp -d)/sample"
+          .venv/bin/criterialoop init-experiment sample --dir "$study"
+          mkdir -p "$study/vendor"
+          cp dist/criterialoop-*.whl "$study/vendor/"
+          (cd "$study" && uv add ./vendor/*.whl && uv sync --locked --extra dev)
       - name: Test installed wheel and synthetic fixtures
         env:
           UV_OFFLINE: '1'
