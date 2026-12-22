@@ -1,4 +1,4 @@
-# Evalcore Studio
+# CriteriaLoop Studio
 
 Studio is a Turkish, local, single-user front end for the [weekly workflow](research.md).
 It serves bundled assets without a CDN or hosted database. The core CLI runs each action
@@ -6,7 +6,7 @@ in its own project directory. Select a dedicated workspace outside the checkout.
 
 ```sh
 uv sync --locked --extra design --extra dev
-.venv/bin/evalcore studio --workspace "$HOME/eval-studies" --open
+.venv/bin/criterialoop studio --workspace "$HOME/eval-studies" --open
 ```
 
 The default address is `http://127.0.0.1:8765/`. Use `--port 0` to select a free port.

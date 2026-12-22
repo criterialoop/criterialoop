@@ -123,7 +123,7 @@ async function providersView(root, key) {
        ([k, v]) => `<div class="choice"><h3>${e(providerName(k))}</h3>
    <div>CLI · ${e(v.version || cliLabels[v.cli])}</div>
    <div>Kimlik · ${e(authLabels[v.volume])}</div>
-   ${v.cli !== "present" ? "<small>Çalışma imajında CLI kurulumunu kontrol et.</small>" : v.volume !== "registered" ? `<small>Gerekirse çalışma dizininde terminalden oturum aç.</small><code>evalcore docker-login --provider ${e(k)}</code>` : ""}
+   ${v.cli !== "present" ? "<small>Çalışma imajında CLI kurulumunu kontrol et.</small>" : v.volume !== "registered" ? `<small>Gerekirse çalışma dizininde terminalden oturum aç.</small><code>criterialoop docker-login --provider ${e(k)}</code>` : ""}
    </div>`,
      )
      .join("")}

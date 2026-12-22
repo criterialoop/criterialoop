@@ -6,11 +6,11 @@ The wizard and preview do not run models. Keep the generated package private whi
 the experiment is running.
 
 ```sh
-evalcore research-wizard --plan week.yaml --template sdd
-evalcore research-wizard --plan week.yaml --batch --dest ./week-v1
+criterialoop research-wizard --plan week.yaml --template sdd
+criterialoop research-wizard --plan week.yaml --batch --dest ./week-v1
 cd week-v1
-evalcore validate --strict-tasks
-evalcore research-smoke
+criterialoop validate --strict-tasks
+criterialoop research-smoke
 ```
 
 Each answer is saved to the YAML draft. Enter arms as JSON, profiles as comma-separated provider/model/effort triples and task IDs as a comma-separated list. Override prompts and delayed requests by task. A single dash removes an override.
@@ -85,7 +85,7 @@ duplicate IDs, repeated test inputs and equivalent whitespace-normalized
 question text. Review semantic overlap manually before freeze.
 
 After grading and tracing, request Jev only if enabled and authorized.
-For human review only, use Studio's **Nitel ölçütleri incele** or run `evalcore review-ui --study STUDY`.
+For human review only, use Studio's **Nitel ölçütleri incele** or run `criterialoop review-ui --study STUDY`.
 Open the generated local page, inspect the blinded evidence and export the
 reasoned decisions to `artifacts/STUDY/review/human-decisions.json`. Keep
 this file private. Reopening local review does not call a provider.
@@ -100,7 +100,7 @@ Give every executable behavior a local requirement ID. Using the same ID for
 a Jev criterion fails validation. Review semantic overlap during task design. All four quality examples must pass functional checks, including the two with negative quality labels. Smoke verifies those examples independently of the two faulty functional references.
 
 After authorized pilot runs, grade and trace all attempts. Run
-`evalcore report --study PILOT_ID --functional` to print a read-only JSON
+`criterialoop report --study PILOT_ID --functional` to print a read-only JSON
 summary of sealed evidence. It shows first delivery, change success, regressions,
 timing and local points out of 8.5. It cannot issue a final scorecard or
 calibration approval. Missing attempts, inconsistent checks or damaged
@@ -118,7 +118,7 @@ a separate optional condition. The CLI and Studio require the same evidence.
 
 ## Check saved judge examples
 
-Inside a frozen study, run `evalcore calibrate-anchors --offline` to read the
+Inside a frozen study, run `criterialoop calibrate-anchors --offline` to read the
 same evidence as Studio. No API key or new request is needed. Exit code 0
 means passed or disabled, 1 means a failed evaluation and 2 means missing
 or invalid evidence. The JSON shows both choices and their probabilities. Diagnostics count
@@ -135,7 +135,7 @@ noise up to 0.000001. The 80% threshold uses the unrounded selected probability
 in each pass. A malformed response is a technical error.
 
 For a new plan with Jev enabled, authorize the first paid check separately.
-The live command `evalcore calibrate-anchors` checks four examples per task
+The live command `criterialoop calibrate-anchors` checks four examples per task
 twice, with reversed options on the second pass. Both choices must match the
 expected label and each chosen probability must reach 80%. A separate
 confidence value cannot substitute. Incomplete and failed checks block the default pilot. The functional SDD option above permits local measurement on a complete negative verdict. Reopening results never retries a request. Restore missing evidence from

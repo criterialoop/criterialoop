@@ -1,4 +1,4 @@
-"""Weekly research experiment repository scaffolder (`evalcore init-experiment`)."""
+"""Weekly research experiment repository scaffolder (`criterialoop init-experiment`)."""
 
 from __future__ import annotations
 
@@ -130,7 +130,7 @@ def init_experiment(
     template: str = "generic",
     core_dep: str | None = None,
 ) -> Path:
-    """Scaffold a new weekly research experiment repository depending on `agent-eval-core`."""
+    """Scaffold a new weekly research experiment repository depending on `criterialoop`."""
     if template not in TEMPLATES:
         raise ValueError(f"Unknown template '{template}'. Available: {sorted(TEMPLATES)}")
 
@@ -140,7 +140,7 @@ def init_experiment(
 
     tpl = TEMPLATES[template]
     pkg_name = name.replace("-", "_")
-    dep_line = core_dep or "agent-eval-core>=0.1.0"
+    dep_line = core_dep or "criterialoop>=0.3.0"
 
     for sub in (
         "docker",
@@ -212,16 +212,16 @@ testpaths = ["tests"]
 
     (dest / "README.md").write_text(
         f"# {name}\n\n"
-        f"{tpl['title']} — built on `agent-eval-core`.\n\n"
+        f"{tpl['title']} — built on `criterialoop`.\n\n"
         "Run these commands from the study directory after selecting the engine source. "
-        "For a local wheel, follow the Quick Start in the EvalCore README. "
+        "For a local wheel, follow the Quick Start in the CriteriaLoop README. "
         "Keep the wheel available at the same relative path or use a pinned Git dependency.\n\n"
         "## Quick Commands\n\n"
         "```bash\n"
-        "uv run evalcore validate --strict-tasks\n"
-        "uv run evalcore verify-tasks\n"
-        "uv run evalcore plan --study calibration-v1\n"
-        "uv run evalcore freeze --study calibration-v1 --allow-missing-image\n"
+        "uv run criterialoop validate --strict-tasks\n"
+        "uv run criterialoop verify-tasks\n"
+        "uv run criterialoop plan --study calibration-v1\n"
+        "uv run criterialoop freeze --study calibration-v1 --allow-missing-image\n"
         "```\n",
         encoding="utf-8",
     )

@@ -1,4 +1,4 @@
-"""agent-eval-core (`evalcore`): Reproducible experimental harness for AI agent research."""
+"""criterialoop (`evalcore`): Reproducible experimental harness for AI agent research."""
 
 from evalcore.schemas import (
     CheckOutcome,
@@ -19,7 +19,7 @@ from evalcore.schemas import (
     TurnManifest,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "CheckOutcome",

@@ -1,4 +1,4 @@
-# Evalcore Studio · Geliştirme devri
+# CriteriaLoop Studio · Geliştirme devri
 
 Önce [ürün kararlarını ve kabul ölçütlerini](studio-decisions.md) okuyun. Buradaki belgeler uygulamayı geliştiren herkes için ortaktır. Kişisel çalışma notlarını ve araştırma durumunu ayrı, özel bir çalışma alanında tutun.
 

@@ -15,7 +15,8 @@ from pydantic import Field, model_serializer
 
 from evalcore.approval import digest, read, require
 from evalcore.grading import _run, compact_json_equal
-from evalcore.research import Strict, create
+from evalcore.project_setup import create
+from evalcore.research import Strict
 from evalcore.sandbox import docker_image_id
 from evalcore.scheduler.provider import atomic_write_json
 from evalcore.verifier import LEADS, TASKS, add_change, source, task_package

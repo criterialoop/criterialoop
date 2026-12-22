@@ -7,7 +7,7 @@ enter a study directory, approval record or publication.
 
 After a complete wizard main report, look in `artifacts/<main-id>/` for
 `GUVENILIRLIK.md` and `reliability.json`. From the study directory,
-`evalcore research-reliability` recomputes the analysis without writing files.
+`criterialoop research-reliability` recomputes the analysis without writing files.
 Add `--json` for machine-readable results. Studio also checks its report receipt
 and compares the saved result with a fresh analysis. Reproduce with the same frozen
 source, study files and numerical environment. Local hashes detect changes within

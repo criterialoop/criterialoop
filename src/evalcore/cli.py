@@ -1,4 +1,4 @@
-"""Unified CLI (`evalcore`) for agent-eval-core."""
+"""Unified CLI (`criterialoop`) for criterialoop."""
 
 from __future__ import annotations
 
@@ -26,8 +26,9 @@ from evalcore.config import (
 from evalcore.evidence import load_result
 from evalcore.grader_utils import verify_task_references
 from evalcore.judge import calibrate_task_anchors, ensure_blind_mapping, judge_run_with_jev
+from evalcore.project_setup import create
 from evalcore.reporting import generate_reports
-from evalcore.research import create, wizard
+from evalcore.research import wizard
 from evalcore.review_ui import generate_blind_review_ui
 from evalcore.runner import (
     freeze_study,
@@ -69,7 +70,7 @@ def cmd_reliability(args):
         )
         return 0
     except ImportError:
-        print("Install agent-eval-core[design] for inference.", file=sys.stderr)
+        print("Install criterialoop[design] for inference.", file=sys.stderr)
         return 2
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, yaml.YAMLError):
         print("Analiz durdu. Doğrulanmış ana deney ve rapor kayıtları gerekli.", file=sys.stderr)
@@ -93,7 +94,7 @@ def cmd_design(args):
         )
         return 0
     except ImportError:
-        print("Install agent-eval-core[design] for power calculations.", file=sys.stderr)
+        print("Install criterialoop[design] for power calculations.", file=sys.stderr)
         return 2
     except (ValueError, KeyError, TypeError, RuntimeError, OSError, yaml.YAMLError) as exc:
         print(
@@ -375,7 +376,7 @@ def cmd_report(args: argparse.Namespace) -> int:
     except ModuleNotFoundError as exc:
         if exc.name not in ("scipy", "numpy"):
             raise
-        print("Install agent-eval-core[design] for inference.", file=sys.stderr)
+        print("Install criterialoop[design] for inference.", file=sys.stderr)
         return 2
     for k, v in outputs.items():
         print(f"  {k}: {v}")
@@ -531,8 +532,8 @@ def cmd_calibrate_anchors(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="evalcore",
-        description="agent-eval-core: reproducible benchmark harness for AI agent research",
+        prog="criterialoop",
+        description="criterialoop: reproducible benchmark harness for AI agent research",
     )
     sub = p.add_subparsers(dest="command", required=True)
 
@@ -590,7 +591,7 @@ def build_parser() -> argparse.ArgumentParser:
         default="generic",
         help="Experiment condition template",
     )
-    ie.add_argument("--core-dep", type=str, default=None, help="Override agent-eval-core PEP 508 dep")
+    ie.add_argument("--core-dep", type=str, default=None, help="Override criterialoop PEP 508 dep")
     ie.set_defaults(func=cmd_init_experiment)
 
     v = sub.add_parser("validate", help="Validate specs, matrix invariants & task packages")

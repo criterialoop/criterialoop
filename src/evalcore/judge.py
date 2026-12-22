@@ -664,7 +664,7 @@ def calibrate_task_anchors(
 
         load_or_verify_freeze(root, spec["research"]["pilot"])
         if force or task_ids or review_anchors(root)["state"] != "pending":
-            raise ValueError("Kayıtları evalcore calibrate-anchors --offline ile incele.")
+            raise ValueError("Kayıtları criterialoop calibrate-anchors --offline ile incele.")
     min_prob = float((spec.get("judge") or {}).get("min_probability", 0.80))
     wanted = set(task_ids) if task_ids else None
     all_ok = True

@@ -3,9 +3,9 @@
 Install the optional dependencies with `uv sync --locked --extra design --extra dev` in the core checkout. Activate its virtual environment and change to a weekly directory created by the [research wizard](research.md).
 
 ```sh
-evalcore research-design --html design.html --with-example
-evalcore research-design --metric seconds --effect 25 --power 0.80 --json
-evalcore research-design --metric success --effect 10 --json
+criterialoop research-design --html design.html --with-example
+criterialoop research-design --metric seconds --effect 25 --power 0.80 --json
+criterialoop research-design --metric success --effect 10 --json
 ```
 
 The example thresholds are illustrative. Choose a meaningful difference before seeing treatment outcomes. Record the primary outcome, contrast, task population, intended generalization, margins, budgets and decision rule in advance. Use the weekly plan's optional settings in new studies.

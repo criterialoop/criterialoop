@@ -256,7 +256,7 @@ class StagedWorkspace:
         if not self.image_id:
             raise RuntimeError(
                 f"Docker image '{self.image}' is not built yet. "
-                "Run `evalcore docker-build-base` / `evalcore docker-build` first."
+                "Run `criterialoop docker-build-base` / `criterialoop docker-build` first."
             )
 
         eff_provider = provider or self.row.provider

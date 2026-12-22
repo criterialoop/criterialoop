@@ -27,7 +27,8 @@ from evalcore.design_view import export_page
 from evalcore.evidence import load_result
 from evalcore.profiles import catalog as profile_catalog
 from evalcore.profiles import validate_profiles
-from evalcore.research import Plan, create, new_draft
+from evalcore.project_setup import create
+from evalcore.research import Plan, new_draft
 from evalcore.runner import collect_study_hashes, load_or_verify_freeze, verified_runs
 from evalcore.scheduler.provider import atomic_write_json
 from evalcore.terminal import EXTERNAL, inspect_log, latest, render

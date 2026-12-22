@@ -136,7 +136,7 @@ def generate_blind_review_ui(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EvalCore · Anonim Kör Değerlendirme</title>
+<title>CriteriaLoop · Anonim Kör Değerlendirme</title>
 <style>
 :root {{ font: 15px/1.55 system-ui, -apple-system, sans-serif; color: #16212c; background: #f3f6f8; }}
 body {{ margin: 0; padding: 24px; max-width: 1120px; margin-inline: auto; }}
@@ -163,7 +163,7 @@ input.note {{ padding: 6px 10px; border: 1px solid #cad6df; border-radius: 6px; 
 <body>
 <header>
   <div>
-    <h1 style="margin:0;font-size:1.4rem;">EvalCore · Kör Değerlendirme</h1>
+    <h1 style="margin:0;font-size:1.4rem;">CriteriaLoop · Kör Değerlendirme</h1>
     <div id="progress" style="opacity:.85;font-size:.9rem;">Koşul, model ve sağlayıcı bilgisi tamamen gizlidir.</div>
   </div>
   <button class="primary" onclick="exportDecisions()">human-decisions.json İndir</button>

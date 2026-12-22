@@ -162,7 +162,7 @@ def require_anchors(root):
     report = review_anchors(root)
     if report["state"] != "passed":
         raise ValueError(
-            "Jev kalibrasyonu geçmedi. Kayıtları evalcore calibrate-anchors --offline ile incele."
+            "Jev kalibrasyonu geçmedi. Kayıtları criterialoop calibrate-anchors --offline ile incele."
         )
     return report["evidence"]
 

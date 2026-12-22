@@ -175,7 +175,7 @@ def load_or_verify_freeze(root: Path, study_id: str) -> FreezeLock:
     lock_path = study_dir(root, study_id) / "freeze.lock.json"
     if not lock_path.is_file():
         raise FileNotFoundError(
-            f"Study '{study_id}' is not frozen yet. Run `evalcore freeze --study {study_id}` first."
+            f"Study '{study_id}' is not frozen yet. Run `criterialoop freeze --study {study_id}` first."
         )
     checksum = lock_path.with_suffix(".sha256")
     if not checksum.is_file() or checksum.read_text().strip() != sha256_file(lock_path):
@@ -263,7 +263,7 @@ def run_study(
             if not logged_in:
                 raise AuthRequiredError(
                     f"{prov} auth volume '{vol}' is not signed in. "
-                    f"Run `evalcore docker-login --provider {prov}` first.",
+                    f"Run `criterialoop docker-login --provider {prov}` first.",
                     provider=prov,
                 )
 

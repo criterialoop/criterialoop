@@ -3,8 +3,8 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agent-eval-core"
-version = "0.2.0"
+name = "criterialoop"
+version = "0.3.0"
 description = "Reproducible, AERA/ETS-aligned experimental benchmark harness for AI agent research (Skills, Rules/Memory, Hooks, MCP, Testing, Code Review)."
 readme = "README.md"
 license = "MIT"
@@ -26,11 +26,11 @@ design = [
 ]
 
 [project.scripts]
-evalcore = "evalcore.cli:main"
+criterialoop = "evalcore.cli:main"
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "/README.md", "/LICENSE", "/LICENSE-STUDIO", "/pyproject.toml", "/uv.lock",
+    "/README.md", "/ROADMAP.md", "/CHANGELOG.md", "/LICENSE", "/LICENSE-STUDIO", "/pyproject.toml", "/uv.lock",
     "/src/evalcore", "/docker", "/tests", "/scripts", "/docs",
 ]
 

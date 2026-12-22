@@ -74,7 +74,7 @@ def check_python_shells(image):
     )
     if code != 0:
         raise ValueError(
-            "Python ortamı doğrulanamadı. Bash ve giriş kabuğunda python ile python3 aynı Evalcore ortamını kullanmalı."
+            "Python ortamı doğrulanamadı. Bash ve giriş kabuğunda python ile python3 aynı CriteriaLoop ortamını kullanmalı."
         )
 
 

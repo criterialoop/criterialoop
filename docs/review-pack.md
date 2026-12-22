@@ -13,8 +13,8 @@ The original study settings still govern mandatory qualitative review and Jev. N
 ## Local CLI
 
 ```sh
-evalcore review-pack --study main-v1 --modes quick detail pair ai ai-pair --output private.zip
-evalcore review-pack --catalog examples.json --modes pair --output visual.zip
+criterialoop review-pack --study main-v1 --modes quick detail pair ai ai-pair --output private.zip
+criterialoop review-pack --catalog examples.json --modes pair --output visual.zip
 ```
 
 The catalog contains an array of entries. List files in display order relative to the catalog directory. All views for a comparison must use the same question and brief.

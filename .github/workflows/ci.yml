@@ -1,0 +1,33 @@
+name: Offline checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.11.25'
+          enable-cache: false
+      - run: uv sync --locked --extra dev --extra design
+      - run: .venv/bin/ruff check --no-cache
+      - run: uv build
+      - run: .venv/bin/criterialoop --help
+      - name: Test installed wheel and synthetic fixtures
+        env:
+          UV_OFFLINE: '1'
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+        run: |
+          export EVALCORE_TEST_WHEEL="$(realpath dist/criterialoop-*.whl)"
+          .venv/bin/python -B -m pytest -p no:cacheprovider -q -rs --tb=short

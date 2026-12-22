@@ -1,4 +1,4 @@
-# Evalcore Studio | Ürün kararları ve kabul ölçütleri
+# CriteriaLoop Studio | Ürün kararları ve kabul ölçütleri
 
 **Durum — Onaylandı.** Bu belge geliştirme hedefini tanımlar. Mevcut kodda henüz tamamlanmamış davranışlar vardır. Eski taslaklarda seçenek olarak geçen konularda aşağıdaki sürüm sınırları geçerlidir. Sonraki geliştirici, kullanıcı yeni bir karar vermedikçe bu kapsamı korur.
 
@@ -13,7 +13,7 @@
 | Karar | Motor ölçer ve önerir. İnsan inceler ve karar verir. | Aynı temel akış korunur. | Değişiklik için yeni karar gerekir. |
 | Yapay zekâ hakemi | Yalnızca TypeSafe Jev, isteğe bağlı ve başlangıçta kapalı | Yeni hakem taahhüdü yok. | Başka hakemler eklenebilir. Sağlayıcı ve tarih seçilmedi. |
 
-İlk sürümde Evalcore hesabı, merkezi kullanıcı veritabanı, Supabase, Google girişi veya Drive bağlantısı kurulmaz. Yerel saklama için mevcut çalışma alanı kullanılabilir. Kullanıcı geçmişi için ikinci bir veri kaynağı oluşturmak gerekmez. Web üzerinden dağıtımın zamanı ve altyapısı ayrı bir konudur.
+İlk sürümde CriteriaLoop hesabı, merkezi kullanıcı veritabanı, Supabase, Google girişi veya Drive bağlantısı kurulmaz. Yerel saklama için mevcut çalışma alanı kullanılabilir. Kullanıcı geçmişi için ikinci bir veri kaynağı oluşturmak gerekmez. Web üzerinden dağıtımın zamanı ve altyapısı ayrı bir konudur.
 
 ## Kullanıcının göreceği sekiz adım
 

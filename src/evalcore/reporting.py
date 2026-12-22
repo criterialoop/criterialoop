@@ -101,9 +101,9 @@ def _render_markdown(
     lines = [title, "", other_link, ""]
     if not cards:
         lines.append(
-            f"_Henüz tamamlanmış koşu yok. `evalcore run --study {study_id}` sonrasında bu rapor gerçek verilerle dolacaktır._"
+            f"_Henüz tamamlanmış koşu yok. `criterialoop run --study {study_id}` sonrasında bu rapor gerçek verilerle dolacaktır._"
             if is_tr
-            else f"_No completed runs yet. Run `evalcore run --study {study_id}` to populate._"
+            else f"_No completed runs yet. Run `criterialoop run --study {study_id}` to populate._"
         )
         return "\n".join(lines) + "\n"
 
@@ -246,9 +246,9 @@ def _render_html(lang: str, study_id: str, spec: dict[str, Any], cards: list[Sco
     is_tr = lang == "tr"
     study_cfg = (spec.get("studies") or {}).get(study_id, {})
     title = (
-        f"EvalCore · {study_id} Etkileşimli Araştırma Raporu"
+        f"CriteriaLoop · {study_id} Etkileşimli Araştırma Raporu"
         if is_tr
-        else f"EvalCore · {study_id} Interactive Evaluation Report"
+        else f"CriteriaLoop · {study_id} Interactive Evaluation Report"
     )
     rows_html = []
     for c in sorted(cards, key=lambda x: (x.task_id, x.condition, x.provider, x.model, x.repeat)):

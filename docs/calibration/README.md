@@ -8,8 +8,8 @@ assigned matrix. A single repeat is a technical screen. Neither a clean screen
 nor a passing judge check replaces the human review before the main study.
 
 ```sh
-evalcore check-calibration --study calibration-v1 --format markdown
-evalcore check-calibration --study calibration-v1 --verify-references > pilot.json
+criterialoop check-calibration --study calibration-v1 --format markdown
+criterialoop check-calibration --study calibration-v1 --verify-references > pilot.json
 ```
 
 The first command issues recommendations without executing reference code.
@@ -90,7 +90,7 @@ without the wrapper key. Supply pilot directories from the same experiment
 in chronological order. Keep the policy and reports outside this checkout.
 
 ```sh
-evalcore replay-calibration --format markdown --policy /path/to/policy.yaml \
+criterialoop replay-calibration --format markdown --policy /path/to/policy.yaml \
   /path/to/project/artifacts/calibration-v1 /path/to/project/artifacts/calibration-v2
 ```
 

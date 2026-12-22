@@ -2,7 +2,7 @@
 
 In **Yeni araştırma** or **Yeni sürüm**, select an adapter, catalog ID and requested effort. **Özel kimlik gir** accepts other IDs on that adapter. Keep provider, ID and effort together when interpreting results. Equal effort labels across models do not establish equal resources. The study uses the full task × arm × profile × repetition matrix. Pilot results never select the participating models.
 
-Open **Sağlayıcılar** on the saved revision or run `evalcore research-providers` in its study directory. The command prints a JSON inventory. An exit code of zero means the inventory was collected. Check the fields before proceeding.
+Open **Sağlayıcılar** on the saved revision or run `criterialoop research-providers` in its study directory. The command prints a JSON inventory. An exit code of zero means the inventory was collected. Check the fields before proceeding.
 
 - The check queries the local Docker daemon. It inspects the existing image, checks CLI paths and npm metadata in network-disabled containers, and checks the registration of the named volume without mounting it. It does not invoke a provider CLI, log in, pull an image, read key contents or send a prompt. Use trusted local images and a local Docker daemon.
 - A registered volume may be empty or contain expired credentials. The inventory cannot verify quota, applied effort or current entitlements. A matching observation counts only a sealed, completed pilot run for this revision and requested profile with exactly the requested model ID in the run record. An absent model observation contributes zero. These counts describe past records only.
@@ -24,14 +24,14 @@ The offline catalog in `profiles.py` is a curated subset. It does not synchroniz
 New base builds include Gemini CLI 0.74.1. Preserve any image used by a frozen run. To build a separate tag and select it only for wizard studies containing Gemini, set the following environment in both the Studio and CLI shells.
 
 ```sh
-evalcore docker-build-base --tag evalcore-base:gemini-0.74.1 --gemini-version 0.74.1
+criterialoop docker-build-base --tag evalcore-base:gemini-0.74.1 --gemini-version 0.74.1
 export EVALCORE_GEMINI_IMAGE=evalcore-base:gemini-0.74.1
 ```
 
 The general `EVALCORE_DOCKER_IMAGE` override takes precedence. All arms and providers in a mixed study run on the same resolved image. Restart Studio with the same environment after stopping it. Confirm the image ID and CLI versions again before smoke. Never change the image between pilot and main.
 
 - The Gemini adapter accepts explicit `gemini-*` IDs with effort `default`. It sends no effort override. It supports the wizard's prompt, verifier-file and two-session SDD paths. Custom hooks, MCP and system prompt injections are unsupported. Use only trusted tasks. The CLI trusts the isolated workspace and auto-approves tools there. Workspace .env and .gemini entries are rejected at step start.
-- Authentication uses a dedicated API key. When authorized, the interactive `evalcore docker-login --provider gemini` command inside a study prompts in a network-disabled Docker terminal and replaces the key in the named volume `evalcore-gemini-auth`. Use a dedicated restricted key with provider-side spending controls. Keep it out of prompts, project files, browser forms and shell arguments. The agent container receives the key via stdin and the CLI environment. Shell environment redaction is enabled, but untrusted tools or workspace code could still access it. The Docker volume is never mounted in the agent container. Keep raw logs private.
+- Authentication uses a dedicated API key. When authorized, the interactive `criterialoop docker-login --provider gemini` command inside a study prompts in a network-disabled Docker terminal and replaces the key in the named volume `evalcore-gemini-auth`. Use a dedicated restricted key with provider-side spending controls. Keep it out of prompts, project files, browser forms and shell arguments. The agent container receives the key via stdin and the CLI environment. Shell environment redaction is enabled, but untrusted tools or workspace code could still access it. The Docker volume is never mounted in the agent container. Keep raw logs private.
 - The adapter parses [headless events](https://geminicli.com/docs/cli/headless/) and requires final per-model statistics to match the requested model. Missing, mixed or mismatched model evidence fails the step. Cached reads are subtracted from prompt tokens. Unallocated token differences or missing counts leave cost unknown. The optional spending guard then blocks the next dispatch. No Gemini prices are assumed.
 - The optional test below uses the installed CLI with recorded synthetic responses, a dummy credential and networking disabled. It verifies smoke, frozen CLI identity, SDD resume, fresh change session and token accounting. This does not exercise real authentication, live tool reliability or real billing.
 

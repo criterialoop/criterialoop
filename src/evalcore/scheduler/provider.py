@@ -204,7 +204,7 @@ class ProviderScheduler:
                     fcntl.flock(lfh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError as exc:
                     raise RuntimeError(
-                        f"Another evalcore worker is already active for {study_id}:{provider}."
+                        f"Another criterialoop worker is already active for {study_id}:{provider}."
                     ) from exc
 
                 try:
@@ -237,7 +237,7 @@ class ProviderScheduler:
                                     )
                                 self.notifier.notify(
                                     "window_paused",
-                                    f"evalcore paused ({study_id})",
+                                    f"criterialoop paused ({study_id})",
                                     f"[{provider}] Outside window {self.active_window.raw}; sleeping {wait_s}s.",
                                 )
                                 self.sleep_fn(wait_s)
@@ -289,7 +289,7 @@ class ProviderScheduler:
                                     if self.auto_wait:
                                         self.notifier.notify(
                                             "quota_paused",
-                                            f"evalcore quota pause ({provider})",
+                                            f"criterialoop quota pause ({provider})",
                                             f"[{row.run_id}] Quota hit; sleeping {wait_secs}s before clean retry.",
                                         )
                                         atomic_write_json(
@@ -324,7 +324,7 @@ class ProviderScheduler:
                                     _release_unclaimed_slot()
                                     raise AuthRequiredError(
                                         f"{provider} auth failed on {row.run_id} ({auth_err}). "
-                                        f"Run `evalcore docker-login --provider {provider}` and resume.",
+                                        f"Run `criterialoop docker-login --provider {provider}` and resume.",
                                         provider=provider,
                                     )
 
@@ -479,7 +479,7 @@ class ProviderScheduler:
         if completed_all:
             self.notifier.notify(
                 "run_completed",
-                f"evalcore finished batch ({study_id})",
+                f"criterialoop finished batch ({study_id})",
                 f"Completed {len(completed_all)} run(s) across {', '.join(providers)}.",
                 extra=progress,
             )

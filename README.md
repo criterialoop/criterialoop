@@ -1,6 +1,8 @@
-# `agent-eval-core` (`v0.2.0`)
+# <img src="docs/mark.svg" alt="" width="36"> CriteriaLoop
 
-Reproducible, AERA/APA/NCME & ETS-aligned experimental benchmark harness for AI agent research series (Skills, Rules/Context/Memory, Hooks, MCP, AI Testing, AI Code Review).
+Open-source experiments for AI coding agents. Compare workflows, check the evidence and report uncertainty.
+
+[Roadmap](ROADMAP.md) · [Release notes](CHANGELOG.md) · [Studio](docs/studio.md) · [Migration](docs/migration.md)
 
 ## Execution and evaluation
 
@@ -19,12 +21,12 @@ and use it in a new study. Choose an empty study directory.
 uv sync --locked --extra dev
 study="$HOME/eval-studies/my-week-experiment"
 mkdir -p "$HOME/eval-studies"
-.venv/bin/evalcore init-experiment my-week-experiment --dir "$study"
+.venv/bin/criterialoop init-experiment my-week-experiment --dir "$study"
 uv build --wheel --out-dir "$study/vendor"
 cd "$study"
-uv add ./vendor/agent_eval_core-0.2.0-py3-none-any.whl
-uv run evalcore validate --strict-tasks
-uv run evalcore plan --study calibration-v1
+uv add ./vendor/criterialoop-0.3.0-py3-none-any.whl
+uv run criterialoop validate --strict-tasks
+uv run criterialoop plan --study calibration-v1
 ```
 
 These commands validate the example and print its plan without contacting a model.
@@ -32,12 +34,12 @@ The study uses uv in non-package mode. The wheel is local and ignored by Git.
 For a shared study, document how to rebuild it from the exact engine commit or
 pass a pinned PEP 508 Git dependency with `--core-dep` when creating the study.
 Keep credentials and personal paths out of dependency URLs. Run the remaining
-engine commands from the EvalCore repository root.
+engine commands from the CriteriaLoop repository root.
 
 ## Research studio
 
 Run `uv sync --locked --extra design` and then
-`.venv/bin/evalcore studio --workspace "$HOME/eval-studies" --open` to start the local
+`.venv/bin/criterialoop studio --workspace "$HOME/eval-studies" --open` to start the local
 Turkish interface. Create a version, inspect the pilot and approve each live step
 from the same workspace. [Studio setup and safeguards](docs/studio.md) covers
 read-only archives, custom task packages and the [project MIT license](LICENSE).
@@ -50,7 +52,7 @@ See [case authoring](docs/casebank.md) for languages, privacy and supported task
 
 New research plans use local tests and a human pilot decision. Jev is off by default. [Choose an evaluation method](docs/research.md#evaluation-method) before freezing.
 
-From a private directory outside this checkout, run `evalcore research-wizard --plan week.yaml` to draft an SDD pilot. Choose
+From a private directory outside this checkout, run `criterialoop research-wizard --plan week.yaml` to draft an SDD pilot. Choose
 `--template verifier` for the public example verifier. Use a fresh destination
 with `--batch --dest ./week-v1` to build the weekly package from the saved plan.
 [Research workflow](docs/research.md) covers two-session measurements, offline
@@ -59,7 +61,7 @@ smoke tests, revision decisions and the main-study approval requirement.
 ## Research design
 
 Install with `uv sync --extra dev --extra design`. From a generated weekly project,
-run `evalcore research-design --html design.html --with-example` for an offline
+run `criterialoop research-design --html design.html --with-example` for an offline
 planner with a separate synthetic example. Before calibration it shows workload.
 After a verified pilot it can recommend independent task and repetition counts.
 Read [design assumptions and limits](docs/design.md) before choosing a main study.
@@ -68,7 +70,7 @@ Read [design assumptions and limits](docs/design.md) before choosing a main stud
 
 Open **Güvenilirlik** to check thresholds and inspect paired differences,
 uncertainty, quality limits and individual question influence. Recompute a
-completed main analysis with `evalcore research-reliability --json`.
+completed main analysis with `criterialoop research-reliability --json`.
 See [decision rules and assumptions](docs/reliability.md).
 
 ## Run and judge budgets
@@ -104,7 +106,7 @@ include false decisions, withheld decisions and the independent calculation.
 
 ## Pilot calibration
 
-Use `evalcore check-calibration --study calibration-v1 --format markdown` for a
+Use `criterialoop check-calibration --study calibration-v1 --format markdown` for a
 masked review with evidence and proposed task revisions. The JSON view retains
 technical identifiers. See [calibration decisions and archive replay](docs/calibration/README.md)
 for policy settings, fixture checks and a reproducible offline example.

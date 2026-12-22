@@ -59,7 +59,7 @@ expected answers outside the container. Example for a line-oriented command:
 This example shows the transport contract only. Choose assertions that actually
 test the requirements. For wizard plans, follow the [local scoring and human review rules](research.md#evaluation-method). Legacy standalone rubrics require evidence for every weighted dimension. Use distinct IDs and at least one critical check for every
 gate. Noncritical checks can set `critical` to false. Match the behavior against
-gold and intentionally wrong references with `evalcore verify-tasks`.
+gold and intentionally wrong references with `criterialoop verify-tasks`.
 
 If cases.json is absent the compatibility path runs a weekly Python grade.py
 and submitted code together in an offline container. It stages grade.py,
